@@ -1,4 +1,5 @@
-/* QSHIELD Vault signer. Same code as client/wots.js in the vault repo, loaded as a classic script. */
+/* Copyright (c) 2026 QSHIELD. All rights reserved.
+   QSHIELD Vault signer. Same code as client/wots.js in the vault repo, loaded as a classic script. */
 (function () {
 // QSHIELD Vault: Winternitz one-time signatures (Keccak256, w = 16) for the browser and Node.
 // Mirrors src/WOTS.sol and test/utils/WotsSigner.sol byte for byte.

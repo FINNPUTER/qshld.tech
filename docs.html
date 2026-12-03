@@ -6,9 +6,9 @@
 <title>Docs | QSHIELD</title>
 <meta name="description" content="How the QSHIELD quantum exposure scanner works, what every result means, what to do next, the threat index method, $QSHLD and the public scan API.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://qshld.tech/docs.html">
+<link rel="canonical" href="https://qshld.tech/docs">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://qshld.tech/docs.html">
+<meta property="og:url" content="https://qshld.tech/docs">
 <meta property="og:title" content="QSHIELD Docs">
 <meta property="og:description" content="How the quantum exposure scanner works and what every result means.">
 <meta property="og:image" content="https://qshld.tech/og-qshld.jpg">
@@ -43,9 +43,9 @@
       <li><a href="/#qday">Q-Day watch</a></li>
       <li><a href="/#wallet">Wallet scan</a></li>
       <li><a href="/#alerts">Alerts</a></li>
-      <li><a href="vault.html">Vault</a></li>
+      <li><a href="/vault">Vault</a></li>
       <li><a href="/#token">$QSHLD</a></li>
-      <li><a href="docs.html" class="on" aria-current="page">Docs</a></li>
+      <li><a href="/docs" class="on" aria-current="page">Docs</a></li>
     </ul>
     <a href="/" class="btn btn-gold">Scan wallet</a>
   </nav>
@@ -159,7 +159,7 @@
 
     <section id="vault">
       <h2>QSHIELD Vault <span class="tag">Testnet</span></h2>
-      <p>A smart contract vault on Robinhood Chain (testnet first). Funds in the vault can only move with a hash-based one-time signature. The wallet that sends the transaction only pays gas and has no rights over the vault. Open it at <a href="vault.html">qshld.tech/vault</a>.</p>
+      <p>A smart contract vault on Robinhood Chain (testnet first). Funds in the vault can only move with a hash-based one-time signature. The wallet that sends the transaction only pays gas and has no rights over the vault. Open it at <a href="/vault">qshld.tech/vault</a>.</p>
       <h3>How a withdrawal works</h3>
       <ul class="list">
         <li>Your browser creates a 32 byte secret and derives one-time keys 0, 1, 2 and so on from it. The secret is stored encrypted (PBKDF2 and AES-GCM) and never sent anywhere.</li>
@@ -257,9 +257,10 @@ Content-Type: application/json
 
 <footer class="foot">
   <a href="/" class="brand"><img src="assets/logo-128.png" alt="" width="26" height="26"><span>QSHIELD</span></a>
-  <nav class="foot-links" aria-label="Footer"><a href="/">Scanner</a><a href="vault.html">Vault</a><a href="docs.html#api">API</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a href="/">Scanner</a><a href="/vault">Vault</a><a href="/docs#api">API</a></nav>
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
 <script src="assets/docs.js"></script>
+<script src="assets/menu.js" defer></script>
 </body>
 </html>

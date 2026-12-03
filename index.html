@@ -57,13 +57,13 @@
   <nav class="nav" aria-label="Main">
     <a href="#top" class="brand"><img src="assets/logo-128.png" alt="" width="30" height="30"><span>QSHIELD</span></a>
     <ul class="nav-links">
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#qday">Q-Day watch</a></li>
+      <li><a href="#simple">What is this?</a></li>
+      <li><a href="/vault">Vault</a></li>
       <li><a href="#wallet">Wallet scan</a></li>
-      <li><a href="vault.html">Vault</a></li>
+      <li><a href="#qday">Q-Day watch</a></li>
       <li><a href="#alerts">Alerts</a></li>
       <li><a href="#token">$QSHLD</a></li>
-      <li><a href="docs.html">Docs</a></li>
+      <li><a href="/docs">Docs</a></li>
     </ul>
     <a href="#top" class="btn btn-gold" data-focus-scan>Scan wallet</a>
   </nav>
@@ -76,10 +76,11 @@
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-tint" aria-hidden="true"></div>
   <div class="hero-in">
-    <div class="eyebrow rv"><i></i>Q-Day monitor online</div>
-    <h1 class="h-xl split" data-split>Your private key has an <span class="gold-text">expiry date.</span></h1>
-    <p class="lede rv" style="--d:.35s">Every time you send crypto, your public key lands on-chain for good. A large enough quantum computer turns it back into your private key. Find out where your wallet stands.</p>
+    <div class="eyebrow rv"><i></i>Quantum protection for your crypto</div>
+    <h1 class="h-xl split" data-split>Keep your crypto safe from <span class="gold-text">quantum computers.</span></h1>
+    <p class="lede rv" style="--d:.35s">A new kind of computer is coming that can break the lock on most crypto wallets. QSHIELD does two things: it checks if your wallet is already exposed, and it gives you a vault with a different lock that quantum computers are bad at breaking.</p>
 
+    <p class="hero-step rv" style="--d:.45s"><b>1</b>Check your wallet. Free, takes ten seconds.</p>
     <form class="scanner rv" style="--d:.5s" id="scanner" autocomplete="off" novalidate>
       <div class="chains" role="radiogroup" aria-label="Chain">
         <button type="button" class="chip on" data-chain="btc" role="radio" aria-checked="true">Bitcoin</button>
@@ -94,10 +95,45 @@
         <input id="addr" class="scan-input" type="text" spellcheck="false" placeholder="Paste a Bitcoin address">
         <button class="btn btn-gold" type="submit">Scan wallet</button>
       </div>
-      <p class="scan-note">Free and read only. We never ask for keys, seed phrases or signatures.</p>
+      <p class="scan-note">Read only. We never ask for keys, seed phrases or signatures.</p>
     </form>
+    <a class="hero-vault rv" style="--d:.6s" href="/vault">
+      <span class="hv-img"><img src="media/vault-door.jpg" alt="" width="120" height="68"></span>
+      <span class="hv-txt"><b><em>2</em>Lock your coins in the QSHIELD Vault</b><small>A safe with a code that works only once. Free to try on testnet.</small></span>
+      <span class="hv-go" aria-hidden="true">&#8594;</span>
+    </a>
     <div class="report-wrap" id="report-wrap" hidden><div class="report" id="report" aria-live="polite"></div></div>
   </div>
+</section>
+
+<section class="sec simple" id="simple">
+  <div class="sec-head">
+    <h2 class="h-lg split" data-split>What is this, in plain words?</h2>
+    <p class="rv">No tech talk. Three things you need to know, and what we do about them.</p>
+  </div>
+  <div class="simple-grid">
+    <article class="sc rv">
+      <div class="sc-img media"><img src="media/hero.jpg" alt="" loading="lazy"></div>
+      <div class="sc-copy"><span class="sc-n">01 &middot; The problem</span><h3>A new kind of computer is coming.</h3><p>Your crypto wallet is locked with math that normal computers would need billions of years to crack. Quantum computers are built to crack exactly this kind of math. Google, IBM and governments are racing to build them, and the NSA already tells US agencies to switch to safer locks.</p></div>
+    </article>
+    <article class="sc rv" style="--d:.08s">
+      <div class="sc-img media"><img src="media/step1.jpg" alt="" loading="lazy"></div>
+      <div class="sc-copy"><span class="sc-n">02 &middot; The check</span><h3>Find out if your wallet is exposed.</h3><p>Every time you send crypto, your wallet shows part of its lock to the whole world, and it stays visible forever. That is the part a quantum computer needs. Paste your address and we tell you in ten seconds if yours is already showing.</p></div>
+    </article>
+    <article class="sc rv" style="--d:.16s">
+      <div class="sc-img media"><img src="media/vault-door.jpg" alt="" loading="lazy"></div>
+      <div class="sc-copy"><span class="sc-n">03 &middot; The fix</span><h3>Lock your coins in the vault.</h3><p>The QSHIELD Vault uses a different kind of lock, built from hashes. Think of a code that works exactly once and then is gone. Quantum computers are bad at breaking this kind of lock, so even a cracked wallet can't open the vault.</p></div>
+    </article>
+  </div>
+
+  <div class="vs rv">
+    <div class="vs-row vs-head"><span></span><span>Normal wallet</span><span>QSHIELD Vault</span></div>
+    <div class="vs-row"><span>The lock</span><span>Elliptic curve math</span><span class="g">One-time codes made from hashes</span></div>
+    <div class="vs-row"><span>Quantum computers</span><span class="r">Can break it</span><span class="g">Bad at breaking it</span></div>
+    <div class="vs-row"><span>Each key is used</span><span class="r">Over and over</span><span class="g">Exactly once</span></div>
+    <div class="vs-row"><span>If your wallet key leaks</span><span class="r">Your coins are gone</span><span class="g">The vault stays shut</span></div>
+  </div>
+  <div class="simple-cta rv"><a href="#top" class="btn btn-gold" data-focus-scan>Check my wallet</a><a href="/vault" class="btn btn-ghost">Open the vault</a></div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="tk">
@@ -233,7 +269,7 @@
     <div class="al-copy">
       <h2 class="h-lg">Get warned the moment a wallet gets exposed.</h2>
       <p>The QSHIELD bot watches your wallets around the clock. You get a Telegram message when a protected address sends its first transaction, or when new funds land on an address that is already exposed.</p>
-      <div class="al-btns"><a class="btn btn-gold" id="botlink" href="#" target="_blank" rel="noopener">Open the bot on Telegram</a><a class="btn btn-ghost" href="docs.html#alerts">How it works</a></div>
+      <div class="al-btns"><a class="btn btn-gold" id="botlink" href="#" target="_blank" rel="noopener">Open the bot on Telegram</a><a class="btn btn-ghost" href="/docs#alerts">How it works</a></div>
       <p class="scan-note" id="botnote">Free during beta for up to 3 wallets.</p>
     </div>
     <div class="al-chat" aria-hidden="true">
@@ -260,24 +296,14 @@
   </div>
 </section>
 
-<section class="sec" id="vault">
-  <div class="vteaser rv">
-    <div class="media"><img src="media/vault-door.jpg" alt="" loading="lazy"><video data-src="media/vault-door.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="vteaser-copy">
-      <span class="tag" style="align-self:flex-start">New, testnet</span>
-      <h2 class="h-md">QSHIELD Vault: a vault that ignores your private key.</h2>
-      <p>Finding the risk is step one. The vault is step two. Coins inside only move with a hash-based one-time signature, so a broken ECDSA key gets an attacker nothing. Keys are made in your browser.</p>
-      <div class="vrow"><a href="vault.html" class="btn btn-gold">See the vault</a><a href="vault.html#app" class="btn btn-ghost">Try it on testnet</a></div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="roadmap">
-  <div class="sec-head"><h2 class="h-lg split" data-split>What is live and what comes next</h2></div>
-  <div class="road">
-    <div class="phase rv"><span class="ph live">Live</span><h3>Scanner, wallet scan and alerts</h3><p>Six chain exposure scanner, full Bitcoin wallet scans from an xpub and a Telegram bot that warns you when a wallet gets exposed.</p></div>
-    <div class="phase rv" style="--d:.1s"><span class="ph build">Building</span><h3>Vault testnet and $QSHLD</h3><p>QSHIELD Vault on Robinhood Chain testnet. Holder tiers unlock more watched wallets, faster checks and wallet reports.</p></div>
-    <div class="phase rv" style="--d:.2s"><span class="ph next">Next</span><h3>Audit and mainnet vault</h3><p>External audit of the vault contracts, then mainnet with low deposit caps. Migration guides per wallet and an API for exchanges.</p></div>
+  <div class="sec-head"><h2 class="h-lg split" data-split>Testnet is the warm up</h2><p class="rv">Here is what is live today and where this is going. Mainnet is the main event.</p></div>
+  <div class="tl">
+    <div class="tl-step live rv"><i></i><span class="tl-tag">Live</span><h3>Scanner and alerts</h3><p>Exposure checks on six chains, full Bitcoin wallet scans and a Telegram bot that pings you when a wallet gets exposed.</p></div>
+    <div class="tl-step live rv" style="--d:.08s"><i></i><span class="tl-tag">Live</span><h3>Vault on testnet</h3><p>The hash-locked QSHIELD Vault on Robinhood Chain testnet. Open to everyone, free to try.</p></div>
+    <div class="tl-step next rv" style="--d:.16s"><i></i><span class="tl-tag">Next</span><h3>External audit</h3><p>Every line of the vault contracts checked by an outside security firm before real money goes in.</p></div>
+    <div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Then</span><h3>QSHIELD Wallet</h3><p>The vault grows into a full wallet: send, receive, swap and use apps, with gas handled for you. No normal private key needed at all.</p></div>
+    <div class="tl-step perk rv" style="--d:.32s"><i></i><span class="tl-tag">Then</span><h3>$QSHLD holder perks</h3><p>Holders unlock more watched wallets, faster checks and full wallet reports.</p></div>
   </div>
 </section>
 
@@ -286,7 +312,7 @@
   <div class="final-in">
     <h2 class="h-xl split" data-split>Find out in ten seconds.</h2>
     <p class="rv">Paste an address. No wallet connect, no sign-up.</p>
-    <div class="final-btns rv"><a href="#top" class="btn btn-gold" data-focus-scan>Scan wallet</a><a href="docs.html" class="btn btn-ghost">Read the docs</a></div>
+    <div class="final-btns rv"><a href="#top" class="btn btn-gold" data-focus-scan>Scan wallet</a><a href="/docs" class="btn btn-ghost">Read the docs</a></div>
   </div>
 </section>
 
@@ -295,11 +321,12 @@
 
 <footer class="foot">
   <a href="#top" class="brand"><img src="assets/logo-128.png" alt="" width="26" height="26"><span>QSHIELD</span></a>
-  <nav class="foot-links" aria-label="Footer"><a href="vault.html">Vault</a><a href="docs.html">Docs</a><a href="docs.html#api">API</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a href="/vault">Vault</a><a href="/docs">Docs</a><a href="/docs#api">API</a></nav>
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/qs.js" defer></script>
+<script src="assets/menu.js" defer></script>
 </body>
 </html>

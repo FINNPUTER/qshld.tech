@@ -42,6 +42,7 @@
 <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero.jpg" as="image">
 <link rel="stylesheet" href="assets/qs.css">
+<link rel="stylesheet" href="assets/vault.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"QSHIELD","url":"https://qshld.tech/","description":"Free, read only scanner that checks if a crypto wallet's public key is exposed to future quantum computers. Supports Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon.","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://qshld.tech/og-qshld.jpg"}
 </script>
@@ -59,6 +60,7 @@
       <li><a href="#how">How it works</a></li>
       <li><a href="#qday">Q-Day watch</a></li>
       <li><a href="#wallet">Wallet scan</a></li>
+      <li><a href="vault.html">Vault</a></li>
       <li><a href="#alerts">Alerts</a></li>
       <li><a href="#token">$QSHLD</a></li>
       <li><a href="docs.html">Docs</a></li>
@@ -258,12 +260,24 @@
   </div>
 </section>
 
+<section class="sec" id="vault">
+  <div class="vteaser rv">
+    <div class="media"><img src="media/vault-door.jpg" alt="" loading="lazy"><video data-src="media/vault-door.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="vteaser-copy">
+      <span class="tag" style="align-self:flex-start">New, testnet</span>
+      <h2 class="h-md">QSHIELD Vault: a vault that ignores your private key.</h2>
+      <p>Finding the risk is step one. The vault is step two. Coins inside only move with a hash-based one-time signature, so a broken ECDSA key gets an attacker nothing. Keys are made in your browser.</p>
+      <div class="vrow"><a href="vault.html" class="btn btn-gold">See the vault</a><a href="vault.html#app" class="btn btn-ghost">Try it on testnet</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="roadmap">
   <div class="sec-head"><h2 class="h-lg split" data-split>What is live and what comes next</h2></div>
   <div class="road">
     <div class="phase rv"><span class="ph live">Live</span><h3>Scanner, wallet scan and alerts</h3><p>Six chain exposure scanner, full Bitcoin wallet scans from an xpub and a Telegram bot that warns you when a wallet gets exposed.</p></div>
-    <div class="phase rv" style="--d:.1s"><span class="ph build">Building</span><h3>$QSHLD launch</h3><p>Holder tiers unlock more watched wallets, faster checks and wallet reports. Paid actions burn tokens.</p></div>
-    <div class="phase rv" style="--d:.2s"><span class="ph next">Next</span><h3>Migration and vaults</h3><p>Step by step migration guides per wallet, an API for exchanges, and integration with open source quantum resistant vaults.</p></div>
+    <div class="phase rv" style="--d:.1s"><span class="ph build">Building</span><h3>Vault testnet and $QSHLD</h3><p>QSHIELD Vault on Robinhood Chain testnet. Holder tiers unlock more watched wallets, faster checks and wallet reports.</p></div>
+    <div class="phase rv" style="--d:.2s"><span class="ph next">Next</span><h3>Audit and mainnet vault</h3><p>External audit of the vault contracts, then mainnet with low deposit caps. Migration guides per wallet and an API for exchanges.</p></div>
   </div>
 </section>
 
@@ -281,7 +295,7 @@
 
 <footer class="foot">
   <a href="#top" class="brand"><img src="assets/logo-128.png" alt="" width="26" height="26"><span>QSHIELD</span></a>
-  <nav class="foot-links" aria-label="Footer"><a href="docs.html">Docs</a><a href="docs.html#api">API</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a href="vault.html">Vault</a><a href="docs.html">Docs</a><a href="docs.html#api">API</a></nav>
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
 

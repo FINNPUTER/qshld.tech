@@ -43,6 +43,7 @@
       <li><a href="/#qday">Q-Day watch</a></li>
       <li><a href="/#wallet">Wallet scan</a></li>
       <li><a href="/#alerts">Alerts</a></li>
+      <li><a href="vault.html">Vault</a></li>
       <li><a href="/#token">$QSHLD</a></li>
       <li><a href="docs.html" class="on" aria-current="page">Docs</a></li>
     </ul>
@@ -52,7 +53,7 @@
 
 <div class="doc-wrap">
   <aside class="doc-side"><nav aria-label="Docs">
-    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#vault">QSHIELD Vault</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
   </nav></aside>
 
   <main class="doc">
@@ -156,6 +157,31 @@
       <p>From any scan result on qshld.tech you can tap "Get alerts for this wallet" and the bot starts watching it straight away.</p>
     </section>
 
+    <section id="vault">
+      <h2>QSHIELD Vault <span class="tag">Testnet</span></h2>
+      <p>A smart contract vault on Robinhood Chain (testnet first). Funds in the vault can only move with a hash-based one-time signature. The wallet that sends the transaction only pays gas and has no rights over the vault. Open it at <a href="vault.html">qshld.tech/vault</a>.</p>
+      <h3>How a withdrawal works</h3>
+      <ul class="list">
+        <li>Your browser creates a 32 byte secret and derives one-time keys 0, 1, 2 and so on from it. The secret is stored encrypted (PBKDF2 and AES-GCM) and never sent anywhere.</li>
+        <li>The vault stores the hash of exactly one public key. A withdrawal is a Winternitz signature (Keccak256, w = 16, 67 chains) over chain id, vault address, nonce, operation, recipient, token, amount and the hash of the next key.</li>
+        <li>The contract checks the signature with hashes only, retires the key, stores the next key and then sends the funds.</li>
+      </ul>
+      <h3>Rules that keep one-time keys safe</h3>
+      <ul class="list">
+        <li>A key signs exactly one message. If a withdrawal is waiting, the app sends the same signature again and refuses to sign anything new.</li>
+        <li>The app checks the balance before signing. If a valid withdrawal still cannot complete (for example the recipient refuses the transfer), the key is used up and the funds stay in the vault. You sign again with the next key.</li>
+        <li>Submitting with too little gas reverts the whole transaction, so nobody can burn a key that way.</li>
+      </ul>
+      <h3>What it does not do</h3>
+      <p>It does not protect coins in your normal wallet, and it does not make a chain quantum proof. A withdrawal costs roughly ten times the gas of a plain transfer. There is no admin key, no upgrade and no recovery by us: lose the backup file and its password and the vault stays locked. Mainnet comes only after an external audit.</p>
+      <div class="table">
+        <div class="tr th"><span>Contract</span><span>What it does</span></div>
+        <div class="tr"><span><code>QShieldVaultFactory</code></span><span>Creates vaults. Has no rights over them.</span></div>
+        <div class="tr"><span><code>QShieldVault</code></span><span>Holds ETH and ERC-20 tokens. Only <code>execute</code> with a valid one-time signature moves funds.</span></div>
+        <div class="tr"><span><code>WOTS</code></span><span>The Winternitz verifier used by the vault.</span></div>
+      </div>
+    </section>
+
     <section id="threat-index">
       <h2>Threat index</h2>
       <p>The threat index is our own score from 0 to 100 for how close quantum hardware is to breaking the signatures crypto runs on. It is a model, not a measurement.</p>
@@ -231,7 +257,7 @@ Content-Type: application/json
 
 <footer class="foot">
   <a href="/" class="brand"><img src="assets/logo-128.png" alt="" width="26" height="26"><span>QSHIELD</span></a>
-  <nav class="foot-links" aria-label="Footer"><a href="/">Scanner</a><a href="docs.html#api">API</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a href="/">Scanner</a><a href="vault.html">Vault</a><a href="docs.html#api">API</a></nav>
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
 <script src="assets/docs.js"></script>

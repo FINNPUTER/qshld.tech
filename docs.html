@@ -40,7 +40,9 @@
     <a href="/" class="brand"><img src="assets/logo-128.png" alt="" width="30" height="30"><span>QSHIELD</span></a>
     <ul class="nav-links">
       <li><a href="/#how">How it works</a></li>
-      <li><a href="/#index">Threat index</a></li>
+      <li><a href="/#qday">Q-Day watch</a></li>
+      <li><a href="/#wallet">Wallet scan</a></li>
+      <li><a href="/#alerts">Alerts</a></li>
       <li><a href="/#token">$QSHLD</a></li>
       <li><a href="docs.html" class="on" aria-current="page">Docs</a></li>
     </ul>
@@ -50,7 +52,7 @@
 
 <div class="doc-wrap">
   <aside class="doc-side"><nav aria-label="Docs">
-    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
   </nav></aside>
 
   <main class="doc">
@@ -113,6 +115,47 @@
       <p>There is no hash layer on Solana, so a fresh address does not help. Real protection means moving funds into a quantum resistant vault program that uses hash based signatures. These exist but are optional and still early, so check any vault carefully before you trust it with funds.</p>
     </section>
 
+    <section id="wallet-scan">
+      <h2>Full wallet scan <span class="tag">Beta</span></h2>
+      <p>A Bitcoin wallet uses a new address for almost every payment, so one wallet can hold dozens of addresses. The full wallet scan checks all of them at once from your account public key.</p>
+      <ol class="steps">
+        <li><b>Paste your account public key.</b> It starts with <code>xpub</code>, <code>ypub</code> or <code>zpub</code>. It can show balances, it can never move funds.</li>
+        <li><b>We derive every address.</b> Receive and change addresses, until 20 unused addresses in a row. Legacy, Nested SegWit and Native SegWit are covered.</li>
+        <li><b>You get the split.</b> BTC on exposed addresses, BTC still hidden behind a hash, and the exposed addresses with the most BTC first.</li>
+      </ol>
+      <p style="margin-top:24px"><b>Where to find it.</b> A step by step guide with pictures sits on the <a href="index.html#find-key">home page</a>. Short version:</p>
+      <ul class="find-list">
+        <li><b>Ledger Wallet</b> (formerly Ledger Live): Accounts, your Bitcoin account, wrench icon, Advanced logs, copy the xpub line.</li>
+        <li><b>Trezor Suite:</b> your Bitcoin account, Details tab, Show public key.</li>
+        <li><b>Exodus:</b> Wallet, Bitcoin, three dots, Export your xpub key.</li>
+        <li><b>Sparrow:</b> Settings, Keystores, copy the xpub or zpub field.</li>
+        <li><b>Electrum:</b> Wallet menu, Information, copy the Master Public Key.</li>
+        <li><b>BlueWallet:</b> your wallet, three dots, Options, Show Wallet XPUB.</li>
+        <li><b>BitBox:</b> your Bitcoin account, the info (i) button next to the account name.</li>
+      </ul>
+      <p>Menu names can differ slightly between app versions. Never copy anything called private key, xprv or seed phrase.</p>
+      <p class="note">The key is not stored and not logged. Still, anyone with it can see all your balances, so only paste it here and never share it publicly. Never paste a private key (xprv) or a seed phrase. Taproot accounts are not covered yet.</p>
+    </section>
+
+    <section id="alerts">
+      <h2>Telegram alerts <span class="tag">Beta</span></h2>
+      <p>The QSHIELD bot watches your wallets and messages you in two cases:</p>
+      <ul class="list">
+        <li>A protected address sends its first transaction, so its public key just became public.</li>
+        <li>New funds land on an address that is already exposed.</li>
+      </ul>
+      <p>Wallets are checked every 10 minutes. During the beta you can watch up to 3 wallets per chat for free.</p>
+      <div class="table">
+        <div class="tr th"><span>Command</span><span>What it does</span></div>
+        <div class="tr"><span><code>/scan address</code></span><span>Checks one address right away</span></div>
+        <div class="tr"><span><code>/watch address</code></span><span>Starts watching. For Base, Arbitrum or Polygon add the chain: <code>/watch 0x… base</code></span></div>
+        <div class="tr"><span><code>/list</code></span><span>Shows your watched wallets</span></div>
+        <div class="tr"><span><code>/unwatch 1</code></span><span>Stops watching wallet number 1 from the list</span></div>
+        <div class="tr"><span><code>/wallet zpub…</code></span><span>Full Bitcoin wallet scan inside Telegram</span></div>
+      </div>
+      <p>From any scan result on qshld.tech you can tap "Get alerts for this wallet" and the bot starts watching it straight away.</p>
+    </section>
+
     <section id="threat-index">
       <h2>Threat index</h2>
       <p>The threat index is our own score from 0 to 100 for how close quantum hardware is to breaking the signatures crypto runs on. It is a model, not a measurement.</p>
@@ -127,7 +170,7 @@
 
     <section id="token">
       <h2>$QSHLD</h2>
-      <p>The scanner is free. $QSHLD unlocks the tools built on top of it: watchlists, instant alerts when a watched wallet gets exposed, scans across all chains at once and deep reports. Premium actions burn tokens when you use them.</p>
+      <p>The single address scan is free and stays free. Telegram alerts and full wallet scans are free during the beta and move behind $QSHLD at launch: holders unlock more watched wallets, faster checks and wallet reports. Paid actions burn tokens.</p>
       <p>Holder tiers are marked as coming on the main page until they are live. The contract address will be published on qshld.tech. Do not trust any address you get from someone else.</p>
     </section>
 
@@ -154,13 +197,20 @@
 }</code></pre>
       <p><code>status</code> is one of <code>exposed</code>, <code>inherently_exposed</code>, <code>protected</code>, <code>no_private_key</code>, <code>contract</code> or <code>program</code>. Errors come back as <code>{"error": "..."}</code> with a 4xx or 5xx code.</p>
       <p>Limit: 10 requests per minute per IP. Browsers can only call it from qshld.tech, server side calls work from anywhere.</p>
+      <h3>Full wallet scan</h3>
+      <pre><code><span class="k">POST</span> https://qshld-api-production.up.railway.app/api/wallet
+Content-Type: application/json
+
+{ "key": "<span class="v">zpub…</span>" }</code></pre>
+      <p>Returns <code>total_balance</code>, <code>exposed_balance</code>, <code>protected_balance</code>, <code>exposed_percent</code>, <code>addresses_used</code> and <code>exposed_addresses</code>. <code>status</code> is one of <code>protected</code>, <code>partial</code>, <code>exposed</code>, <code>empty</code> or <code>unused</code>. Limit: 3 requests per minute per IP.</p>
     </section>
 
     <section id="privacy">
       <h2>Privacy</h2>
       <ul class="list">
         <li>No accounts, no wallet connect, no signatures.</li>
-        <li>We do not keep a database of scanned addresses or results.</li>
+        <li>We do not keep a database of scanned addresses or results. The only addresses we store are the ones you ask the Telegram bot to watch, and /unwatch deletes them.</li>
+        <li>Extended public keys from the full wallet scan are never stored or logged.</li>
         <li>Server logs keep a shortened address and the result for a short time so we can fix bugs.</li>
         <li>The lookup itself goes to public blockchain nodes, like any block explorer.</li>
       </ul>

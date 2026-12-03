@@ -221,7 +221,7 @@ function render(d) {
   report.innerHTML = `<div class="r-head"><div class="r-status">${esc(label)}</div><div class="r-chain">${esc(d.chain || NAMES[chain])}</div></div>
     ${st.length ? `<div class="r-stats">${st.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
     <p class="r-detail">${esc(d.detail)}</p><p class="r-todo">${esc(todo(d))}</p>
-    <div class="r-actions"><a class="btn btn-gold" href="${share}" target="_blank" rel="noopener">Share result on X</a><button type="button" class="btn btn-ghost" id="again">Scan another wallet</button></div>`;
+    <div class="r-actions"><a class="btn btn-gold" href="${share}" target="_blank" rel="noopener">Share result on X</a>${BOT ? `<a class="btn btn-ghost btn-tg" href="${watchLink(input.value.trim(), chain)}" target="_blank" rel="noopener">Get alerts for this wallet</a>` : ''}<button type="button" class="btn btn-ghost" id="again">Scan another wallet</button></div>`;
   $('#again').addEventListener('click', () => { input.value = ''; input.focus(); wrap.hidden = true; setTint(null); });
   setTint(tone === 'neutral' ? null : tone);
 }
@@ -246,6 +246,57 @@ $$('[data-focus-scan]').forEach(a => a.addEventListener('click', e => { e.preven
 $$('a[href^="#"]:not([data-focus-scan])').forEach(a => a.addEventListener('click', e => {
   const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); goTo(t.getBoundingClientRect().top + scrollY - 20);
 }));
+
+/* alerts bot: name comes from the API, so the link always matches the live bot */
+let BOT = null;
+function watchLink(address, ch) {
+  const payload = `${ch}_${address}`;
+  return `https://t.me/${BOT}` + (/^[A-Za-z0-9_-]{1,64}$/.test(payload) ? `?start=${payload}` : '');
+}
+fetch(`${API}/api/config`).then(r => r.json()).then(c => {
+  const link = $('#botlink'), note = $('#botnote');
+  if (c && c.bot) { BOT = c.bot; link.href = `https://t.me/${BOT}`; link.textContent = `Open @${BOT}`; }
+  else { link.removeAttribute('href'); link.classList.add('off'); link.textContent = 'Bot goes live shortly'; if (note) note.textContent = 'Alerts switch on as soon as the bot is connected.'; }
+}).catch(() => {});
+
+/* xpub guide tabs */
+$$('.g-tab').forEach(t => t.addEventListener('click', () => {
+  $$('.g-tab').forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+  $$('.g-steps').forEach(p => (p.hidden = p.dataset.gp !== t.dataset.g));
+}));
+
+/* full wallet scan */
+const wsForm = $('#wsform'), wsKey = $('#wskey'), wsOut = $('#wsout');
+if (wsForm) wsForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const key = wsKey.value.trim();
+  const btnW = $('button[type=submit]', wsForm);
+  wsOut.hidden = false;
+  if (!/^[xyz]pub[1-9A-HJ-NP-Za-km-z]{100,112}$/.test(key)) {
+    wsOut.innerHTML = /^[xyz]prv|^[a-z]+( [a-z]+){11,}$/.test(key)
+      ? '<div class="report exposed"><div class="r-head"><div class="r-status">Stop</div></div><p class="r-detail">That is a private key or seed phrase. Never paste it anywhere. Move your funds if you shared it.</p></div>'
+      : '<div class="report neutral"><p class="r-detail">Paste the account public key. It starts with xpub, ypub or zpub and is about 111 characters long.</p></div>';
+    return;
+  }
+  btnW.disabled = true; wsForm.classList.add('scanning');
+  wsOut.innerHTML = '<div class="report"><div class="term"><div class="cur">Deriving receive and change addresses</div></div></div>';
+  let d;
+  try { d = await fetch(`${API}/api/wallet`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) }).then(r => r.json()); }
+  catch (err) { d = { error: 'Could not reach the scanner. Check your connection and try again.' }; }
+  btnW.disabled = false; wsForm.classList.remove('scanning');
+  if (!d || d.error) { wsOut.innerHTML = `<div class="report neutral"><div class="r-head"><div class="r-status">Scan stopped</div></div><p class="r-detail">${esc(d && d.error || 'Unknown error.')}</p></div>`; return; }
+  const tone = d.status === 'protected' ? 'protected' : (d.status === 'partial' || d.status === 'exposed') ? 'exposed' : 'neutral';
+  const label = { protected: 'All hidden', partial: 'Partly exposed', exposed: 'Fully exposed', empty: 'Empty wallet', unused: 'No activity' }[d.status] || d.status;
+  wsOut.innerHTML = `<div class="report ${tone}">
+    <div class="r-head"><div class="r-status">${esc(label)}</div><div class="r-chain">${esc(d.addresses_used)} addresses with history</div></div>
+    <div class="ws-nums"><div><small>Total</small><b>${esc(d.total_balance)}</b></div><div class="red"><small>On exposed addresses</small><b>${esc(d.exposed_balance)}</b></div><div class="green"><small>Still hidden</small><b>${esc(d.protected_balance)}</b></div></div>
+    <div class="ws-bar"><i style="width:0"></i></div>
+    <p class="r-detail">${esc(d.detail)}</p>
+    ${d.exposed_addresses && d.exposed_addresses.length ? `<p class="r-todo">Move these first:</p><ul class="ws-list">${d.exposed_addresses.slice(0, 10).map(a => `<li><code>${esc(a.address)}</code><b>${esc(a.balance)}</b></li>`).join('')}</ul>` : ''}
+    <p class="r-todo">Address types found: ${esc((d.address_types || []).join(', '))}. Taproot accounts are not covered yet.</p>
+  </div>`;
+  requestAnimationFrame(() => { const bar = $('.ws-bar i', wsOut); if (bar) bar.style.width = (d.exposed_percent || 0) + '%'; });
+});
 
 /* token */
 if (TOKEN.ca) {

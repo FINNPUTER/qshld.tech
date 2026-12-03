@@ -57,8 +57,9 @@
     <a href="#top" class="brand"><img src="assets/logo-128.png" alt="" width="30" height="30"><span>QSHIELD</span></a>
     <ul class="nav-links">
       <li><a href="#how">How it works</a></li>
-      <li><a href="#index">Threat index</a></li>
-      <li><a href="#chains">Chains</a></li>
+      <li><a href="#qday">Q-Day watch</a></li>
+      <li><a href="#wallet">Wallet scan</a></li>
+      <li><a href="#alerts">Alerts</a></li>
       <li><a href="#token">$QSHLD</a></li>
       <li><a href="docs.html">Docs</a></li>
     </ul>
@@ -136,6 +137,26 @@
   </div>
 </section>
 
+<section class="sec" id="qday">
+  <div class="sec-head">
+    <h2 class="h-lg split" data-split>Q-Day watch</h2>
+    <p class="rv">What moved this quarter. Governments are telling their own systems to hurry. Bitcoin has not started its migration yet.</p>
+  </div>
+  <div class="qd">
+    <div class="qd-big rv">
+      <b class="count" data-to="6" data-suffix="M+">0</b>
+      <span>bitcoin sit on addresses with an exposed public key. That is about 30% of all BTC in circulation.</span>
+      <small>Glassnode estimate, reported December 2026</small>
+    </div>
+    <div class="news">
+      <a class="news-row rv" href="https://theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-as-crypto-weighs-anthropics-lattice-research-449534" target="_blank" rel="noopener"><time>Dec 2, 2026</time><span>The NSA tells operators of US national security systems to speed up their move to post-quantum cryptography.</span><em>The Block</em></a>
+      <a class="news-row rv" style="--d:.05s" href="https://crypto.news/crypto-market-crash-bitcoin-ai-quantum-security-fears/" target="_blank" rel="noopener"><time>Dec 3, 2026</time><span>Glassnode estimates over 6 million BTC are linked to exposed public keys while the market sells off.</span><em>crypto.news</em></a>
+      <a class="news-row rv" style="--d:.1s" href="https://www.coindesk.com/tech/2026/09/24/eu-financial-watchdogs-warn-quantum-computing-poses-imminent-threat-to-blockchain-encryption" target="_blank" rel="noopener"><time>Sep 24, 2026</time><span>EU financial watchdogs warn the quantum threat to blockchain encryption could arrive before quantum computers are commercially viable.</span><em>CoinDesk</em></a>
+      <a class="news-row rv" style="--d:.15s" href="https://www.kucoin.com/news/flash/quantum-computing-threat-to-bitcoin-2026-research-cuts-resource-gap-by-20x" target="_blank" rel="noopener"><time>Mar 2026</time><span>Google Quantum AI research: fewer than 500,000 physical qubits could break Bitcoin's curve, about 20x fewer than earlier estimates.</span><em>Report via KuCoin</em></a>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="index">
   <div class="sec-head">
     <h2 class="h-lg split" data-split>Quantum threat index</h2>
@@ -153,7 +174,8 @@
     </div>
     <div class="facts">
       <div class="fact rv"><b class="count" data-to="2330" data-prefix="~">0</b><span>logical qubits estimated to break a 256-bit elliptic curve key</span></div>
-      <div class="fact rv" style="--d:.05s"><b class="count" data-to="25" data-prefix="~" data-suffix="%">0</b><span>of all bitcoin sits on addresses with an exposed public key</span></div>
+      <div class="fact rv" style="--d:.05s"><b class="count" data-to="30" data-prefix="~" data-suffix="%">0</b><span>of all bitcoin sits on addresses with an exposed public key (Glassnode estimate)</span></div>
+      <div class="fact rv" style="--d:.08s"><b class="count" data-to="20" data-suffix="x">0</b><span>fewer qubits needed to break Bitcoin's curve than earlier estimates, per Google Quantum AI research from 2026</span></div>
       <div class="fact rv" style="--d:.1s"><b class="count" data-to="3">0</b><span>post-quantum standards finalized by NIST in August 2024</span></div>
       <div class="fact rv" style="--d:.15s"><b>2029 to 2035</b><span>window of public Q-Day estimates</span></div>
       <div class="fact rv" style="--d:.2s"><b class="count" data-to="0">0</b><span>hash layers between a Solana address and its public key</span></div>
@@ -176,27 +198,71 @@
   </div>
 </section>
 
+<section class="sec" id="wallet">
+  <div class="sec-head">
+    <h2 class="h-lg split" data-split>Scan your whole Bitcoin wallet</h2>
+    <p class="rv">A Bitcoin wallet is dozens of addresses, not one. Paste your account public key and QSHIELD checks every receive and change address, then tells you exactly how much BTC sits on exposed ones.</p>
+  </div>
+  <div class="ws">
+    <form class="ws-form rv" id="wsform" autocomplete="off" novalidate>
+      <label class="sr" for="wskey">Account public key</label>
+      <div class="scan-row"><input id="wskey" class="scan-input" type="text" spellcheck="false" placeholder="Paste your xpub, ypub or zpub"><button class="btn btn-gold" type="submit">Scan wallet</button></div>
+      <p class="scan-note">Public key only. A public key lets us see balances, it can never move funds. We do not store it. Never paste a private key or seed phrase.</p>
+      <div class="ws-out" id="wsout" hidden></div>
+    </form>
+    <div class="ws-side rv" style="--d:.1s">
+      <div class="ws-stat"><b>Every address</b><span>Receive and change addresses, Legacy, Nested and Native SegWit.</span></div>
+      <div class="ws-stat"><b>Exact amounts</b><span>BTC on exposed addresses versus BTC still hidden behind a hash.</span></div>
+      <div class="ws-stat"><b>A move list</b><span>The exposed addresses with the most BTC, so you know what to move first.</span></div>
+      <span class="tag">Free during beta</span>
+    </div>
+  </div>
+  <div class="guide rv" id="find-key">
+    <h3 class="h-md">Where to find your public key</h3>
+    <p class="g-intro">Pick your wallet. It takes about 20 seconds. If your app is not listed, scan your addresses one by one with the scanner at the top.</p>
+    <div class="g-tabs" role="tablist"><button type="button" class="g-tab on" data-g="ledger" role="tab" aria-selected="true">Ledger</button><button type="button" class="g-tab" data-g="trezor" role="tab" aria-selected="false">Trezor Suite</button><button type="button" class="g-tab" data-g="exodus" role="tab" aria-selected="false">Exodus</button><button type="button" class="g-tab" data-g="sparrow" role="tab" aria-selected="false">Sparrow</button><button type="button" class="g-tab" data-g="electrum" role="tab" aria-selected="false">Electrum</button><button type="button" class="g-tab" data-g="bluewallet" role="tab" aria-selected="false">BlueWallet</button><button type="button" class="g-tab" data-g="bitbox" role="tab" aria-selected="false">BitBox</button></div>
+    <ol class="g-steps" data-gp="ledger"><li><span class="g-n">1</span><p>Open Ledger Wallet (formerly Ledger Live) and go to <b>Accounts</b>.</p><div class="g-ui"><span class="g-btn hot">Accounts</span></div></li><li><span class="g-n">2</span><p>Click your <b>Bitcoin</b> account.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">3</span><p>Click the <b>wrench icon</b> in the top right to edit the account.</p><div class="g-ui"><span class="g-btn hot">&#128295;</span></div></li><li><span class="g-n">4</span><p>Open <b>Advanced logs</b> and copy the line that starts with <b>xpub</b>.</p><div class="g-ui"><span class="g-btn">Advanced logs</span><code class="g-key">xpub6C…</code></div></li></ol><ol class="g-steps" data-gp="trezor" hidden><li><span class="g-n">1</span><p>Open Trezor Suite and pick your <b>Bitcoin</b> account in the sidebar.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">2</span><p>Open the <b>Details</b> tab.</p><div class="g-ui"><span class="g-btn hot">Details</span></div></li><li><span class="g-n">3</span><p>Click <b>Show public key</b> and copy the text.</p><div class="g-ui"><span class="g-btn hot">Show public key</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="exodus" hidden><li><span class="g-n">1</span><p>Go to the <b>Wallet</b> overview and select <b>Bitcoin</b>.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">2</span><p>Click the <b>three dots</b> in the top right.</p><div class="g-ui"><span class="g-btn hot">&#8943;</span></div></li><li><span class="g-n">3</span><p>Choose <b>Export your xpub key</b> and copy it.</p><div class="g-ui"><span class="g-btn hot">Export your xpub key</span><code class="g-key">xpub6D…</code></div></li></ol><ol class="g-steps" data-gp="sparrow" hidden><li><span class="g-n">1</span><p>Open your wallet and click <b>Settings</b> on the left.</p><div class="g-ui"><span class="g-btn hot">Settings</span></div></li><li><span class="g-n">2</span><p>In <b>Keystores</b>, scroll to the bottom.</p><div class="g-ui"><span class="g-btn">Keystores</span></div></li><li><span class="g-n">3</span><p>Copy the <b>xpub / zpub</b> field.</p><div class="g-ui"><span class="g-btn hot">xpub / zpub</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="electrum" hidden><li><span class="g-n">1</span><p>Open your wallet and click the <b>Wallet</b> menu.</p><div class="g-ui"><span class="g-btn hot">Wallet</span></div></li><li><span class="g-n">2</span><p>Choose <b>Information</b>.</p><div class="g-ui"><span class="g-btn hot">Information</span></div></li><li><span class="g-n">3</span><p>Copy the <b>Master Public Key</b>.</p><div class="g-ui"><span class="g-btn hot">Master Public Key</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="bluewallet" hidden><li><span class="g-n">1</span><p>Open your Bitcoin wallet and tap the <b>three dots</b> in the top right.</p><div class="g-ui"><span class="g-btn hot">&#8943;</span></div></li><li><span class="g-n">2</span><p>Under <b>Options</b>, tap <b>Show Wallet XPUB</b>.</p><div class="g-ui"><span class="g-btn hot">Show Wallet XPUB</span></div></li><li><span class="g-n">3</span><p>Copy the key shown under the QR code.</p><div class="g-ui"><span class="g-btn">Copy</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="bitbox" hidden><li><span class="g-n">1</span><p>Open the BitBoxApp and select your <b>Bitcoin</b> account on the left.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">2</span><p>Click the <b>info (i)</b> button next to the account name.</p><div class="g-ui"><span class="g-btn hot">i</span></div></li><li><span class="g-n">3</span><p>Copy the extended public key.</p><div class="g-ui"><span class="g-btn">Copy</span><code class="g-key">zpub6r…</code></div></li></ol>
+    <p class="g-note">Menu names can differ slightly between app versions. Never copy anything called private key, xprv or seed phrase.</p>
+  </div>
+</section>
+
+<section class="sec" id="alerts">
+  <div class="al rv">
+    <div class="al-copy">
+      <h2 class="h-lg">Get warned the moment a wallet gets exposed.</h2>
+      <p>The QSHIELD bot watches your wallets around the clock. You get a Telegram message when a protected address sends its first transaction, or when new funds land on an address that is already exposed.</p>
+      <div class="al-btns"><a class="btn btn-gold" id="botlink" href="#" target="_blank" rel="noopener">Open the bot on Telegram</a><a class="btn btn-ghost" href="docs.html#alerts">How it works</a></div>
+      <p class="scan-note" id="botnote">Free during beta for up to 3 wallets.</p>
+    </div>
+    <div class="al-chat" aria-hidden="true">
+      <div class="msg me">/watch bc1q8c6f…7a2w</div>
+      <div class="msg">👁 Watching on Bitcoin<br>Right now: 🟢 PROTECTED, 0.84 BTC</div>
+      <div class="msg alert">🚨 <b>Your wallet just became exposed</b><br>It sent its first transaction, so its public key is now on-chain for good.</div>
+    </div>
+  </div>
+</section>
+
 <section class="token" id="token">
   <div class="media"><img src="media/token.jpg" alt="" loading="lazy"><video data-src="media/token.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   <div class="token-in">
     <div class="eyebrow rv"><i></i>Utility token</div>
     <h2 class="h-xl"><span class="gold-text">$QSHLD</span></h2>
-    <p class="lede rv">The scanner is free and stays free. $QSHLD unlocks the tools built on top of it, and premium actions burn tokens when you use them.</p>
+    <p class="lede rv">The single address scan is free and stays free. Watching wallets, full wallet scans and reports are free during the beta and move behind $QSHLD at launch. Paid actions burn tokens.</p>
     <div class="ca rv"><span>Contract</span><code id="ca-val">Coming soon</code><button type="button" class="btn btn-ghost" id="ca-copy" hidden>Copy</button><a class="btn btn-gold" id="ca-buy" href="#" target="_blank" rel="noopener" hidden>Buy</a></div>
     <div class="tiers">
-      <div class="tier rv"><div class="t-top"><h3>Scout</h3><span class="tag">Coming</span></div><div class="t-amt"><b class="count" data-to="100">0</b>$QSHLD held</div><ul><li>Watchlist for up to 3 wallets</li><li>Weekly threat index digest</li><li>Private holder community</li></ul></div>
-      <div class="tier main rv" style="--d:.1s"><div class="t-top"><h3>Sentinel</h3><span class="tag">Coming</span></div><div class="t-amt"><b class="count" data-to="1000">0</b>$QSHLD held</div><ul><li>Instant alert when a watched wallet gets exposed</li><li>Migration checklist for your wallet type</li><li>Watchlist for up to 25 wallets</li></ul></div>
-      <div class="tier rv" style="--d:.2s"><div class="t-top"><h3>Fortress</h3><span class="tag">Coming</span></div><div class="t-amt"><b class="count" data-to="10000">0</b>$QSHLD held</div><ul><li>Monitoring across all six chains</li><li>Early access to vault integrations</li><li>Votes on the readiness scores</li></ul></div>
+      <div class="tier rv"><div class="t-top"><h3>Scout</h3><span class="tag">At launch</span></div><div class="t-amt"><b class="count" data-to="100">0</b>$QSHLD held</div><ul><li>Telegram alerts for up to 5 wallets</li><li>Full Bitcoin wallet scans</li><li>Weekly Q-Day digest</li></ul></div>
+      <div class="tier main rv" style="--d:.1s"><div class="t-top"><h3>Sentinel</h3><span class="tag">At launch</span></div><div class="t-amt"><b class="count" data-to="1000">0</b>$QSHLD held</div><ul><li>Telegram alerts for up to 25 wallets</li><li>Migration checklist for your wallet type</li><li>Priority checks every few minutes</li></ul></div>
+      <div class="tier rv" style="--d:.2s"><div class="t-top"><h3>Fortress</h3><span class="tag">At launch</span></div><div class="t-amt"><b class="count" data-to="10000">0</b>$QSHLD held</div><ul><li>Monitoring across all six chains</li><li>Early access to vault integrations</li><li>Votes on the readiness scores</li></ul></div>
     </div>
-    <p class="burn rv"><b>Deflationary by design.</b> Deep scans, reports and monitoring burn $QSHLD on-chain. No minting, no inflation.</p>
+    <p class="burn rv"><b>Deflationary by design.</b> Wallet reports and API calls are paid in $QSHLD and burned on-chain. No minting, no inflation.</p>
   </div>
 </section>
 
 <section class="sec" id="roadmap">
   <div class="sec-head"><h2 class="h-lg split" data-split>What is live and what comes next</h2></div>
   <div class="road">
-    <div class="phase rv"><span class="ph live">Live</span><h3>Exposure scanner</h3><p>Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon. Threat index and chain readiness scores.</p></div>
-    <div class="phase rv" style="--d:.1s"><span class="ph build">Building</span><h3>Alerts and watchlists</h3><p>$QSHLD launch. A bot that watches your wallets and pings you the moment one gets exposed.</p></div>
+    <div class="phase rv"><span class="ph live">Live</span><h3>Scanner, wallet scan and alerts</h3><p>Six chain exposure scanner, full Bitcoin wallet scans from an xpub and a Telegram bot that warns you when a wallet gets exposed.</p></div>
+    <div class="phase rv" style="--d:.1s"><span class="ph build">Building</span><h3>$QSHLD launch</h3><p>Holder tiers unlock more watched wallets, faster checks and wallet reports. Paid actions burn tokens.</p></div>
     <div class="phase rv" style="--d:.2s"><span class="ph next">Next</span><h3>Migration and vaults</h3><p>Step by step migration guides per wallet, an API for exchanges, and integration with open source quantum resistant vaults.</p></div>
   </div>
 </section>

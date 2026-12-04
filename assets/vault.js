@@ -107,6 +107,51 @@ if (!RM) document.addEventListener('click', e => {
   if (!sparkRun) { sparkRun = true; requestAnimationFrame(sparkLoop); }
 });
 
+
+/* burn demo */
+(() => {
+  const row = $('#bd-row'); if (!row) return;
+  const log = $('#bd-log'), balEl = $('#bd-bal'), usedEl = $('#bd-used');
+  const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+  let tiles = [], next = 0, bal = 10, busy = false;
+  const add = () => {
+    const i = tiles.length, el = document.createElement('div');
+    el.className = 'bt'; el.innerHTML = `<small>CODE #${i + 1}</small><code>0x${rnd()}</code><em>Waiting</em>`;
+    row.appendChild(el); tiles.push(el);
+  };
+  for (let i = 0; i < 8; i++) add();
+  const paint = () => tiles.forEach((t, i) => {
+    t.classList.toggle('next', i === next);
+    if (i === next) t.querySelector('em').textContent = 'Ready';
+  });
+  const say = (t, cls) => { const li = document.createElement('li'); li.textContent = t; if (cls) li.className = cls; log.prepend(li); while (log.children.length > 4) log.lastChild.remove(); };
+  const center = el => row.scrollTo({ left: el.offsetLeft - row.clientWidth / 2 + el.clientWidth / 2, behavior: RM ? 'auto' : 'smooth' });
+  paint();
+  $('#bd-go').addEventListener('click', () => {
+    if (busy) return;
+    if (bal <= 0) { say('Vault is empty. Reload the page to refill the demo.', 'no'); return; }
+    busy = true;
+    const t = tiles[next];
+    t.classList.add('signing'); t.querySelector('em').textContent = 'Signing';
+    setTimeout(() => {
+      t.classList.remove('signing', 'next'); t.classList.add('used', 'burn'); t.querySelector('em').textContent = 'Burned';
+      setTimeout(() => t.classList.remove('burn'), 800);
+      bal -= 1; balEl.textContent = (bal / 10).toFixed(2) + ' ETH';
+      usedEl.textContent = next + 1;
+      say(`Code #${next + 1} signed 0.1 ETH out and is now burned. Code #${next + 2} takes over.`, 'ok');
+      next++;
+      if (tiles.length - next < 5) { add(); add(); }
+      paint(); center(tiles[next]); busy = false;
+    }, RM ? 50 : 1000);
+  });
+  $('#bd-steal').addEventListener('click', () => {
+    if (!next) { say('Nothing to steal yet. Make a withdrawal first.'); return; }
+    const i = Math.floor(Math.random() * next), t = tiles[i];
+    t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); center(t);
+    say(`Rejected. Code #${i + 1} is already burned, the vault ignores it. Your funds stay put.`, 'no');
+  });
+})();
+
 /* ================= vault app ================= */
 
 const E = window.ethers, CFG = window.QS_VAULT;

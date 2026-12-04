@@ -48,7 +48,7 @@
     <ul class="nav-links">
       <li><a href="/">Scanner</a></li>
       <li><a href="#app">Open vault</a></li>
-      <li><a href="#how">How it works</a></li>
+      <li><a href="#burn">See it work</a></li>
       <li><a href="#why">Why hashes</a></li>
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="/docs#vault">Docs</a></li>
@@ -223,23 +223,43 @@
   </div>
 </section>
 
+<section class="sec bdsec" id="burn">
+  <div class="sec-head">
+    <h2 class="h-lg split" data-split>Watch a code burn</h2>
+    <p class="rv">This is what happens inside the vault every time you take money out. Hit the button and see for yourself.</p>
+  </div>
+  <div class="bd rv">
+    <div class="bd-top">
+      <div><span class="vlabel">Demo vault</span><b class="bd-bal" id="bd-bal">1.00 ETH</b></div>
+      <div class="bd-used"><span class="vlabel">Codes burned</span><b id="bd-used">0</b></div>
+    </div>
+    <div class="bd-row" id="bd-row" aria-live="polite"></div>
+    <div class="bd-ctrl">
+      <button type="button" class="btn btn-gold" id="bd-go">Withdraw 0.1 ETH</button>
+      <button type="button" class="btn btn-ghost" id="bd-steal">Try to reuse an old code</button>
+    </div>
+    <ul class="bd-log" id="bd-log"><li>Your vault holds 1 ETH. Code #1 is ready.</li></ul>
+    <p class="bd-note">Demo only, nothing touches a real chain. The real vault does exactly this, with 67 hash chains per code.</p>
+  </div>
+</section>
+
 <section class="sec" id="why">
   <div class="sec-head">
-    <h2 class="h-lg split" data-split>Curves break. Hashes hold.</h2>
-    <p class="rv">Quantum computers are not equally good at everything. They are very good at one specific math problem, and today's wallets are built on exactly that problem.</p>
+    <h2 class="h-lg split" data-split>Why quantum is bad at this</h2>
+    <p class="rv">Quantum computers are not magic. They are insanely good at one kind of math, and today's wallets happen to be built on exactly that kind.</p>
   </div>
   <div class="why">
     <div class="why-card bad rv">
       <span class="why-tag">Normal wallets</span>
-      <h3>Elliptic curves</h3>
-      <p>ECDSA and Ed25519 protect almost every wallet today. Shor's algorithm on a large enough quantum computer turns a public key back into the private key. Every key already on-chain would be open.</p>
+      <h3>A lock with a hidden pattern</h3>
+      <p>Almost every wallet today uses curve math. That math has a hidden pattern, and quantum computers have a trick called Shor's algorithm that finds exactly that pattern. It rebuilds your private key from the public one. Every key that ever touched the chain is exposed.</p>
       <div class="why-meter"><i style="--w:6%"></i></div>
       <small>Broken by Shor's algorithm</small>
     </div>
     <div class="why-card good rv" style="--d:.1s">
       <span class="why-tag">QSHIELD Vault</span>
-      <h3>Hash functions</h3>
-      <p>The vault checks Winternitz signatures built from Keccak256. The best known quantum attack on hashes, Grover's algorithm, only speeds up guessing and still leaves about 128 bits of security. Hash-based signatures are one of the families NIST standardized for the post-quantum era (SLH-DSA, FIPS 205).</p>
+      <h3>A hash is a blender</h3>
+      <p>You can't turn a smoothie back into fruit. A hash has no pattern to find, so the best quantum trick (Grover's algorithm) can only guess faster. That still leaves about 2<sup>128</sup> guesses, more than every computer on earth could try before the sun burns out. Hash-based signatures are on NIST's post-quantum list (SLH-DSA, FIPS 205).</p>
       <div class="why-meter"><i style="--w:92%"></i></div>
       <small>Grover only halves the bits</small>
     </div>
@@ -259,6 +279,18 @@
         <li><b>On your phone</b><span>Installs like an app, works in any browser.</span></li>
       </ul>
     </div>
+  </div>
+  <div class="vcold rv">
+    <div class="vc-copy">
+      <span class="tag" style="align-self:flex-start">For big bags</span>
+      <h3>QSHIELD Cold</h3>
+      <p>Your backup and a tiny signing app on a USB stick. You sign on a laptop that never goes online, the signature comes out as a QR code, your phone scans it and sends it. Your secret never touches the internet.</p>
+    </div>
+    <ol class="vc-steps">
+      <li><b>1</b><span>Plug the stick into an offline laptop</span></li>
+      <li><b>2</b><span>Sign the withdrawal, get a QR code</span></li>
+      <li><b>3</b><span>Scan it with your phone, done</span></li>
+    </ol>
   </div>
 </section>
 
@@ -290,6 +322,8 @@
 <section class="sec" id="faq">
   <div class="sec-head"><h2 class="h-lg split" data-split>Questions</h2></div>
   <div class="faq">
+    <details class="rv"><summary>Do I need a USB stick or special hardware?</summary><p>No. Your browser makes the keys and you get one encrypted backup file. Keep it in iCloud, Google Drive, an email to yourself or on a USB stick, wherever you like. Without your password the file is useless to anyone who finds it.</p></details>
+    <details class="rv"><summary>What exactly is the backup file?</summary><p>A small encrypted file holding the one secret all your codes come from. Think of the old bank TAN lists: the file is the whole list, and every code on it works exactly once.</p></details>
     <details class="rv"><summary>Can QSHIELD move my funds?</summary><p>No. The vault has no owner, no admin key and no upgrade path. Only a valid one-time signature from your keys moves anything.</p></details>
     <details class="rv"><summary>What if a withdrawal gets stuck?</summary><p>The app keeps the signed withdrawal and sends the exact same one again. It never signs something new with a key that already signed. That rule is what keeps one-time keys safe.</p></details>
     <details class="rv"><summary>Why does every key work only once?</summary><p>A Winternitz key reveals part of its secret when it signs. One signature is safe. Two different signatures from the same key could let someone forge a third. So the vault retires every key right after it is used.</p></details>

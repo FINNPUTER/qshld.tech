@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 QSHIELD. All rights reserved.
-   QSHIELD Vault signer. Same code as client/wots.js in the vault repo, loaded as a classic script. */
+   QSHIELD signer for vault and wallet. Same code as client/wots.js in the vault repo, loaded as a classic script. */
 (function () {
 // QSHIELD Vault: Winternitz one-time signatures (Keccak256, w = 16) for the browser and Node.
 // Mirrors src/WOTS.sol and test/utils/WotsSigner.sol byte for byte.
@@ -57,7 +57,20 @@ function createWots(keccak256) {
     )));
   }
 
-  return { pkHash, sign, digest, digits, hex, bytes };
+  // Same as QShieldWallet._digest. op = { kind, to, token, amount, fee, nextPkHash }, data = call data as Uint8Array
+  function walletDigest({ chainId, wallet, nonce, op, data }) {
+    const DOMAIN = keccak256(enc.encode('QSHIELD_WALLET_V1'));
+    return hex(keccak256(cat(
+      DOMAIN, word(chainId), addr(wallet), word(nonce),
+      word(op.kind), addr(op.to), addr(op.token), word(op.amount), word(op.fee), keccak256(data || new Uint8Array(0)), bytes(op.nextPkHash)
+    )));
+  }
+
+  // An independent master secret for another product, so one backup never signs for two contracts
+  // with the same one-time key. label is a short ASCII string.
+  const subMaster = (master, label) => keccak256(cat(tag(label), master));
+
+  return { pkHash, sign, digest, walletDigest, subMaster, digits, hex, bytes };
 }
 
 window.createWots = createWots;

@@ -1,0 +1,22 @@
+/* QSHIELD Wallet page. Builds on qs.css and vault.css. */
+.whero .media img{object-position:60% 50%}
+.wrecv{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:14px}
+.wrecv code{display:block;font-size:.84rem;color:var(--frost);word-break:break-all;line-height:1.5}
+.vbox .vrow .btn{width:auto;flex:1 1 150px}
+.wsub{margin-top:26px}
+.wtok{list-style:none;display:grid;gap:6px;margin:10px 0 12px}
+.wtok li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.025);font-size:.9rem}
+.wtok li.vempty{color:var(--dim)}
+.wtok li b{font-weight:700;color:var(--frost)}
+.wtok li span{color:var(--mist);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtok li button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:.8rem;padding:4px}
+.wadd{display:flex;gap:8px}
+.wadd input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(2,3,6,.6);color:var(--frost);font:inherit;font-size:.86rem}
+.wadd input:focus{outline:none;border-color:rgba(243,209,156,.6)}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.wcards .spot{padding:28px;text-align:left}
+.wcards h3{font-family:var(--d);font-weight:500;font-size:1.35rem;margin:10px 0 8px}
+.wcards p{color:var(--mist);font-size:.95rem;line-height:1.65}
+.wallet-page .vapp a:not(.btn):not(.vmini){color:var(--gold)}
+@media (max-width:900px){.wcards{grid-template-columns:1fr}}
+@media (max-width:560px){.wadd{flex-direction:column}.wadd .vmini{align-self:flex-start}}

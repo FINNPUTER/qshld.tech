@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QSHIELD Wallet | Send and receive with one-time hash keys</title>
+<meta name="description" content="A wallet that signs with one-time hash keys made in your browser. No browser extension, no seed phrase, gas handled for you. Testnet on Robinhood Chain.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qshld.tech/wallet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qshld.tech/wallet">
+<meta property="og:title" content="QSHIELD Wallet | Send and receive with one-time hash keys">
+<meta property="og:description" content="A wallet that signs with one-time hash keys. No extension, no seed phrase, gas handled for you. Testnet on Robinhood Chain.">
+<meta property="og:image" content="https://qshld.tech/og-vault.jpg">
+<meta property="og:image:secure_url" content="https://qshld.tech/og-vault.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QSHIELD Vault: a gold vault door with a glowing qubit core">
+<meta property="og:site_name" content="QSHIELD">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QSHIELD Wallet | Send and receive with one-time hash keys">
+<meta name="twitter:description" content="A wallet that signs with one-time hash keys. Gas handled for you.">
+<meta name="twitter:image" content="https://qshld.tech/og-vault.jpg">
+<meta name="theme-color" content="#020306">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="assets/fonts/clash-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/vault-key.jpg" as="image">
+<link rel="stylesheet" href="assets/qs.css">
+<link rel="stylesheet" href="assets/vault.css">
+<link rel="stylesheet" href="assets/wallet.css">
+</head>
+<body class="vault-page wallet-page">
+<div class="grain" aria-hidden="true"></div>
+
+<div class="tn-bar">Testnet only. Not audited yet. Do not send real funds.</div>
+
+<header class="nav-wrap" id="navwrap">
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="brand"><img src="assets/logo-128.png" alt="" width="30" height="30"><span>QSHIELD</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Scanner</a></li>
+      <li><a href="/vault">Vault</a></li>
+      <li><a href="#app">Wallet</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/docs#wallet">Docs</a></li>
+    </ul>
+    <a href="#app" class="btn btn-gold">Open wallet</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero vhero whero" id="hero">
+  <div class="media"><img src="media/vault-key.jpg" alt=""></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="eyebrow rv"><i></i>QSHIELD Wallet, testnet edition</div>
+    <h1 class="h-xl rv">A wallet that signs with <span class="gold-text">one-time hash keys.</span></h1>
+    <p class="lede rv" style="--d:.2s">No browser extension. No seed phrase. No gas to buy. Your keys are made right here in your browser and every one works exactly once. Quantum computers are bad at breaking hashes, and that is the whole lock.</p>
+    <div class="vhero-btns rv" style="--d:.3s"><a href="#app" class="btn btn-gold">Open the wallet</a><a href="#how" class="btn btn-ghost">How it works</a></div>
+  </div>
+</section>
+
+<section class="sec vapp-sec" id="app">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-head">
+    <h2 class="h-lg rv">Open your wallet</h2>
+    <p class="rv">About one minute. It runs on a test network, so everything in it is play money. Nothing to install.</p>
+  </div>
+
+  <div class="vapp rv" id="wapp">
+    <ol class="vsteps-bar" id="w-bar">
+      <li data-s="1"><b>1</b><span>Keys</span></li>
+      <li data-s="2"><b>2</b><span>Backup</span></li>
+      <li data-s="3"><b>3</b><span>Wallet</span></li>
+    </ol>
+
+    <div class="vp" id="q-load"><h3>One moment</h3><p>Checking the network.</p></div>
+
+    <div class="vp" id="q-soon" hidden>
+      <h3>The wallet opens soon</h3>
+      <p>The wallet contracts and the gas server are being set up. Check back shortly. Meanwhile you can try the <a href="/vault">QSHIELD Vault</a> or <a href="/">scan your wallet</a>.</p>
+    </div>
+
+    <div class="vp" id="q-start" hidden>
+      <h3>New here or coming back?</h3>
+      <div class="vchoice">
+        <button type="button" class="vcard" id="w-new"><b>Create a new wallet</b><span>Make keys, save the backup, done. Free.</span></button>
+        <button type="button" class="vcard" id="w-restore"><b>Restore from backup</b><span>Load your backup file to open your wallet on this device.</span></button>
+      </div>
+    </div>
+
+    <form class="vp" id="q-new" hidden autocomplete="off" novalidate>
+      <h3>Pick a strong password</h3>
+      <p>It encrypts your backup file. There is no seed phrase and nobody can reset the password. Lose the file or the password and the wallet is gone for good, also for us.</p>
+      <label class="vf"><span>Password, at least 10 characters</span><input type="password" id="w-pw1" minlength="10" autocomplete="new-password"></label>
+      <label class="vf"><span>Repeat password</span><input type="password" id="w-pw2" autocomplete="new-password"></label>
+      <div class="vrow"><button class="btn btn-gold" type="submit">Make my keys</button><button class="btn btn-ghost" type="button" data-back>Back</button></div>
+    </form>
+
+    <form class="vp" id="q-verify" hidden autocomplete="off" novalidate>
+      <h3>Prove you saved the backup</h3>
+      <p>Your backup file just downloaded. Store it somewhere safe, then pick it here and enter the password. Your wallet is created right after this check.</p>
+      <label class="vf"><span>Backup file</span><input type="file" id="w-file" accept=".json,application/json"></label>
+      <label class="vf"><span>Password</span><input type="password" id="w-pw3" autocomplete="current-password"></label>
+      <div class="vrow"><button class="btn btn-gold" type="submit">Check backup and create wallet</button><button class="btn btn-ghost" type="button" id="w-redl">Download again</button></div>
+    </form>
+
+    <form class="vp" id="q-restore" hidden autocomplete="off" novalidate>
+      <h3>Restore your wallet</h3>
+      <label class="vf"><span>Backup file</span><input type="file" id="w-rfile" accept=".json,application/json"></label>
+      <label class="vf"><span>Password</span><input type="password" id="w-rpw" autocomplete="current-password"></label>
+      <div class="vrow"><button class="btn btn-gold" type="submit">Restore</button><button class="btn btn-ghost" type="button" data-back>Back</button></div>
+    </form>
+
+    <div class="vp" id="q-dash" hidden>
+      <div class="vdash-top">
+        <div>
+          <span class="vlabel">Your wallet address</span>
+          <div class="vaddr"><code id="w-addr"></code><button type="button" class="vmini" id="w-copy">Copy</button><a class="vmini" id="w-explorer" target="_blank" rel="noopener">Explorer</a></div>
+        </div>
+        <div class="vbal"><span class="vlabel">Balance</span><b id="w-bal">0</b><small id="w-keys"></small></div>
+      </div>
+
+      <div class="vpending" id="w-pending" hidden>
+        <p id="w-ptext"></p>
+        <div class="vrow"><button class="btn btn-gold" type="button" id="w-resend">Send it again</button></div>
+      </div>
+
+      <div class="vgrid">
+        <div class="vbox">
+          <h4>Receive</h4>
+          <p>Send test ETH or any token on <b id="w-net">Robinhood Chain Testnet</b> to your wallet address. Need test ETH? Grab some from the faucet.</p>
+          <div class="wrecv"><code id="w-addr2"></code></div>
+          <div class="vrow"><button class="btn btn-gold" type="button" id="w-copy2">Copy address</button><a class="btn btn-ghost" id="w-faucet" target="_blank" rel="noopener">Get test ETH</a></div>
+          <h4 class="wsub">Tokens</h4>
+          <ul class="wtok" id="w-tokens"><li class="vempty">No tokens added yet.</li></ul>
+          <form class="wadd" id="w-tform" autocomplete="off" novalidate>
+            <input type="text" id="w-taddr" spellcheck="false" placeholder="Token address 0x..." aria-label="Token address">
+            <button class="vmini" type="submit">Add token</button>
+          </form>
+        </div>
+        <form class="vbox" id="w-sform" autocomplete="off" novalidate>
+          <h4>Send</h4>
+          <p>Signed in your browser with your next one-time key. Our gas server delivers it and pays the gas. It cannot change a single byte.</p>
+          <label class="vf"><span>Recipient</span><input type="text" id="w-to" spellcheck="false" placeholder="0x..."></label>
+          <div class="vf2">
+            <label class="vf"><span>Asset</span><select id="w-asset"><option value="eth">ETH</option></select></label>
+            <label class="vf"><span>Amount</span><input type="text" inputmode="decimal" id="w-amt" placeholder="0.005"></label>
+          </div>
+          <p class="vnote" id="w-fee" hidden></p>
+          <label class="vf" id="w-upw-wrap"><span>Backup password (unlocks your keys for 15 minutes)</span><input type="password" id="w-upw" autocomplete="current-password"></label>
+          <button class="btn btn-gold" type="submit">Sign and send</button>
+        </form>
+      </div>
+
+      <div class="vhist">
+        <h4>Activity</h4>
+        <ul id="w-hist"><li class="vempty">Nothing yet.</li></ul>
+      </div>
+
+      <div class="vrow vtools">
+        <button type="button" class="vmini" id="w-lock" hidden>Lock keys</button>
+        <button type="button" class="vmini" id="w-backup">Download backup</button>
+        <button type="button" class="vmini warn" id="w-forget">Remove from this device</button>
+      </div>
+    </div>
+
+    <p class="vmsg" id="w-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="sec-head">
+    <h2 class="h-lg rv">How it works</h2>
+    <p class="rv">Three things make this wallet different from the one you use today.</p>
+  </div>
+  <div class="wcards">
+    <article class="spot rv"><span class="sc-n">01</span><h3>One-time hash keys</h3><p>A normal wallet signs everything with the same key, using elliptic curve math. This wallet signs every action with a fresh key built from hashes. Once a key is used it is burned, and the next one takes over.</p></article>
+    <article class="spot rv" style="--d:.08s"><span class="sc-n">02</span><h3>Your wallet is a contract</h3><p>The wallet lives on chain as its own small contract. It only checks the hash key. It has no owner, no admin and no upgrade switch, and it never looks at an elliptic curve signature.</p></article>
+    <article class="spot rv" style="--d:.16s"><span class="sc-n">03</span><h3>Gas is handled</h3><p>You sign, our gas server delivers. It can only pass your signed action along or not. Change the amount or the recipient and the signature is void. On testnet the gas is on us.</p></article>
+  </div>
+
+  <div class="vs rv">
+    <div class="vs-row vs-head"><span></span><span>QSHIELD Vault</span><span>QSHIELD Wallet</span></div>
+    <div class="vs-row"><span>Made for</span><span>Storing</span><span class="g">Daily use</span></div>
+    <div class="vs-row"><span>Needs a browser wallet</span><span>Yes, for gas</span><span class="g">No</span></div>
+    <div class="vs-row"><span>Who pays gas</span><span>You</span><span class="g">Gas server</span></div>
+    <div class="vs-row"><span>The lock</span><span class="g">One-time hash keys</span><span class="g">One-time hash keys</span></div>
+    <div class="vs-row"><span>Extra safety net</span><span class="g">Recovery key, daily limits</span><span>Daily limits</span></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sec-head"><h2 class="h-lg rv">Questions</h2></div>
+  <div class="faq">
+    <details class="rv"><summary>Do I need MetaMask or a USB stick?</summary><p>No. The wallet runs in your browser, on desktop and phone. A USB version for offline signing (QSHIELD Cold) is planned for people who hold a lot.</p></details>
+    <details class="rv"><summary>Where are my keys?</summary><p>They are made in your browser and stored there encrypted with your password. The backup file holds the same encrypted secret. We never see either one.</p></details>
+    <details class="rv"><summary>What can the gas server do with my wallet?</summary><p>Deliver what you signed, or not deliver it. It cannot move funds, change an amount or pick a new recipient. If it is ever offline, your signed action stays valid and can be delivered later.</p></details>
+    <details class="rv"><summary>Why is quantum bad at this?</summary><p>Today's wallets rely on a math problem that quantum computers are built to solve. Hashes have no such shortcut. The best known quantum attack only halves the security level of a hash, and that still leaves an astronomically large number of tries.</p></details>
+    <details class="rv"><summary>Which coins work?</summary><p>ETH and ERC-20 tokens on Robinhood Chain testnet for now. More EVM chains follow. Bitcoin and Solana work differently and are covered by our scanner and alerts, not by this wallet.</p></details>
+    <details class="rv"><summary>Can I add it to my phone's home screen?</summary><p>Yes. Open this page on your phone, tap share and then "Add to Home Screen". Restore your backup file there to use the same wallet.</p></details>
+    <details class="rv"><summary>Is this live with real money?</summary><p>No. Testnet only until an external audit is done. The whole chain around the wallet (bridges, other contracts, the network itself) keeps its normal security.</p></details>
+  </div>
+</section>
+
+<section class="legal"><p><strong>Disclaimer.</strong> QSHIELD Wallet is experimental software running on test networks. The contracts have not been audited. Do not send real funds. Test tokens have no value. Nothing here is financial advice or a guarantee of security. You alone control your backup file and password. If you lose them, nobody can recover your wallet.</p></section>
+</main>
+
+<footer class="foot">
+  <a href="/" class="brand"><img src="assets/logo-128.png" alt="" width="26" height="26"><span>QSHIELD</span></a>
+  <nav class="foot-links" aria-label="Footer"><a href="/">Scanner</a><a href="/vault">Vault</a><a href="/docs#wallet">Wallet docs</a><a href="/docs">Docs</a></nav>
+  <span class="foot-c">&copy; 2026 QSHIELD</span>
+</footer>
+
+<script src="assets/ethers.umd.min.js" defer></script>
+<script src="assets/wots.js" defer></script>
+<script src="assets/wallet-config.js" defer></script>
+<script src="assets/wallet.js" defer></script>
+<script src="assets/menu.js" defer></script>
+</body>
+</html>

@@ -41,9 +41,10 @@
     <ul class="nav-links">
       <li><a href="/#how">How it works</a></li>
       <li><a href="/#qday">Q-Day watch</a></li>
-      <li><a href="/#wallet">Wallet scan</a></li>
+      <li><a href="/#wallet">BTC scan</a></li>
       <li><a href="/#alerts">Alerts</a></li>
       <li><a href="/vault">Vault</a></li>
+      <li><a href="/wallet">Wallet</a></li>
       <li><a href="/#token">$QSHLD</a></li>
       <li><a href="/docs" class="on" aria-current="page">Docs</a></li>
     </ul>
@@ -53,7 +54,7 @@
 
 <div class="doc-wrap">
   <aside class="doc-side"><nav aria-label="Docs">
-    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#vault">QSHIELD Vault</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#vault">QSHIELD Vault</a><a href="#wallet">QSHIELD Wallet</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
   </nav></aside>
 
   <main class="doc">
@@ -179,6 +180,30 @@
         <div class="tr"><span><code>QShieldVaultFactory</code></span><span>Creates vaults. Has no rights over them.</span></div>
         <div class="tr"><span><code>QShieldVault</code></span><span>Holds ETH and ERC-20 tokens. Only <code>execute</code> with a valid one-time signature moves funds.</span></div>
         <div class="tr"><span><code>WOTS</code></span><span>The Winternitz verifier used by the vault.</span></div>
+      </div>
+    </section>
+
+    <section id="wallet">
+      <h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
+      <p>A wallet for daily use that signs with the same one-time hash keys as the vault. It needs no browser extension and no seed phrase. Open it at <a href="/wallet">qshld.tech/wallet</a>. Testnet only and not audited yet, do not send real funds.</p>
+      <h3>How it works</h3>
+      <ul class="list">
+        <li>Your wallet is its own small contract. Its address depends only on your first key, so the app can find it again from the backup file alone.</li>
+        <li>Every action is a Winternitz signature over chain id, wallet address, nonce, operation, recipient, token, amount, fee, the hash of any call data and the hash of the next key.</li>
+        <li>You sign in the browser. The QSHIELD gas server submits the signed action and pays the gas. It can deliver the action or not deliver it. It cannot change it, and anyone else may deliver it too.</li>
+        <li>The contract can send ETH and ERC-20 tokens, call other contracts and enforce a daily limit per token.</li>
+      </ul>
+      <h3>Good to know</h3>
+      <ul class="list">
+        <li>The wallet has its own backup file. A vault backup does not open a wallet and the two never share a key.</li>
+        <li>If a signed transfer has not arrived yet, the app sends the same signed message again and refuses to sign a new one with that key.</li>
+        <li>On testnet the gas is paid by us. A signed action can carry a small fee in ETH for whoever delivers it.</li>
+        <li>The gas server uses a normal key for its own gas account. That account has no rights over any wallet.</li>
+      </ul>
+      <div class="table">
+        <div class="tr th"><span>Contract</span><span>What it does</span></div>
+        <div class="tr"><span><code>QShieldWalletFactory</code></span><span>Creates wallets at a predictable address. Has no rights over them.</span></div>
+        <div class="tr"><span><code>QShieldWallet</code></span><span>Holds ETH and tokens. Only <code>execute</code> with a valid one-time signature does anything.</span></div>
       </div>
     </section>
 

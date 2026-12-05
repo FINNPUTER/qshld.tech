@@ -18,5 +18,18 @@
 .wcards h3{font-family:var(--d);font-weight:500;font-size:1.35rem;margin:10px 0 8px}
 .wcards p{color:var(--mist);font-size:.95rem;line-height:1.65}
 .wallet-page .vapp a:not(.btn):not(.vmini){color:var(--gold)}
-@media (max-width:900px){.wcards{grid-template-columns:1fr}}
+.wswap{margin-top:14px}
+.wwords{margin-top:18px;border-color:rgba(243,209,156,.35)}
+.wwords .btn{width:auto}
+.wwordgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px;padding:0}
+.wwordgrid li{display:flex;gap:8px;align-items:baseline;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.95rem;color:var(--frost);font-weight:700}
+.wwordgrid li span{color:var(--dim);font-weight:500;font-size:.78rem;min-width:1.4em}
+.wlink{margin-top:14px;align-self:flex-start}
+.vf textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(2,3,6,.6);color:var(--frost);font:inherit;font-size:.95rem;line-height:1.5;resize:vertical}
+.vf textarea:focus{outline:none;border-color:rgba(243,209,156,.6)}
+@media (max-width:700px){.wwordgrid{grid-template-columns:repeat(2,1fr)}}
+.wswap-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.wquote{min-height:1.5em;margin:2px 0 12px;color:var(--safe)}
+.wswap .btn{width:100%}
+@media (max-width:900px){.wcards{grid-template-columns:1fr}.wswap-row{grid-template-columns:1fr}}
 @media (max-width:560px){.wadd{flex-direction:column}.wadd .vmini{align-self:flex-start}}

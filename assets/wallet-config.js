@@ -1,11 +1,14 @@
 /* QSHIELD Wallet settings.
-   api:     the QSHIELD API on Railway. It also runs the gas server.
-   factory: leave empty to use the factory the API reports. Put the address here to pin it. */
+   api:       the QSHIELD API on Railway. It also runs the gas server.
+   maxFeeWei: the highest network fee per action this page will ever sign (0.002 ETH). A server asking for more is refused.
+   factory:   the wallet factory on that network. Once it is written here, the page refuses any other factory
+              and works out wallet addresses on its own. Empty means: use what the server reports (testnet start only).
+   swap:      the QSHIELD swap contract on that network. Same rule. */
 window.QS_WALLET = {
   api: 'https://qshld-api-production.up.railway.app',
-  factory: '',
+  maxFeeWei: '2000000000000000',
   chains: {
-    46630: { name: 'Robinhood Chain Testnet', explorer: 'https://explorer.testnet.chain.robinhood.com', faucet: 'https://www.alchemy.com/faucets/robinhood-testnet' },
-    84532: { name: 'Base Sepolia', explorer: 'https://base-sepolia.blockscout.com', faucet: 'https://www.alchemy.com/faucets/base-sepolia' }
+    46630: { name: 'Robinhood Chain Testnet', explorer: 'https://explorer.testnet.chain.robinhood.com', faucet: 'https://www.alchemy.com/faucets/robinhood-testnet', factory: '', swap: '' },
+    84532: { name: 'Base Sepolia', explorer: 'https://base-sepolia.blockscout.com', faucet: 'https://www.alchemy.com/faucets/base-sepolia', factory: '', swap: '' }
   }
 };

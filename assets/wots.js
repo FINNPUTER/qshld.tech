@@ -57,12 +57,12 @@ function createWots(keccak256) {
     )));
   }
 
-  // Same as QShieldWallet._digest. op = { kind, to, token, amount, fee, nextPkHash }, data = call data as Uint8Array
+  // Same as QShieldWallet._digest. op = { kind, to, token, amount, fee, gas, nextPkHash }, data = call data as Uint8Array
   function walletDigest({ chainId, wallet, nonce, op, data }) {
     const DOMAIN = keccak256(enc.encode('QSHIELD_WALLET_V1'));
     return hex(keccak256(cat(
       DOMAIN, word(chainId), addr(wallet), word(nonce),
-      word(op.kind), addr(op.to), addr(op.token), word(op.amount), word(op.fee), keccak256(data || new Uint8Array(0)), bytes(op.nextPkHash)
+      word(op.kind), addr(op.to), addr(op.token), word(op.amount), word(op.fee), word(op.gas), keccak256(data || new Uint8Array(0)), bytes(op.nextPkHash)
     )));
   }
 

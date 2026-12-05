@@ -2,6 +2,8 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// Never run inside another page. A hidden frame could trick someone into clicking through a withdrawal.
+if (window.top !== window.self) { document.documentElement.hidden = true; return; }
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -156,7 +158,6 @@ if (!RM) document.addEventListener('click', e => {
 
 const E = window.ethers, CFG = window.QS_VAULT;
 if (!E || !window.createWots || !CFG) return;
-Object.assign(CFG.chains, window.QS_VAULT_DEV || {});
 const W = window.createWots(b => E.getBytes(E.keccak256(b)));
 const ZERO = E.ZeroHash, ZADDR = E.ZeroAddress;
 const ITER = 600000;
@@ -186,6 +187,8 @@ const SKIP = { 1: 'the recipient was empty', 2: 'that token address is not a con
 
 let provider = null, signer = null, chainId = 0, chain = null;
 let master = null, lockTimer = null, rec = null;
+// Every network gets its own one-time keys from the same backup, so one key can never be valid on two networks.
+const km = m => W.subMaster(m, 'VAULT_CHAIN_' + chainId);
 
 /* ---------- ui helpers ---------- */
 const msgEl = $('#v-msg');
@@ -227,7 +230,7 @@ async function aesKey(pw, salt) {
 async function encrypt(secret, pw) {
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: AAD }, await aesKey(pw, salt), secret));
-  return { app: 'QSHIELD Vault', v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: hex(salt), iv: hex(iv), ct: hex(ct), pk0: W.pkHash(secret, 0) };
+  return { app: 'QSHIELD Vault', v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: hex(salt), iv: hex(iv), ct: hex(ct), pk0: W.pkHash(km(secret), 0) };
 }
 async function decrypt(file, pw) {
   if (!file || file.app !== 'QSHIELD Vault' || !file.ct) throw new Error('This is not a QSHIELD Vault backup file.');
@@ -350,7 +353,7 @@ $('#p-restore').addEventListener('submit', e => {
     const file = await readFile($('#v-rfile'));
     msg('Unlocking...');
     const secret = await decrypt(file, $('#v-rpw').value);
-    const pk0 = W.pkHash(secret, 0);
+    const pk0 = W.pkHash(km(secret), 0);
     let vault = $('#v-raddr').value.trim(), block = chain.fromBlock || 0;
     if (!vault) {
       msg('Looking for your vault...');
@@ -364,7 +367,7 @@ $('#p-restore').addEventListener('submit', e => {
     if (!E.isAddress(vault)) throw new Error('That vault address is not valid.');
     const v = new E.Contract(vault, VAULT_ABI, provider);
     const n = Number(await v.nonce());
-    if ((await v.pkHash()) !== W.pkHash(secret, n)) throw new Error('This backup does not control that vault.');
+    if ((await v.pkHash()) !== W.pkHash(km(secret), n)) throw new Error('This backup does not control that vault.');
     rec = { enc: file, verified: true, vault: E.getAddress(vault), block };
     save(); unlock(secret);
     $('#v-rpw').value = '';
@@ -475,12 +478,12 @@ $('#v-wform').addEventListener('submit', e => {
     const n = Number(await vault.nonce());
     msg('Signing with your one-time key...');
     await new Promise(r => setTimeout(r, 30));
-    if ((await vault.pkHash()) !== W.pkHash(master, n)) throw new Error('The keys in this browser do not match the vault. Nothing was signed.');
-    const op = { kind: 1, to: E.getAddress(to), token: E.getAddress(token), amount, data: ZERO, nextPkHash: W.pkHash(master, n + 1) };
+    if ((await vault.pkHash()) !== W.pkHash(km(master), n)) throw new Error('The keys in this browser do not match the vault. Nothing was signed.');
+    const op = { kind: 1, to: E.getAddress(to), token: E.getAddress(token), amount, data: ZERO, nextPkHash: W.pkHash(km(master), n + 1) };
     const local = W.digest({ chainId, vault: rec.vault, keyType: 0, nonce: n, op });
     const onchain = await vault.digestMain(op);
     if (local !== onchain) throw new Error('Safety check failed: the message to sign did not match the contract. Nothing was signed.');
-    const s = W.sign(master, n, local);
+    const s = W.sign(km(master), n, local);
     const p = { vault: rec.vault, nonce: n, token: op.token, decimals, symbol, op: { ...op, amount: amount.toString() }, seed: s.seed, sig: s.sig, sent: false };
     setPending(p);
     await send(p);

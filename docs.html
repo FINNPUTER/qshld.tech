@@ -185,13 +185,14 @@
 
     <section id="wallet">
       <h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
-      <p>A wallet for daily use that signs with the same one-time hash keys as the vault. It needs no browser extension and no seed phrase. Open it at <a href="/wallet">qshld.tech/wallet</a>. Testnet only and not audited yet, do not send real funds.</p>
+      <p>A wallet for daily use that signs with the same one-time hash keys as the vault. It needs no browser extension. The secret is kept as an encrypted backup file, and can also be written down as 24 recovery words. Open it at <a href="/wallet">qshld.tech/wallet</a>. Testnet only and not audited yet, do not send real funds.</p>
       <h3>How it works</h3>
       <ul class="list">
         <li>Your wallet is its own small contract. Its address depends only on your first key, so the app can find it again from the backup file alone.</li>
         <li>Every action is a Winternitz signature over chain id, wallet address, nonce, operation, recipient, token, amount, fee, the hash of any call data and the hash of the next key.</li>
         <li>You sign in the browser. The QSHIELD gas server submits the signed action and pays the gas. It can deliver the action or not deliver it. It cannot change it, and anyone else may deliver it too.</li>
         <li>The contract can send ETH and ERC-20 tokens, call other contracts and enforce a daily limit per token.</li>
+        <li>Swaps go through <code>QShieldSwap</code>, a small contract in front of a Uniswap V3 style router. One side of a swap is always ETH, and the QSHIELD fee is taken from the ETH side. Router, fee and fee recipient are fixed at deployment and cannot be changed. On testnet it points at a test exchange with one test token.</li>
       </ul>
       <h3>Good to know</h3>
       <ul class="list">
@@ -204,6 +205,7 @@
         <div class="tr th"><span>Contract</span><span>What it does</span></div>
         <div class="tr"><span><code>QShieldWalletFactory</code></span><span>Creates wallets at a predictable address. Has no rights over them.</span></div>
         <div class="tr"><span><code>QShieldWallet</code></span><span>Holds ETH and tokens. Only <code>execute</code> with a valid one-time signature does anything.</span></div>
+        <div class="tr"><span><code>QShieldSwap</code></span><span>Takes the swap fee and passes the trade to the exchange. Never holds funds between calls.</span></div>
       </div>
     </section>
 

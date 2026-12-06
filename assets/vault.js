@@ -260,10 +260,11 @@ function lock() { if (master) master.fill(0); master = null; $('#v-upw-wrap').hi
 /* ---------- wallet ---------- */
 async function connect(ask) {
   if (!window.ethereum) { $('#v-nowallet').hidden = false; return; }
+  // On page load only look, never ask: the browser wallet pops up only after a click on Connect.
+  const accs = await window.ethereum.request({ method: ask ? 'eth_requestAccounts' : 'eth_accounts' });
+  if (!Array.isArray(accs) || !accs.length) { provider = null; return route(); }
   provider = new E.BrowserProvider(window.ethereum, 'any');
-  const accs = await provider.send(ask ? 'eth_requestAccounts' : 'eth_accounts', []);
-  if (!accs.length) { provider = null; return route(); }
-  signer = await provider.getSigner();
+  signer = await provider.getSigner(accs[0]);
   chainId = Number((await provider.getNetwork()).chainId);
   route();
 }
@@ -396,7 +397,7 @@ async function renderPending(n) {
   if (n === undefined) n = Number(await vaultC().nonce());
   if (n > p.nonce) { setPending(null); box.hidden = true; return; }
   const amt = p.token === ZADDR ? fmt(BigInt(p.op.amount)) + ' ETH' : fmt(BigInt(p.op.amount), p.decimals ?? 18) + ' ' + (p.symbol || 'tokens');
-  $('#v-ptext').innerHTML = `A signed withdrawal of <b>${esc(amt)}</b> to <b>${esc(short(p.op.to))}</b> is waiting. ${p.sent ? 'It may already be on its way. ' : ''}It goes out with the exact same signature and cannot be changed. That rule is what keeps one-time keys safe.`;
+  $('#v-ptext').textContent = `A signed withdrawal of ${amt} to ${short(p.op.to)} is waiting. ${p.sent ? 'It may already be on its way. ' : ''}It goes out with the exact same signature and cannot be changed. That rule is what keeps one-time keys safe.`;
   box.hidden = false;
 }
 

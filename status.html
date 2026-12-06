@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://qshld-api-production.up.railway.app; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>QSHIELD Status</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="assets/qs.css">
+<link rel="stylesheet" href="assets/status.css">
+</head>
+<body>
+<main class="st">
+  <h1>QSHIELD status</h1>
+  <form id="st-login" autocomplete="off">
+    <label class="st-f"><span>Admin token</span><input type="password" id="st-token" autocomplete="off"></label>
+    <button class="btn btn-gold" type="submit">Show</button>
+    <p class="st-note">The token is the value of <code>ADMIN_TOKEN</code> in Railway. It stays in this browser tab only.</p>
+  </form>
+  <p class="st-err" id="st-err" role="alert"></p>
+  <div id="st-out" hidden>
+    <div class="st-top"><span id="st-when"></span><button class="btn btn-ghost" type="button" id="st-reload">Refresh</button><button class="btn btn-ghost" type="button" id="st-logout">Log out</button></div>
+    <div class="st-grid" id="st-cards"></div>
+    <h2>Last events of the gas server</h2>
+    <ul class="st-ev" id="st-events"></ul>
+  </div>
+</main>
+<script src="assets/status.js" defer></script>
+</body>
+</html>

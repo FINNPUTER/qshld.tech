@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: mediastream:; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app wss://relay.walletconnect.org wss://relay.walletconnect.com https://verify.walletconnect.org https://verify.walletconnect.com https://rpc.walletconnect.org https://pulse.walletconnect.org; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QSHIELD Wallet | Quantenresistente Krypto-Wallet mit Einmal-Schlüsseln</title>
+<meta content="Eine quantenresistente Krypto-Wallet, die jede Aktion mit einem Einmal-Schlüssel aus Hashes signiert, erzeugt in deinem Browser. Senden, empfangen und tauschen. Keine Erweiterung, das Gas übernehmen wir. Testnet auf der Robinhood Chain." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://qshld.tech/de/wallet" rel="canonical"/><link href="https://qshld.tech/wallet" hreflang="x-default" rel="alternate"/><link href="https://qshld.tech/wallet" hreflang="en" rel="alternate"/><link href="https://qshld.tech/de/wallet" hreflang="de" rel="alternate"/><link href="https://qshld.tech/es/wallet" hreflang="es" rel="alternate"/>
+
+
+
+
+<meta content="website" property="og:type"/>
+<meta content="https://qshld.tech/de/wallet" property="og:url"/>
+<meta content="QSHIELD Wallet | Senden und empfangen mit Einmal-Schlüsseln" property="og:title"/>
+<meta content="Eine Wallet, die mit Einmal-Schlüsseln aus Hashes signiert. Keine Erweiterung, das Gas übernehmen wir. Testnet auf der Robinhood Chain." property="og:description"/>
+<meta content="https://qshld.tech/og-wallet.jpg" property="og:image"/>
+<meta content="https://qshld.tech/og-wallet.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="QSHIELD Wallet: die Wallet mit Einmal-Schlüsseln" property="og:image:alt"/>
+<meta content="QSHIELD" property="og:site_name"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@qshld" name="twitter:site"/>
+<meta content="QSHIELD Wallet | Senden und empfangen mit Einmal-Schlüsseln" name="twitter:title"/>
+<meta content="Eine Wallet, die mit Einmal-Schlüsseln aus Hashes signiert. Das Gas übernehmen wir." name="twitter:description"/>
+<meta content="https://qshld.tech/og-wallet.jpg" name="twitter:image"/>
+<meta content="#020306" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/de/wallet.webmanifest" rel="manifest"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="QSHIELD" name="apple-mobile-web-app-title"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/satoshi-400.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="/media/vault-key.jpg" rel="preload"/>
+<link href="/assets/qs.css" rel="stylesheet"/>
+<link href="/assets/vault.css" rel="stylesheet"/>
+<link href="/assets/wallet.css" rel="stylesheet"/>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "QSHIELD Wallet", "url": "https://qshld.tech/wallet", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, iOS, Android", "description": "A quantum-resistant crypto wallet that signs every action with a one-time hash key (Winternitz signature) made in the browser. Send, receive and swap ETH and ERC-20 tokens. Testnet on Robinhood Chain.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-wallet.jpg", "inLanguage": "de"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist diese Wallet quantensicher?", "acceptedAnswer": {"@type": "Answer", "text": "Niemand kann ehrlich \"absolut sicher\" versprechen. Die Wallet ist quantenresistent: Sie signiert mit Einmal-Schlüsseln aus Hashes (Winternitz-Signaturen), derselben Familie von Signaturen, die das NIST für die Post-Quanten-Zeit standardisiert hat. Eine normale Wallet beruht auf Elliptische-Kurven-Mathematik, und genau dafür werden Quantencomputer gebaut."}}, {"@type": "Question", "name": "Wie probiere ich sie aus?", "acceptedAnswer": {"@type": "Answer", "text": "Tippe auf Wallet öffnen, wähle ein Passwort und speichere die Backup-Datei. Tippe dann auf Test-ETH holen, füge deine Wallet-Adresse beim Faucet ein und schick dir Spielgeld. Die komplette Anleitung steht in den Docs ."}}, {"@type": "Question", "name": "Brauche ich MetaMask oder einen USB-Stick?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Wallet läuft in deinem Browser, am Computer und am Handy. Eine USB-Version zum Signieren ohne Internet (QSHIELD Cold) ist für Leute mit großen Beträgen geplant."}}, {"@type": "Question", "name": "Wo sind meine Schlüssel?", "acceptedAnswer": {"@type": "Answer", "text": "Sie entstehen in deinem Browser und liegen dort verschlüsselt mit deinem Passwort. Die Backup-Datei enthält dasselbe verschlüsselte Geheimnis. Wir sehen keins von beiden."}}, {"@type": "Question", "name": "Muss ich jedes Mal mein Backup laden?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Wallet bleibt auf dem Gerät und im Browser, wo du sie erstellt oder wiederhergestellt hast. Beim nächsten Mal öffnest du einfach die Seite und sie ist da. Guthaben, Adresse und Verlauf siehst du ohne Passwort. Das Passwort brauchst du nur zum Signieren, danach bleiben deine Schlüssel 15 Minuten entsperrt. Die Backup-Datei brauchst du nur auf einem neuen Gerät, nachdem du deine Browserdaten gelöscht hast, oder in einem privaten Fenster, das beim Schließen alles vergisst."}}, {"@type": "Question", "name": "Wie funktioniert das am Handy?", "acceptedAnswer": {"@type": "Answer", "text": "Öffne qshld.tech/wallet am Handy und füge die Seite zum Home-Bildschirm hinzu (iPhone: Teilen, dann \"Zum Home-Bildschirm\". Android: Menü, dann \"App installieren\"). Öffne die Wallet dann über das Icon und stelle dort einmal deine Backup-Datei wieder her. Auf dem iPhone hat die App auf dem Home-Bildschirm einen eigenen Speicher, getrennt von Safari, deshalb stellst du sie in der App selbst wieder her. Ab dann öffnet sie sich wie jede andere App."}}, {"@type": "Question", "name": "Kann QSHIELD meine Wallet wiederherstellen, wenn ich keinen Zugriff mehr habe?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Deine Schlüssel entstehen in deinem Browser und kommen nie bei uns an. Wir haben keine Kopie deiner Backup-Datei, deines Passworts oder deiner 24 Wörter, deshalb kann niemand sie zurücksetzen oder wiederherstellen, auch wir nicht. Bewahre Backup-Datei und Wörter an zwei getrennten, sicheren Orten auf. Mit einem davon (die Datei braucht dein Passwort) öffnest du die Wallet auf jedem Gerät wieder."}}, {"@type": "Question", "name": "Gibt es eine Seed-Phrase?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn du willst. Deine Wallet hat ein Geheimnis, und das kannst du auf zwei Arten aufbewahren: als Backup-Datei, die sich nur mit deinem Passwort öffnet, oder als 24 Wiederherstellungswörter auf Papier. Die Datei ist sicherer gegen Phishing, weil ein Dieb Datei und Passwort braucht. Die Wörter funktionieren wie die Seed-Phrase, die du kennst: Wer sie hat, hat die Wallet."}}, {"@type": "Question", "name": "Was kann der Gas-Server mit meiner Wallet machen?", "acceptedAnswer": {"@type": "Answer", "text": "Ausliefern, was du signiert hast, oder es nicht ausliefern. Er kann kein Geld bewegen, keinen Betrag ändern und keinen neuen Empfänger wählen. Ist er mal offline, bleibt deine signierte Aktion gültig und kann später ausgeliefert werden."}}, {"@type": "Question", "name": "Warum tun sich Quantencomputer damit schwer?", "acceptedAnswer": {"@type": "Answer", "text": "Heutige Wallets beruhen auf einem Rechenproblem, für dessen Lösung Quantencomputer gebaut werden. Für Hashes gibt es keine solche Abkürzung. Der beste bekannte Quantenangriff halbiert nur das Sicherheitsniveau eines Hashes, und dann bleibt immer noch eine astronomisch große Zahl an Versuchen."}}, {"@type": "Question", "name": "Wie funktioniert das Tauschen und was kostet es?", "acceptedAnswer": {"@type": "Answer", "text": "Du wählst einen Token und einen Betrag, die App zeigt dir, was du bekommst, und du signierst einmal. Der Tausch läuft über einen Börsenvertrag auf derselben Chain. QSHIELD nimmt eine kleine Gebühr von der ETH-Seite, angezeigt bevor du signierst. Bewegt sich der Preis zu stark, wird der Tausch abgebrochen und dein Guthaben bleibt in der Wallet."}}, {"@type": "Question", "name": "Kann ich sie wie MetaMask auf anderen Apps nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, über WalletConnect. Wähle in der App WalletConnect, kopiere den Link oder scanne den QR-Code und füge ihn in deiner Wallet unter \"App verbinden\" ein. Jede Transaktion oder Nachricht, um die die App bittet, öffnet hier ein Fenster und braucht dein Passwort. Token-Permits und Orders lehnen wir absichtlich ab."}}, {"@type": "Question", "name": "Welche Coins funktionieren?", "acceptedAnswer": {"@type": "Answer", "text": "Vorerst ETH und ERC-20-Token im Testnet der Robinhood Chain. Weitere EVM-Chains folgen. Bitcoin und Solana funktionieren anders und sind über unseren Scanner und die Alarme abgedeckt, nicht über diese Wallet."}}, {"@type": "Question", "name": "Kann ich sie am Handy wie eine App nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Öffne diese Seite am Handy. Auf dem iPhone tippst du auf Teilen und dann \"Zum Home-Bildschirm\". Auf Android öffnest du das Browsermenü und tippst auf \"Zum Startbildschirm hinzufügen\" oder \"App installieren\". Die Wallet öffnet sich dann im Vollbild über ihr eigenes Icon. Stelle dort deine Backup-Datei wieder her, um dieselbe Wallet zu nutzen."}}, {"@type": "Question", "name": "Läuft das schon mit echtem Geld?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Vorerst nur im Testnet. Das Mainnet folgt, sobald der Testnet-Lauf gehalten hat. Die ganze Chain um die Wallet herum (Bridges, andere Verträge, das Netzwerk selbst) behält ihre normale Sicherheit."}}], "inLanguage": "de"}]</script>
+</head>
+<body class="vault-page wallet-page">
+<div aria-hidden="true" class="grain"></div>
+<div class="tn-bar">Nur Testnet. Noch nicht auditiert. Sende kein echtes Geld.</div>
+<header class="nav-wrap" id="navwrap">
+<nav aria-label="Hauptmenü" class="nav">
+<a class="brand" href="/de/"><img alt="" height="30" src="/assets/logo-128.png" width="30"/><span>QSHIELD</span></a>
+<ul class="nav-links">
+<li><a href="/de/">Scanner</a></li>
+<li><a href="/de/vault">Vault</a></li>
+<li><a href="#app">Wallet</a></li>
+<li><a href="#how">So funktioniert es</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="/de/docs#wallet">Docs</a></li>
+
+<li class="lang" translate="no"><a data-lang="en" href="/wallet" hreflang="en" lang="en">EN</a><a aria-current="true" class="on" data-lang="de" href="/de/wallet" hreflang="de" lang="de">DE</a><a data-lang="es" href="/es/wallet" hreflang="es" lang="es">ES</a></li></ul>
+<a class="btn btn-gold" href="#app">Wallet öffnen</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero vhero whero" id="hero">
+<div class="media"><img alt="" src="/media/vault-key.jpg"/></div>
+<div aria-hidden="true" class="hero-veil"></div>
+<div class="hero-in">
+<div class="eyebrow rv"><i></i>QSHIELD Wallet, Testnet-Ausgabe</div>
+<h1 class="h-xl rv">Eine Wallet, die mit <span class="gold-text">Einmal-Schlüsseln</span> signiert.</h1>
+<p class="lede rv" style="--d:.2s">Keine Erweiterung. Kein Gas kaufen. Deine Schlüssel entstehen in deinem Browser und jeder funktioniert genau einmal.</p>
+<div class="vhero-btns rv" style="--d:.3s"><a class="btn btn-gold" href="#app">Wallet öffnen</a><a class="btn btn-ghost" href="#how">So funktioniert es</a></div>
+</div>
+</section>
+<section class="sec vapp-sec" id="app">
+<div aria-hidden="true" class="aurora"><i></i><i></i><i></i></div>
+<div class="sec-head">
+<h2 class="h-lg rv">Öffne deine Wallet</h2>
+<p class="rv">Etwa eine Minute. Alles läuft in einem Testnetz, es ist also Spielgeld. Nichts zu installieren.</p>
+</div>
+<div class="vapp rv" id="wapp">
+<ol class="vsteps-bar" id="w-bar">
+<li data-s="1"><b>1</b><span>Schlüssel</span></li>
+<li data-s="2"><b>2</b><span>Backup</span></li>
+<li data-s="3"><b>3</b><span>Wallet</span></li>
+</ol>
+<div class="vp" id="q-load"><h3>Einen Moment</h3><p>Prüfe das Netzwerk.</p></div>
+<div class="vp" hidden="" id="q-soon">
+<h3>Die Wallet öffnet bald</h3>
+<p>Die Wallet-Verträge und der Gas-Server werden eingerichtet. Schau gleich nochmal vorbei. Bis dahin kannst du den <a href="/de/vault">QSHIELD Vault</a> ausprobieren oder <a href="/de/">deine Wallet scannen</a>.</p>
+</div>
+<div class="vp" hidden="" id="q-start">
+<h3>Neu hier oder zurück?</h3>
+<div class="vchoice">
+<button class="vcard" id="w-new" type="button"><b>Neue Wallet erstellen</b><span>Schlüssel erzeugen, Backup speichern, fertig. Kostenlos.</span></button>
+<button class="vcard" id="w-restore" type="button"><b>Aus Backup wiederherstellen</b><span>Lade deine Backup-Datei, um deine Wallet auf diesem Gerät zu öffnen.</span></button>
+</div>
+</div>
+<form autocomplete="off" class="vp" hidden="" id="q-new" novalidate="">
+<h3>Wähle ein starkes Passwort</h3>
+<p>Es verschlüsselt deine Backup-Datei. Niemand kann es zurücksetzen, auch wir nicht. Ohne Passwort oder deine Wiederherstellungswörter ist die Wallet für immer weg.</p>
+<div class="wkeep" role="note"><b>Nur du hast Zugriff auf diese Wallet.</b> Dein Passwort, deine Backup-Datei und deine 24 Wörter kommen nie bei QSHIELD an. Wir haben keinen Admin-Zugang, keine Kopie und kein Zurücksetzen. Verlierst du sie, kann niemand deine Wallet zurückholen, auch nicht unser Team. Wer sich als QSHIELD-Support ausgibt und nach deiner Datei, deinem Passwort oder deinen Wörtern fragt, ist ein Betrüger.</div>
+<label class="vf"><span>Passwort, mindestens 10 Zeichen</span><input autocomplete="new-password" id="w-pw1" minlength="10" type="password"/></label>
+<label class="vf"><span>Passwort wiederholen</span><input autocomplete="new-password" id="w-pw2" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Schlüssel erzeugen</button><button class="btn btn-ghost" data-back="" type="button">Zurück</button></div>
+</form>
+<form autocomplete="off" class="vp" hidden="" id="q-verify" novalidate="">
+<h3>Zeig, dass du das Backup gespeichert hast</h3>
+<p>Deine Backup-Datei wurde gerade heruntergeladen. Bewahre sie sicher auf, wähle sie dann hier aus und gib das Passwort ein. Direkt nach dieser Prüfung wird deine Wallet erstellt.</p>
+<p class="wkeep-mini">Bewahre auch eine Kopie außerhalb dieses Geräts auf, zum Beispiel auf einem USB-Stick oder in deiner eigenen Cloud. Wir können dir keine neue schicken.</p>
+<label class="vf"><span>Backup-Datei</span><input accept=".json,application/json" id="w-file" type="file"/></label>
+<label class="vf"><span>Passwort</span><input autocomplete="current-password" id="w-pw3" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Backup prüfen und Wallet erstellen</button><button class="btn btn-ghost" id="w-redl" type="button">Nochmal herunterladen</button></div>
+</form>
+<form autocomplete="off" class="vp" hidden="" id="q-restore" novalidate="">
+<h3>Wallet wiederherstellen</h3>
+<label class="vf" id="w-rfile-wrap"><span>Backup-Datei</span><input accept=".json,application/json" id="w-rfile" type="file"/></label>
+<label class="vf" hidden="" id="w-rwords-wrap"><span>Deine 24 Wiederherstellungswörter, in der richtigen Reihenfolge</span><textarea autocapitalize="none" autocomplete="off" id="w-rwords" placeholder="wort1 wort2 wort3 ..." rows="4" spellcheck="false"></textarea></label>
+<label class="vf"><span id="w-rpw-label">Passwort</span><input autocomplete="current-password" id="w-rpw" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Wiederherstellen</button><button class="btn btn-ghost" data-back="" type="button">Zurück</button></div>
+<button class="vmini wlink" id="w-rmode" type="button">Stattdessen meine 24 Wörter verwenden</button>
+</form>
+<div class="vp" hidden="" id="q-dash">
+<div class="vdash-top">
+<div>
+<span class="vlabel">Deine Wallet-Adresse</span>
+<div class="vaddr"><code id="w-addr"></code><button class="vmini" id="w-copy" type="button">Kopieren</button><a class="vmini" id="w-explorer" rel="noopener" target="_blank">Explorer</a></div>
+</div>
+<div class="vbal"><span class="vlabel">Guthaben</span><b id="w-bal">0</b><small id="w-keys"></small></div>
+</div>
+<div class="vpending" hidden="" id="w-pending">
+<p id="w-ptext"></p>
+<div class="vrow"><button class="btn btn-gold" id="w-resend" type="button">Nochmal senden</button></div>
+</div>
+<div class="vgrid">
+<div class="vbox">
+<h4>Empfangen</h4>
+<p>Sende Test-ETH oder einen beliebigen Token auf <b id="w-net">Robinhood Chain Testnet</b> an deine Wallet-Adresse.</p>
+<div class="wrecv"><code id="w-addr2"></code></div>
+<div class="vrow"><button class="btn btn-gold" id="w-copy2" type="button">Adresse kopieren</button><a class="btn btn-ghost" id="w-faucet" rel="noopener" target="_blank">Test-ETH holen</a></div>
+<ol class="wfaucet" id="w-fhelp"><li>Tippe auf <b>Test-ETH holen</b>. Wir kopieren deine Adresse für dich.</li><li>Der Faucet öffnet sich. Melde dich dort an, falls er danach fragt.</li><li>Füge deine Adresse ein und tippe auf <b>Send tokens</b>.</li><li>Komm hierher zurück. Dein Guthaben erscheint nach ein paar Sekunden.</li></ol>
+<h4 class="wsub">Token</h4>
+<ul class="wtok" id="w-tokens"><li class="vempty">Noch keine Token hinzugefügt.</li></ul>
+<form autocomplete="off" class="wadd" id="w-tform" novalidate="">
+<input aria-label="Token-Adresse" id="w-taddr" placeholder="Token-Adresse 0x..." spellcheck="false" type="text"/>
+<button class="vmini" type="submit">Token hinzufügen</button>
+</form>
+</div>
+<form autocomplete="off" class="vbox" id="w-sform" novalidate="">
+<h4>Senden</h4>
+<p>Signiert in deinem Browser mit deinem nächsten Einmal-Schlüssel. Unser Gas-Server liefert es aus und zahlt das Gas. Er kann kein einziges Byte ändern.</p>
+<label class="vf"><span>Empfänger</span><input id="w-to" placeholder="0x..." spellcheck="false" type="text"/></label>
+<div class="vf2">
+<label class="vf"><span>Asset</span><select id="w-asset"><option value="eth">ETH</option></select></label>
+<label class="vf"><span>Betrag</span><input id="w-amt" inputmode="decimal" placeholder="0.005" type="text"/></label>
+</div>
+<p class="vnote" hidden="" id="w-fee"></p>
+<label class="vf wpw"><span>Backup-Passwort (entsperrt deine Schlüssel für 15 Minuten)</span><input autocomplete="current-password" id="w-upw" type="password"/></label>
+<button class="btn btn-gold" type="submit">Signieren und senden</button>
+</form>
+</div>
+<form autocomplete="off" class="vbox wswap" hidden="" id="w-xform" novalidate="">
+<h4>Tauschen</h4>
+<p>Tausche ETH gegen Token, signiert mit einem Einmal-Schlüssel wie alles andere. QSHIELD-Gebühr: <b id="w-xfee">0.5</b> % der ETH-Seite. Im Testnet läuft das über eine Test-Börse mit Spielgeld.</p>
+<div class="wswap-row">
+<label class="vf"><span>Ich möchte</span><select id="w-xdir"><option value="buy">Token mit ETH kaufen</option><option value="sell">Token gegen ETH verkaufen</option></select></label>
+<label class="vf"><span>Token</span><select id="w-xtoken"></select></label>
+<label class="vf"><span id="w-xamt-label">Du zahlst, in ETH</span><input id="w-xamt" inputmode="decimal" placeholder="0.01" type="text"/></label>
+</div>
+<p aria-live="polite" class="vnote wquote" id="w-quote" role="status"></p>
+<label class="vf wpw"><span>Backup-Passwort (entsperrt deine Schlüssel für 15 Minuten)</span><input autocomplete="current-password" id="w-xpw" type="password"/></label>
+<button class="btn btn-gold" type="submit">Signieren und tauschen</button>
+</form>
+<div class="vbox wapps" hidden="" id="w-apps">
+<h4>App verbinden</h4>
+<p>Nutze diese Wallet auf anderen Seiten. Wähle in der App <b>WalletConnect</b>, kopiere den Link oder scanne den QR-Code hier. Apps können nur fragen. Nichts bewegt sich, bevor du es hier mit deinem Passwort bestätigst.</p>
+<form autocomplete="off" class="wcform" id="w-wcform" novalidate="">
+<input aria-label="WalletConnect-Link" id="w-wcuri" placeholder="wc:..." spellcheck="false" type="text"/>
+<button class="btn btn-gold" type="submit">Verbinden</button>
+<button class="btn btn-ghost" id="w-wcscan" type="button">QR scannen</button>
+</form>
+<div class="wscan" hidden="" id="w-wcvideo"><video id="w-wccam" muted="" playsinline=""></video><button class="vmini" id="w-wcstop" type="button">Kamera aus</button></div>
+<ul class="wsessions" id="w-sessions"></ul>
+</div>
+<div class="vhist">
+<h4>Aktivität</h4>
+<ul id="w-hist"><li class="vempty">Noch nichts.</li></ul>
+<p class="whist-all"><a hidden="" id="w-histall" rel="noopener" target="_blank">Kompletter Verlauf im Block-Explorer</a></p>
+</div>
+<div class="vrow vtools">
+<button class="vmini" hidden="" id="w-lock" type="button">Schlüssel sperren</button>
+<button class="vmini" id="w-backup" type="button">Backup herunterladen</button>
+<button class="vmini" id="w-showwords" type="button">Wiederherstellungswörter</button>
+<button class="vmini warn" id="w-forget" type="button">Von diesem Gerät entfernen</button>
+</div>
+</div>
+<div class="vbox wwords" hidden="" id="w-words">
+<h4>Wiederherstellungswörter</h4>
+<p>Dasselbe Geheimnis wie deine Backup-Datei, geschrieben als 24 Wörter. Schreib sie auf Papier, in der richtigen Reihenfolge, und bewahre das Papier sicher auf. Wer diese Wörter hat, hat deine Wallet, ganz ohne Passwort. Gib sie nirgends ein außer hier und schick sie niemals jemandem. Wir fragen nie danach und haben keine Kopie davon.</p>
+<form autocomplete="off" id="w-wordsform" novalidate="">
+<label class="vf"><span>Backup-Passwort</span><input autocomplete="current-password" id="w-wpw" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Meine 24 Wörter zeigen</button></div>
+</form>
+<div hidden="" id="w-wordsout">
+<ol class="wwordgrid" id="w-wordgrid"></ol>
+<p class="vnote">Die Wörter verschwinden nach zwei Minuten wieder.</p>
+<div class="vrow"><button class="btn btn-ghost" id="w-hidewords" type="button">Wörter verbergen</button></div>
+</div>
+</div>
+<p aria-live="polite" class="vmsg" id="w-msg" role="status"></p>
+</div>
+</section>
+<section class="sec" id="how">
+<div class="sec-head">
+<h2 class="h-lg rv">So funktioniert es</h2>
+<p class="rv">Drei Dinge unterscheiden diese Wallet von der, die du heute benutzt.</p>
+</div>
+<div class="wcards">
+<article class="spot rv"><span class="sc-n">01</span><h3>Einmal-Schlüssel aus Hashes</h3><p>Eine normale Wallet signiert alles mit demselben Schlüssel, über Elliptische-Kurven-Mathematik. Diese Wallet signiert jede Aktion mit einem frischen Schlüssel aus Hashes. Ist ein Schlüssel benutzt, ist er verbrannt und der nächste übernimmt.</p></article>
+<article class="spot rv" style="--d:.08s"><span class="sc-n">02</span><h3>Deine Wallet ist ein Vertrag</h3><p>Die Wallet lebt als eigener kleiner Vertrag auf der Chain. Sie prüft nur den Hash-Schlüssel. Sie hat keinen Besitzer, keinen Admin und keinen Update-Schalter und schaut nie auf eine Elliptische-Kurven-Signatur.</p></article>
+<article class="spot rv" style="--d:.16s"><span class="sc-n">03</span><h3>Das Gas ist geregelt</h3><p>Du signierst, unser Gas-Server liefert aus. Er kann deine signierte Aktion nur weitergeben oder nicht. Ändert man Betrag oder Empfänger, ist die Signatur ungültig. Im Testnet übernehmen wir das Gas. Senden, empfangen und tauschen, alles von hier.</p></article>
+</div>
+<div class="vs rv">
+<div class="vs-row vs-head"><span></span><span>QSHIELD Vault</span><span>QSHIELD Wallet</span></div>
+<div class="vs-row"><span>Gedacht für</span><span>Aufbewahren</span><span class="g">Alltag</span></div>
+<div class="vs-row"><span>Braucht eine Browser-Wallet</span><span>Ja, fürs Gas</span><span class="g">Nein</span></div>
+<div class="vs-row"><span>Wer zahlt das Gas</span><span>Du</span><span class="g">Gas-Server</span></div>
+<div class="vs-row"><span>Das Schloss</span><span class="g">Einmal-Schlüssel aus Hashes</span><span class="g">Einmal-Schlüssel aus Hashes</span></div>
+<div class="vs-row"><span>Tauschen</span><span>Nein</span><span class="g">Ja</span></div>
+<div class="vs-row"><span>Zusätzliches Sicherheitsnetz</span><span class="g">Wiederherstellungsschlüssel, Tageslimits</span><span>Tageslimits</span></div>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="sec-head"><h2 class="h-lg rv">Fragen</h2></div>
+<div class="faq">
+<details class="rv"><summary>Ist diese Wallet quantensicher?</summary><p>Niemand kann ehrlich "absolut sicher" versprechen. Die Wallet ist quantenresistent: Sie signiert mit Einmal-Schlüsseln aus Hashes (Winternitz-Signaturen), derselben Familie von Signaturen, die das NIST für die Post-Quanten-Zeit standardisiert hat. Eine normale Wallet beruht auf Elliptische-Kurven-Mathematik, und genau dafür werden Quantencomputer gebaut.</p></details>
+<details class="rv"><summary>Wie probiere ich sie aus?</summary><p>Tippe auf Wallet öffnen, wähle ein Passwort und speichere die Backup-Datei. Tippe dann auf Test-ETH holen, füge deine Wallet-Adresse beim Faucet ein und schick dir Spielgeld. Die komplette Anleitung steht in den <a href="/de/docs#try">Docs</a>.</p></details>
+<details class="rv"><summary>Brauche ich MetaMask oder einen USB-Stick?</summary><p>Nein. Die Wallet läuft in deinem Browser, am Computer und am Handy. Eine USB-Version zum Signieren ohne Internet (QSHIELD Cold) ist für Leute mit großen Beträgen geplant.</p></details>
+<details class="rv"><summary>Wo sind meine Schlüssel?</summary><p>Sie entstehen in deinem Browser und liegen dort verschlüsselt mit deinem Passwort. Die Backup-Datei enthält dasselbe verschlüsselte Geheimnis. Wir sehen keins von beiden.</p></details>
+<details class="rv"><summary>Muss ich jedes Mal mein Backup laden?</summary><p>Nein. Die Wallet bleibt auf dem Gerät und im Browser, wo du sie erstellt oder wiederhergestellt hast. Beim nächsten Mal öffnest du einfach die Seite und sie ist da. Guthaben, Adresse und Verlauf siehst du ohne Passwort. Das Passwort brauchst du nur zum Signieren, danach bleiben deine Schlüssel 15 Minuten entsperrt. Die Backup-Datei brauchst du nur auf einem neuen Gerät, nachdem du deine Browserdaten gelöscht hast, oder in einem privaten Fenster, das beim Schließen alles vergisst.</p></details>
+<details class="rv"><summary>Wie funktioniert das am Handy?</summary><p>Öffne qshld.tech/wallet am Handy und füge die Seite zum Home-Bildschirm hinzu (iPhone: Teilen, dann "Zum Home-Bildschirm". Android: Menü, dann "App installieren"). Öffne die Wallet dann über das Icon und stelle dort einmal deine Backup-Datei wieder her. Auf dem iPhone hat die App auf dem Home-Bildschirm einen eigenen Speicher, getrennt von Safari, deshalb stellst du sie in der App selbst wieder her. Ab dann öffnet sie sich wie jede andere App.</p></details>
+<details class="rv"><summary>Kann QSHIELD meine Wallet wiederherstellen, wenn ich keinen Zugriff mehr habe?</summary><p>Nein. Deine Schlüssel entstehen in deinem Browser und kommen nie bei uns an. Wir haben keine Kopie deiner Backup-Datei, deines Passworts oder deiner 24 Wörter, deshalb kann niemand sie zurücksetzen oder wiederherstellen, auch wir nicht. Bewahre Backup-Datei und Wörter an zwei getrennten, sicheren Orten auf. Mit einem davon (die Datei braucht dein Passwort) öffnest du die Wallet auf jedem Gerät wieder.</p></details>
+<details class="rv"><summary>Gibt es eine Seed-Phrase?</summary><p>Wenn du willst. Deine Wallet hat ein Geheimnis, und das kannst du auf zwei Arten aufbewahren: als Backup-Datei, die sich nur mit deinem Passwort öffnet, oder als 24 Wiederherstellungswörter auf Papier. Die Datei ist sicherer gegen Phishing, weil ein Dieb Datei und Passwort braucht. Die Wörter funktionieren wie die Seed-Phrase, die du kennst: Wer sie hat, hat die Wallet.</p></details>
+<details class="rv"><summary>Was kann der Gas-Server mit meiner Wallet machen?</summary><p>Ausliefern, was du signiert hast, oder es nicht ausliefern. Er kann kein Geld bewegen, keinen Betrag ändern und keinen neuen Empfänger wählen. Ist er mal offline, bleibt deine signierte Aktion gültig und kann später ausgeliefert werden.</p></details>
+<details class="rv"><summary>Warum tun sich Quantencomputer damit schwer?</summary><p>Heutige Wallets beruhen auf einem Rechenproblem, für dessen Lösung Quantencomputer gebaut werden. Für Hashes gibt es keine solche Abkürzung. Der beste bekannte Quantenangriff halbiert nur das Sicherheitsniveau eines Hashes, und dann bleibt immer noch eine astronomisch große Zahl an Versuchen.</p></details>
+<details class="rv"><summary>Wie funktioniert das Tauschen und was kostet es?</summary><p>Du wählst einen Token und einen Betrag, die App zeigt dir, was du bekommst, und du signierst einmal. Der Tausch läuft über einen Börsenvertrag auf derselben Chain. QSHIELD nimmt eine kleine Gebühr von der ETH-Seite, angezeigt bevor du signierst. Bewegt sich der Preis zu stark, wird der Tausch abgebrochen und dein Guthaben bleibt in der Wallet.</p></details>
+<details class="rv"><summary>Kann ich sie wie MetaMask auf anderen Apps nutzen?</summary><p>Ja, über WalletConnect. Wähle in der App WalletConnect, kopiere den Link oder scanne den QR-Code und füge ihn in deiner Wallet unter "App verbinden" ein. Jede Transaktion oder Nachricht, um die die App bittet, öffnet hier ein Fenster und braucht dein Passwort. Token-Permits und Orders lehnen wir absichtlich ab.</p></details>
+<details class="rv"><summary>Welche Coins funktionieren?</summary><p>Vorerst ETH und ERC-20-Token im Testnet der Robinhood Chain. Weitere EVM-Chains folgen. Bitcoin und Solana funktionieren anders und sind über unseren Scanner und die Alarme abgedeckt, nicht über diese Wallet.</p></details>
+<details class="rv"><summary>Kann ich sie am Handy wie eine App nutzen?</summary><p>Ja. Öffne diese Seite am Handy. Auf dem iPhone tippst du auf Teilen und dann "Zum Home-Bildschirm". Auf Android öffnest du das Browsermenü und tippst auf "Zum Startbildschirm hinzufügen" oder "App installieren". Die Wallet öffnet sich dann im Vollbild über ihr eigenes Icon. Stelle dort deine Backup-Datei wieder her, um dieselbe Wallet zu nutzen.</p></details>
+<details class="rv"><summary>Läuft das schon mit echtem Geld?</summary><p>Nein. Vorerst nur im Testnet. Das Mainnet folgt, sobald der Testnet-Lauf gehalten hat. Die ganze Chain um die Wallet herum (Bridges, andere Verträge, das Netzwerk selbst) behält ihre normale Sicherheit.</p></details>
+</div>
+</section>
+<section class="legal"><p><strong>Haftungsausschluss.</strong> Die QSHIELD Wallet ist experimentelle Software, die in Testnetzen läuft. Die Verträge sind nicht auditiert. Sende kein echtes Geld. Test-Token haben keinen Wert. Nichts hier ist Finanzberatung oder eine Sicherheitsgarantie. Nur du kontrollierst deine Backup-Datei und dein Passwort. Verlierst du sie, kann niemand deine Wallet wiederherstellen.</p></section>
+<div aria-labelledby="w-req-title" aria-modal="true" class="wmodal" hidden="" id="w-req" role="dialog">
+<div class="wmodal-in">
+<p class="wreq-app" id="w-req-app"></p>
+<h3 id="w-req-title"></h3>
+<div class="wreq-body" id="w-req-body"></div>
+<p class="wreq-warn" hidden="" id="w-req-warn"></p>
+<label class="vf wreq-pw" id="w-req-pwwrap"><span>Backup-Passwort</span><input autocomplete="current-password" id="w-req-pw" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" id="w-req-ok" type="button">Bestätigen</button><button class="btn btn-ghost" id="w-req-no" type="button">Ablehnen</button></div>
+</div>
+</div>
+</main>
+<footer class="foot">
+<a class="brand" href="/de/"><img alt="" height="26" src="/assets/logo-128.png" width="26"/><span>QSHIELD</span></a>
+<nav aria-label="Fußzeile" class="foot-links"><a href="/de/">Scanner</a><a href="/de/vault">Vault</a><a href="/de/docs#wallet">Wallet-Docs</a><a href="/de/docs">Docs</a></nav>
+<span class="foot-c">© 2026 QSHIELD</span>
+</footer>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/ethers.umd.min.js"></script>
+<script defer="" src="/assets/wots.js"></script>
+<script defer="" src="/assets/wordlist-en.js"></script>
+<script defer="" src="/assets/wallet-code.js"></script>
+<script defer="" src="/assets/wallet-config.js"></script>
+<script defer="" src="/assets/wallet.js"></script>
+<script defer="" src="/assets/pw.js"></script>
+<script defer="" src="/assets/menu.js"></script>
+</body>
+</html>

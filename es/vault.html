@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app https://rpc.testnet.chain.robinhood.com https://sepolia.base.org; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QSHIELD Vault | Bóveda resistente a la computación cuántica para tus criptos</title>
+<meta content="Una bóveda cripto resistente a la computación cuántica. Las monedas en una QSHIELD Vault solo se mueven con una firma de un solo uso hecha de hashes, así que una clave de wallet filtrada no la abre. Las claves se crean en tu navegador. Testnet en Robinhood Chain." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://qshld.tech/es/vault" rel="canonical"/><link href="https://qshld.tech/vault" hreflang="x-default" rel="alternate"/><link href="https://qshld.tech/vault" hreflang="en" rel="alternate"/><link href="https://qshld.tech/de/vault" hreflang="de" rel="alternate"/><link href="https://qshld.tech/es/vault" hreflang="es" rel="alternate"/>
+
+
+
+
+<meta content="website" property="og:type"/>
+<meta content="https://qshld.tech/es/vault" property="og:url"/>
+<meta content="QSHIELD Vault | Una bóveda que ignora tu clave privada" property="og:title"/>
+<meta content="Las monedas en la bóveda solo se mueven con una firma de un solo uso hecha de hashes. Testnet en Robinhood Chain." property="og:description"/>
+<meta content="https://qshld.tech/og-vault.jpg" property="og:image"/>
+<meta content="https://qshld.tech/og-vault.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="QSHIELD Vault: una puerta de bóveda dorada con un núcleo de qubit brillante" property="og:image:alt"/>
+<meta content="QSHIELD" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@qshld" name="twitter:site"/>
+<meta content="QSHIELD Vault | Una bóveda que ignora tu clave privada" name="twitter:title"/>
+<meta content="Las monedas en la bóveda solo se mueven con una firma de un solo uso hecha de hashes." name="twitter:description"/>
+<meta content="https://qshld.tech/og-vault.jpg" name="twitter:image"/>
+<meta content="#020306" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/satoshi-400.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="/media/vault-door.jpg" rel="preload"/>
+<link href="/assets/qs.css" rel="stylesheet"/>
+<link href="/assets/vault.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "QSHIELD Vault", "url": "https://qshld.tech/vault", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "A quantum-resistant vault for crypto. Funds only move with a hash-based one-time signature (Winternitz). Testnet on Robinhood Chain.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-vault.jpg", "inLanguage": "es"}</script>
+</head>
+<body class="vault-page">
+<div aria-hidden="true" class="grain"></div>
+<div aria-hidden="true" class="progress"><i id="progress"></i></div>
+<canvas aria-hidden="true" class="sparks" id="sparks"></canvas>
+<div class="tn-bar">Solo testnet. Aún sin auditar. No envíes fondos reales.</div>
+<header class="nav-wrap" id="navwrap">
+<nav aria-label="Menú principal" class="nav">
+<a class="brand" href="/es/"><img alt="" height="30" src="/assets/logo-128.png" width="30"/><span>QSHIELD</span></a>
+<ul class="nav-links">
+<li><a href="/es/">Escáner</a></li>
+<li><a href="#app">Abrir bóveda</a></li>
+<li><a href="/es/wallet">Wallet</a></li>
+<li><a href="#burn">Míralo funcionar</a></li>
+<li><a href="#why">Por qué hashes</a></li>
+<li><a href="#roadmap">Hoja de ruta</a></li>
+<li><a href="/es/docs#vault">Docs</a></li>
+
+<li class="lang" translate="no"><a data-lang="en" href="/vault" hreflang="en" lang="en">EN</a><a data-lang="de" href="/de/vault" hreflang="de" lang="de">DE</a><a aria-current="true" class="on" data-lang="es" href="/es/vault" hreflang="es" lang="es">ES</a></li></ul>
+<a class="btn btn-gold" href="#app">Abrir bóveda</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero vhero" id="hero">
+<div class="media"><img alt="" src="/media/vault-door.jpg"/><video aria-hidden="true" data-eager="" data-src="/media/vault-door.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div aria-hidden="true" class="hero-veil"></div>
+<div class="hero-in">
+<div class="eyebrow rv"><i></i>QSHIELD Vault, edición testnet</div>
+<h1 class="h-xl split" data-split="">Una bóveda que ignora tu <span class="gold-text">clave privada.</span></h1>
+<p class="lede rv" style="--d:.35s">Imagina una caja fuerte para tus criptos con un código que funciona una sola vez. Cada vez que sacas algo, el código cambia. Los ordenadores cuánticos son malos rompiendo este tipo de cerradura, así que aunque algún día rompan tu wallet normal, la bóveda sigue cerrada.</p>
+<div class="vhero-btns rv" style="--d:.5s"><a class="btn btn-gold" href="#app">Abrir la bóveda</a><a class="btn btn-ghost" href="#how">Cómo funciona</a></div>
+</div>
+</section>
+<section class="sec vapp-sec" id="app">
+<div aria-hidden="true" class="aurora"><i></i><i></i><i></i></div>
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Abre tu bóveda</h2>
+<p class="rv">Cuatro pasos, unos dos minutos. Solo testnet, así que juegas con ETH de prueba gratis de un faucet. Todo ocurre en tu navegador y en tu wallet.</p>
+</div>
+<div class="vapp rv" id="vapp">
+<ol class="vsteps-bar" id="v-bar">
+<li data-s="1"><b>1</b><span>Conectar</span></li>
+<li data-s="2"><b>2</b><span>Claves</span></li>
+<li data-s="3"><b>3</b><span>Copia</span></li>
+<li data-s="4"><b>4</b><span>Bóveda</span></li>
+</ol>
+<div class="vp" id="p-connect">
+<h3>Conecta una wallet para el gas</h3>
+<p>Sirve cualquier wallet de navegador, por ejemplo MetaMask o Rabby. Solo paga las comisiones de red. Nunca obtiene derechos sobre la bóveda.</p>
+<button class="btn btn-gold" id="v-connect" type="button">Conectar wallet</button>
+<p class="vnote" hidden="" id="v-nowallet">No se encontró ninguna wallet de navegador. Instala MetaMask o Rabby y recarga esta página.</p>
+</div>
+<div class="vp" hidden="" id="p-network">
+<h3>Cambia al testnet</h3>
+<p>Por ahora la bóveda funciona en <b id="v-netname">Robinhood Chain Testnet</b>.</p>
+<button class="btn btn-gold" id="v-switch" type="button">Cambiar de red</button>
+</div>
+<div class="vp" hidden="" id="p-soon">
+<h3>Los contratos están en camino</h3>
+<p>Se están desplegando los contratos de la bóveda para <b id="v-soonnet">esta red</b>. Vuelve pronto. Ya puedes conseguir ETH de prueba en el faucet.</p>
+<a class="btn btn-ghost" href="#" id="v-faucet" rel="noopener" target="_blank">Conseguir ETH de prueba</a>
+</div>
+<div class="vp" hidden="" id="p-start">
+<h3>¿Eres nuevo o vuelves?</h3>
+<div class="vchoice">
+<button class="vcard" id="v-new" type="button"><b>Crear una bóveda nueva</b><span>Crea las claves, guarda la copia, despliega tu bóveda.</span></button>
+<button class="vcard" id="v-restore" type="button"><b>Restaurar desde la copia</b><span>Carga tu archivo de copia para abrir una bóveda existente.</span></button>
+</div>
+</div>
+<form autocomplete="off" class="vp" hidden="" id="p-new" novalidate="">
+<h3>Elige una contraseña fuerte</h3>
+<p>Cifra tu archivo de copia. No podemos restablecerla. Si pierdes el archivo o la contraseña, nadie puede abrir la bóveda, tampoco nosotros.</p>
+<div class="wkeep" role="note"><b>Solo tú controlas esta bóveda.</b> Tu contraseña y tu archivo de copia nunca llegan a QSHIELD. No tenemos acceso de administrador, ni copia, ni forma de restablecer nada. Si los pierdes, nadie puede recuperar tu bóveda, tampoco nuestro equipo. Quien diga ser soporte de QSHIELD y te pida el archivo o la contraseña es un estafador.</div>
+<label class="vf"><span>Contraseña, al menos 10 caracteres</span><input autocomplete="new-password" id="v-pw1" minlength="10" type="password"/></label>
+<label class="vf"><span>Repite la contraseña</span><input autocomplete="new-password" id="v-pw2" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Crear mis claves</button><button class="btn btn-ghost" data-back="" type="button">Atrás</button></div>
+</form>
+<form autocomplete="off" class="vp" hidden="" id="p-verify" novalidate="">
+<h3>Demuestra que guardaste la copia</h3>
+<p>Tu archivo de copia se acaba de descargar. Guárdalo en un lugar seguro, luego selecciónalo aquí e introduce la contraseña. Los depósitos se activan después de esta comprobación.</p>
+<label class="vf"><span>Archivo de copia</span><input accept=".json,application/json" id="v-file" type="file"/></label>
+<label class="vf"><span>Contraseña</span><input autocomplete="current-password" id="v-pw3" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Comprobar la copia</button><button class="btn btn-ghost" id="v-redl" type="button">Descargar de nuevo</button></div>
+</form>
+<div class="vp" hidden="" id="p-create">
+<h3>Desplegar tu bóveda</h3>
+<p>Una transacción crea tu contrato de bóveda personal. Guarda el hash de tu primera clave de un solo uso y nada más.</p>
+<button class="btn btn-gold" id="v-create" type="button">Crear bóveda</button>
+</div>
+<form autocomplete="off" class="vp" hidden="" id="p-restore" novalidate="">
+<h3>Restaurar tu bóveda</h3>
+<label class="vf"><span>Archivo de copia</span><input accept=".json,application/json" id="v-rfile" type="file"/></label>
+<label class="vf"><span>Contraseña</span><input autocomplete="current-password" id="v-rpw" type="password"/></label>
+<label class="vf" hidden="" id="v-raddr-wrap"><span>Dirección de la bóveda (no pudimos encontrarla automáticamente)</span><input id="v-raddr" placeholder="0x..." spellcheck="false" type="text"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Restaurar</button><button class="btn btn-ghost" data-back="" type="button">Atrás</button></div>
+</form>
+<div class="vp" hidden="" id="p-dash">
+<div class="vdash-top">
+<div>
+<span class="vlabel">Tu bóveda</span>
+<div class="vaddr"><code id="v-addr"></code><button class="vmini" id="v-copy" type="button">Copiar</button><a class="vmini" id="v-explorer" rel="noopener" target="_blank">Explorador</a></div>
+</div>
+<div class="vbal"><span class="vlabel">Saldo</span><b id="v-bal">0</b><small id="v-keys"></small></div>
+</div>
+<div class="vpending" hidden="" id="v-pending">
+<p id="v-ptext"></p>
+<div class="vrow"><button class="btn btn-gold" id="v-resend" type="button">Enviar de nuevo</button></div>
+</div>
+<div class="vgrid">
+<form autocomplete="off" class="vbox" id="v-dform" novalidate="">
+<h4>Depositar</h4>
+<p>Envía ETH de prueba desde tu wallet a la bóveda. Tokens: envía cualquier ERC-20 directamente a la dirección de la bóveda.</p>
+<label class="vf"><span>Cantidad en ETH</span><input id="v-damt" inputmode="decimal" placeholder="0.01" type="text"/></label>
+<button class="btn btn-gold" type="submit">Depositar</button>
+</form>
+<form autocomplete="off" class="vbox" id="v-wform" novalidate="">
+<h4>Retirar</h4>
+<p>Se firma en tu navegador con tu siguiente clave de un solo uso.</p>
+<label class="vf"><span>Destinatario</span><input id="v-wto" placeholder="0x..." spellcheck="false" type="text"/></label>
+<div class="vf2">
+<label class="vf"><span>Activo</span><select id="v-wasset"><option value="eth">ETH</option><option value="token">Token ERC-20</option></select></label>
+<label class="vf"><span>Cantidad</span><input id="v-wamt" inputmode="decimal" placeholder="0.005" type="text"/></label>
+</div>
+<label class="vf" hidden="" id="v-wtoken-wrap"><span>Dirección del token <em id="v-tinfo"></em></span><input id="v-wtoken" placeholder="0x..." spellcheck="false" type="text"/></label>
+<label class="vf" id="v-upw-wrap"><span>Contraseña de la copia (desbloquea tus claves durante 15 minutos)</span><input autocomplete="current-password" id="v-upw" type="password"/></label>
+<button class="btn btn-gold" type="submit">Firmar y retirar</button>
+</form>
+</div>
+<div class="vhist">
+<h4>Historial</h4>
+<ul id="v-hist"><li class="vempty">Nada todavía.</li></ul>
+</div>
+<div class="vrow vtools">
+<button class="vmini" hidden="" id="v-lock" type="button">Bloquear claves</button>
+<button class="vmini" id="v-backup" type="button">Descargar copia</button>
+<button class="vmini warn" id="v-forget" type="button">Quitar de este navegador</button>
+</div>
+</div>
+<p aria-live="polite" class="vmsg" id="v-msg" role="status"></p>
+</div>
+</section>
+<section class="sec vstats">
+<div class="stat-grid">
+<div class="spot rv"><b class="count" data-to="67">0</b><span>cadenas de hash en cada firma</span></div>
+<div class="spot rv" style="--d:.08s"><b class="count" data-to="1">0</b><span>uso por clave. Después desaparece para siempre.</span></div>
+<div class="spot rv" style="--d:.16s"><b>0</b><span>claves de administrador, actualizaciones o interruptores de pausa</span></div>
+<div class="spot rv" style="--d:.24s"><b class="count" data-to="47">0</b><span>pruebas del contrato, casos de ataque incluidos</span></div>
+</div>
+</section>
+<section class="sec" id="how">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Tres ideas, una bóveda</h2>
+<p class="rv">Ni cadena nueva ni app de wallet nueva. Un contrato inteligente que solo escucha hashes y una página que crea las claves por ti.</p>
+</div>
+<div class="vsteps">
+<article class="vstep rv">
+<div class="vstep-media media"><img alt="" loading="lazy" src="/media/vault-chain.jpg"/><video aria-hidden="true" data-src="/media/vault-chain.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="vstep-copy"><span class="num">01</span><h3>Las claves nacen en tu navegador</h3><p>Tu navegador crea un secreto y lo convierte en una larga serie de claves de un solo uso. Nada va a un servidor. Antes de depositar, guardas un archivo de copia cifrado y demuestras que lo tienes.</p></div>
+</article>
+<article class="vstep rv">
+<div class="vstep-media media"><img alt="" loading="lazy" src="/media/vault-key.jpg"/><video aria-hidden="true" data-src="/media/vault-key.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="vstep-copy"><span class="num">02</span><h3>Cada retiro quema una clave</h3><p>Para mover monedas firmas un mensaje exacto: esta cantidad, este token, este destinatario, esta bóveda, esta cadena. La bóveda lo comprueba solo con hashes, retira la clave y la siguiente toma el relevo en la misma transacción.</p></div>
+</article>
+<article class="vstep rv">
+<div class="vstep-media media"><img alt="" loading="lazy" src="/media/vault-door.jpg"/></div>
+<div class="vstep-copy"><span class="num">03</span><h3>Tu wallet solo paga el gas</h3><p>Sigues enviando la transacción desde una wallet normal como MetaMask o Rabby. Esa wallet no tiene ningún derecho sobre la bóveda. Si la rompen, se llevan el dinero del gas, no la bóveda.</p></div>
+</article>
+</div>
+</section>
+<section class="sec bdsec" id="burn">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Mira cómo se quema un código</h2>
+<p class="rv">Esto es lo que pasa dentro de la bóveda cada vez que sacas dinero. Pulsa el botón y compruébalo.</p>
+</div>
+<div class="bd rv">
+<div class="bd-top">
+<div><span class="vlabel">Bóveda de demostración</span><b class="bd-bal" id="bd-bal">1.00 ETH</b></div>
+<div class="bd-used"><span class="vlabel">Códigos quemados</span><b id="bd-used">0</b></div>
+</div>
+<div aria-live="polite" class="bd-row" id="bd-row"></div>
+<div class="bd-ctrl">
+<button class="btn btn-gold" id="bd-go" type="button">Retirar 0.1 ETH</button>
+<button class="btn btn-ghost" id="bd-steal" type="button">Intentar reutilizar un código viejo</button>
+</div>
+<ul class="bd-log" id="bd-log"><li>Tu bóveda tiene 1 ETH. El código #1 está listo.</li></ul>
+<p class="bd-note">Solo es una demostración, nada toca una cadena real. La bóveda real hace exactamente esto, con 67 cadenas de hash por código.</p>
+</div>
+</section>
+<section class="sec" id="why">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Por qué a los ordenadores cuánticos les cuesta esto</h2>
+<p class="rv">Los ordenadores cuánticos no son magia. Son increíblemente buenos en un tipo de matemáticas, y las wallets de hoy están construidas justo sobre ese tipo.</p>
+</div>
+<div class="why">
+<div class="why-card bad rv">
+<span class="why-tag">Wallets normales</span>
+<h3>Una cerradura con un patrón oculto</h3>
+<p>Casi todas las wallets de hoy usan matemáticas de curvas. Esas matemáticas tienen un patrón oculto, y los ordenadores cuánticos tienen un truco llamado algoritmo de Shor que encuentra justo ese patrón. Reconstruye tu clave privada a partir de la pública. Toda clave que haya tocado la cadena queda expuesta.</p>
+<div class="why-meter"><i style="--w:6%"></i></div>
+<small>Rota por el algoritmo de Shor</small>
+</div>
+<div class="why-card good rv" style="--d:.1s">
+<span class="why-tag">QSHIELD Vault</span>
+<h3>Un hash es una licuadora</h3>
+<p>No puedes convertir un batido otra vez en fruta. Un hash no tiene patrón que encontrar, así que el mejor truco cuántico (el algoritmo de Grover) solo puede adivinar más rápido. Aun así quedan unos 2<sup>128</sup> intentos, más de los que todos los ordenadores del planeta podrían probar antes de que se apague el sol. Las firmas basadas en hashes están en la lista postcuántica del NIST (SLH-DSA, FIPS 205).</p>
+<div class="why-meter"><i style="--w:92%"></i></div>
+<small>Grover solo reduce los bits a la mitad</small>
+</div>
+</div>
+</section>
+<section class="sec vwallet" id="wallet-next">
+<div class="vw rv">
+<div class="vw-media media"><img alt="" loading="lazy" src="/media/vault-key.jpg"/><video aria-hidden="true" data-src="/media/vault-key.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="vw-copy">
+<span class="tag" style="align-self:flex-start">En vivo en testnet</span>
+<h2 class="h-lg">La bóveda se convierte en <span class="gold-text">wallet.</span></h2>
+<p>La bóveda necesita una wallet normal para pagar el gas. La QSHIELD Wallet no. Nuestro servidor de gas entrega lo que firmas, así que envías, recibes e intercambias solo con claves de un solo uso hechas de hashes.</p>
+<ul class="vw-list">
+<li><b>Sin wallet normal</b><span>Nosotros pagamos el gas, cada acción va firmada con hashes.</span></li>
+<li><b>Envía, recibe, intercambia</b><span>ETH y tokens, tras la misma cerradura de hash.</span></li>
+<li><b>En tu móvil</b><span>Añádela a tu pantalla de inicio, funciona en cualquier navegador.</span></li>
+</ul>
+<a class="btn btn-gold" href="/es/wallet" style="align-self:flex-start;margin-top:18px">Abrir la wallet</a>
+</div>
+</div>
+<div class="vcold rv">
+<div class="vc-copy">
+<span class="tag" style="align-self:flex-start">Para grandes cantidades</span>
+<h3>QSHIELD Cold</h3>
+<p>Tu copia y una pequeña app de firma en un USB. Firmas en un portátil que nunca se conecta, la firma sale como código QR, tu móvil lo escanea y lo envía. Tu secreto nunca toca internet.</p>
+</div>
+<ol class="vc-steps">
+<li><b>1</b><span>Conecta el USB a un portátil sin conexión</span></li>
+<li><b>2</b><span>Firma el retiro y obtén un código QR</span></li>
+<li><b>3</b><span>Escanéalo con el móvil y listo</span></li>
+</ol>
+</div>
+</section>
+<section class="sec" id="roadmap">
+<div class="sec-head"><h2 class="h-lg split" data-split="">El testnet es el calentamiento</h2><p class="rv">La mainnet es el evento principal. Este es el camino hasta allí.</p></div>
+<div class="tl">
+<div class="tl-step live rv"><i></i><span class="tl-tag">En vivo</span><h3>Escáner y alertas</h3><p>Comprobaciones en seis cadenas, escaneos completos de wallets de Bitcoin y un bot de Telegram que te avisa cuando una wallet queda expuesta.</p></div>
+<div class="tl-step live rv" style="--d:.08s"><i></i><span class="tl-tag">En vivo</span><h3>Bóveda en testnet</h3><p>La QSHIELD Vault con cerradura de hash en el testnet de Robinhood Chain. Abierta a todos, gratis para probar.</p></div>
+<div class="tl-step live rv" style="--d:.16s"><i></i><span class="tl-tag">En vivo</span><h3>Wallet en testnet</h3><p>La QSHIELD Wallet: envía, recibe e intercambia con claves de un solo uso hechas de hashes, sin extensión, nosotros pagamos el gas. Gratis en el testnet de Robinhood Chain.</p></div>
+<div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Siguiente</span><h3>Mainnet</h3><p>Cuando el testnet haya demostrado que aguanta, la bóveda y la wallet pasan a mainnet.</p></div>
+<div class="tl-step next rv" style="--d:.28s"><i></i><span class="tl-tag">En desarrollo</span><h3>Más cadenas</h3><p>La misma cerradura de hash para Solana y Starknet. Ambas están construidas y probadas en cadenas locales, sus redes de prueba son lo siguiente.</p></div>
+<div class="tl-step perk rv" style="--d:.32s"><i></i><span class="tl-tag">Después</span><h3>Ventajas para quienes tienen $QSHLD</h3><p>Quienes tienen el token desbloquean más wallets vigiladas, revisiones más rápidas e informes completos.</p></div>
+</div>
+</section>
+<section class="sec" id="fine">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">La letra pequeña, en palabras sencillas</h2>
+<p class="rv">Preferimos que sepas exactamente lo que hace esto a que creas que hace más.</p>
+</div>
+<div class="fine">
+<div class="fine-row rv"><b class="ok">Protegido</b><p>Las monedas dentro de la bóveda. Solo se mueven con una firma de un solo uso válida, y cada firma está ligada a una cantidad, un destinatario, una bóveda y una cadena.</p></div>
+<div class="fine-row rv"><b class="no">No protegido</b><p>Las monedas de tu wallet normal y la propia cadena. Esto es una bóveda, no una cadena ni una wallet a prueba de computación cuántica.</p></div>
+<div class="fine-row rv"><b class="mid">Cuesta más gas</b><p>Un retiro usa unas diez veces el gas de una transferencia normal, porque el contrato comprueba unos 500 hashes. En una L2 la comisión sigue siendo pequeña, pero no es gratis.</p></div>
+<div class="fine-row rv"><b class="mid">Tu copia lo es todo</b><p>Si pierdes el archivo de copia y su contraseña, la bóveda queda cerrada para siempre. Sin restablecimiento, sin ticket de soporte, sin clave de administrador.</p></div>
+<div class="fine-row rv"><b class="mid">Primero el testnet</b><p>La mainnet llegará cuando el testnet haya demostrado que aguanta.</p></div>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="sec-head"><h2 class="h-lg split" data-split="">Preguntas</h2></div>
+<div class="faq">
+<details class="rv"><summary>¿Necesito un USB o hardware especial?</summary><p>No. Tu navegador crea las claves y recibes un archivo de copia cifrado. Guárdalo en iCloud, Google Drive, un correo a ti mismo o un USB, donde quieras. Sin tu contraseña el archivo no le sirve a nadie que lo encuentre.</p></details>
+<details class="rv"><summary>¿Qué es exactamente el archivo de copia?</summary><p>Un pequeño archivo cifrado con el único secreto del que salen todos tus códigos. Piensa en las antiguas tarjetas de coordenadas del banco: el archivo es la tarjeta entera, y cada código funciona una sola vez.</p></details>
+<details class="rv"><summary>¿Puede QSHIELD mover mis fondos?</summary><p>No. La bóveda no tiene dueño, ni clave de administrador, ni forma de actualizarse. Solo una firma de un solo uso válida de tus claves mueve algo.</p></details>
+<details class="rv"><summary>¿Y si un retiro se queda atascado?</summary><p>La app guarda el retiro firmado y envía exactamente el mismo otra vez. Nunca firma algo nuevo con una clave que ya firmó. Esa regla es la que mantiene seguras las claves de un solo uso.</p></details>
+<details class="rv"><summary>¿Por qué cada clave funciona una sola vez?</summary><p>Una clave Winternitz revela parte de su secreto al firmar. Una firma es segura. Dos firmas distintas con la misma clave podrían permitir a alguien falsificar una tercera. Por eso la bóveda retira cada clave justo después de usarla.</p></details>
+<details class="rv"><summary>¿Y si pierdo la wallet que uso para el gas?</summary><p>A la bóveda no le pasa nada. Conecta cualquier otra wallet y sigue. A la bóveda solo le importa tu copia.</p></details>
+<details class="rv"><summary>¿Esto ya está en mainnet?</summary><p>No. Por ahora solo testnet. La mainnet llegará cuando el testnet haya demostrado que aguanta.</p></details>
+</div>
+</section>
+<section class="final">
+<div class="media"><img alt="" loading="lazy" src="/media/vault-key.jpg"/><video aria-hidden="true" data-src="/media/vault-key.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="final-in">
+<h2 class="h-xl split" data-split="">Ciérrala con hashes.</h2>
+<p class="rv">Testnet, gratis, tarda unos dos minutos.</p>
+<div class="final-btns rv"><a class="btn btn-gold" href="#app">Abrir la bóveda</a><a class="btn btn-ghost" href="/es/">Escanear una wallet primero</a></div>
+</div>
+</section>
+<section class="legal"><p><strong>Aviso legal.</strong> QSHIELD Vault es software experimental que funciona en redes de prueba. Los contratos no están auditados. No envíes fondos reales. Los tokens de prueba no tienen valor. Nada de esto es asesoramiento financiero ni garantía de seguridad. Solo tú controlas tu archivo de copia y tu contraseña. Si los pierdes, nadie puede recuperar tu bóveda.</p></section>
+</main>
+<footer class="foot">
+<a class="brand" href="/es/"><img alt="" height="26" src="/assets/logo-128.png" width="26"/><span>QSHIELD</span></a>
+<nav aria-label="Pie de página" class="foot-links"><a href="/es/">Escáner</a><a href="/es/wallet">Wallet</a><a href="/es/docs#vault">Documentación de la bóveda</a><a href="/es/docs">Docs</a></nav>
+<span class="foot-c">© 2026 QSHIELD</span>
+</footer>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/lenis.min.js"></script>
+<script defer="" src="/assets/ethers.umd.min.js"></script>
+<script defer="" src="/assets/wots.js"></script>
+<script defer="" src="/assets/vault-config.js"></script>
+<script defer="" src="/assets/vault.js"></script>
+<script defer="" src="/assets/pw.js"></script>
+<script defer="" src="/assets/menu.js"></script>
+</body>
+</html>

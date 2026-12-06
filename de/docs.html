@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QSHIELD Docs | So funktionieren die quantenresistente Wallet, der Vault und der Scanner</title>
+<meta content="So probierst du die QSHIELD Wallet im Testnet Schritt für Schritt aus, so funktionieren die quantenresistente Wallet und der Vault, so arbeitet der Scan und was jedes Ergebnis bedeutet." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://qshld.tech/de/docs" rel="canonical"/><link href="https://qshld.tech/docs" hreflang="x-default" rel="alternate"/><link href="https://qshld.tech/docs" hreflang="en" rel="alternate"/><link href="https://qshld.tech/de/docs" hreflang="de" rel="alternate"/><link href="https://qshld.tech/es/docs" hreflang="es" rel="alternate"/>
+
+
+
+
+<meta content="article" property="og:type"/>
+<meta content="https://qshld.tech/de/docs" property="og:url"/>
+<meta content="QSHIELD Docs" property="og:title"/>
+<meta content="So funktioniert der Scanner und was jedes Ergebnis bedeutet." property="og:description"/>
+<meta content="https://qshld.tech/og-qshld.jpg" property="og:image"/>
+<meta content="https://qshld.tech/og-qshld.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="QSHIELD: Dein privater Schlüssel hat ein Ablaufdatum. Scanne jede Wallet auf qshld.tech" property="og:image:alt"/>
+<meta content="QSHIELD" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@qshld" name="twitter:site"/>
+<meta content="QSHIELD Docs" name="twitter:title"/>
+<meta content="So funktioniert der Scanner und was jedes Ergebnis bedeutet." name="twitter:description"/>
+<meta content="https://qshld.tech/og-qshld.jpg" name="twitter:image"/>
+<meta content="#020306" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/qs.css" rel="stylesheet"/>
+<link href="/assets/docs.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="grain"></div>
+<header class="nav-wrap">
+<nav aria-label="Hauptmenü" class="nav">
+<a class="brand" href="/de/"><img alt="" height="30" src="/assets/logo-128.png" width="30"/><span>QSHIELD</span></a>
+<ul class="nav-links">
+<li><a href="/de/#how">So funktioniert es</a></li>
+<li><a href="/de/#qday">Q-Day-Radar</a></li>
+<li><a href="/de/#wallet">BTC-Scan</a></li>
+<li><a href="/de/#alerts">Alarme</a></li>
+<li><a href="/de/vault">Vault</a></li>
+<li><a href="/de/wallet">Wallet</a></li>
+<li><a href="/de/#token">$QSHLD</a></li>
+<li><a aria-current="page" class="on" href="/de/docs">Docs</a></li>
+
+<li class="lang" translate="no"><a data-lang="en" href="/docs" hreflang="en" lang="en">EN</a><a aria-current="true" class="on" data-lang="de" href="/de/docs" hreflang="de" lang="de">DE</a><a data-lang="es" href="/es/docs" hreflang="es" lang="es">ES</a></li></ul>
+<a class="btn btn-gold" href="/de/">Wallet scannen</a>
+</nav>
+</header>
+<div class="doc-wrap">
+<aside class="doc-side"><nav aria-label="Docs">
+<a href="#overview">Überblick</a><a href="#try">Wallet ausprobieren</a><a href="#how-it-works">So funktioniert der Scan</a><a href="#results">Was dein Ergebnis bedeutet</a><a href="#address-types">Adresstypen</a><a href="#next-steps">Was du jetzt tun kannst</a><a href="#wallet-scan">Vollständiger Wallet-Scan</a><a href="#alerts">Telegram-Alarme</a><a href="#vault">QSHIELD Vault</a><a href="#wallet">QSHIELD Wallet</a><a href="#threat-index">Bedrohungsindex</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Datenschutz</a><a href="#faq">FAQ</a>
+</nav></aside>
+<main class="doc">
+<section id="overview">
+<h1>QSHIELD Docs</h1>
+<p class="lead">QSHIELD prüft, ob der öffentliche Schlüssel einer Wallet schon auf der Chain sichtbar ist. Ein künftiger Quantencomputer mit Shors Algorithmus könnte aus einem sichtbaren öffentlichen Schlüssel den privaten zurückrechnen. Der Scan zeigt dir, wo jede Adresse heute steht und was du tun kannst.</p>
+<div class="cards">
+<div class="card"><b>Nur lesend</b><span>Adresse einfügen. Kein Wallet verbinden, keine Signaturen, keine Seed-Phrase. Niemals.</span></div>
+<div class="card"><b>Sechs Blockchains</b><span>Bitcoin, Ethereum, Solana, Base, Arbitrum und Polygon.</span></div>
+<div class="card"><b>Kostenlos</b><span>Der einfache Scan ist kostenlos und bleibt kostenlos.</span></div>
+</div>
+</section>
+<section id="try">
+<h2>Probier die Wallet in zwei Minuten aus <span class="tag">Testnet</span></h2>
+<p>Hier ist alles Spielgeld in einem Testnetz. Du brauchst nur einen Browser. Am Handy funktioniert es auch.</p>
+<ol class="list">
+<li><b>Öffne die Wallet.</b> Geh auf <a href="/de/wallet">qshld.tech/wallet</a> und tippe auf <b>Wallet öffnen</b>.</li>
+<li><b>Wähle ein Passwort.</b> Dein Browser erzeugt deine Schlüssel und eine Backup-Datei wird heruntergeladen. Nichts wird an uns gesendet.</li>
+<li><b>Zeig, dass du es gespeichert hast.</b> Wähle die gerade heruntergeladene Backup-Datei und gib dein Passwort noch einmal ein. Deine Wallet wird erstellt und du siehst ihre Adresse.</li>
+<li><b>Hol dir Test-ETH.</b> Tippe auf <b>Adresse kopieren</b>, dann auf <b>Test-ETH holen</b>. Der Faucet der Robinhood Chain öffnet sich. Füge deine Adresse ins Feld ein und tippe auf <b>Send tokens</b>. Eine Wallet musst du dort nicht verbinden. Geh zurück zur Wallet, das Guthaben erscheint nach ein paar Sekunden.</li>
+<li><b>Senden.</b> Füge unter Empfänger eine beliebige Adresse ein, gib einen kleinen Betrag ein und tippe auf <b>Signieren und senden</b>. Unter deinem Guthaben steht jetzt, dass ein Schlüssel benutzt wurde. Dieser Schlüssel ist für immer weg.</li>
+<li><b>Tauschen.</b> Scrolle zu Tauschen, gib einen kleinen ETH-Betrag ein und tippe auf <b>Signieren und tauschen</b>. Du bekommst tHASH, einen Test-Token an einer Test-Börse.</li>
+</ol>
+<p>Gas zahlst du nie. Unser Gas-Server liefert aus, was du signiert hast, und bezahlt dafür. Er kann kein einziges Byte daran ändern.</p>
+<h3>Niemand kann deine Wallet wiederherstellen</h3>
+<p><b>Dein Passwort, deine Backup-Datei und deine 24 Wörter kommen nie bei QSHIELD an.</b> Es gibt keinen Admin-Zugang, keine Kopie auf unseren Servern und kein Zurücksetzen. Verlierst du sie, kann niemand deine Wallet zurückholen, auch nicht unser Team. Bewahre Backup-Datei und Wörter an zwei getrennten, sicheren Orten auf. Wer sich als QSHIELD-Support ausgibt und nach deiner Datei, deinem Passwort oder deinen Wörtern fragt, ist ein Betrüger.</p>
+<h3>Später wiederkommen</h3>
+<ul class="list">
+<li>Die Wallet bleibt in dem Browser, in dem du sie erstellt hast. Öffne die Seite und sie ist da, ohne Upload.</li>
+<li>Guthaben, Adresse und Verlauf siehst du ohne Passwort. Das Passwort gibst du nur zum Signieren ein, danach bleiben deine Schlüssel 15 Minuten entsperrt.</li>
+<li>Die Backup-Datei brauchst du nur auf einem neuen Gerät, nach dem Löschen deiner Browserdaten oder in einem privaten Fenster.</li>
+<li>Am Handy legst du die Seite auf den Home-Bildschirm und stellst dein Backup einmal in dieser App wieder her. Auf dem iPhone hat die App auf dem Home-Bildschirm einen eigenen Speicher, getrennt von Safari.</li>
+</ul>
+<h3>Was du ausprobieren solltest</h3>
+<ul class="list">
+<li>Öffne <b>Explorer</b> neben deiner Adresse und sieh dir deine Wallet im öffentlichen Block-Explorer an.</li>
+<li>Tippe unten auf <b>Wiederherstellungswörter</b>, schreib sie auf, entferne die Wallet vom Gerät und stelle sie wieder her.</li>
+<li>Sperre die Schlüssel und versuche zu senden. Ohne dein Passwort bewegt sich nichts.</li>
+</ul>
+<p>Ist dir etwas komisch vorgekommen? Sag es uns auf X unter <a href="https://x.com/qshld" rel="noopener" target="_blank">@qshld</a>.</p>
+</section>
+<section id="how-it-works">
+<h2>So funktioniert der Scan</h2>
+<p>Die meisten Wallets signieren Transaktionen mit Elliptische-Kurven-Kryptografie, ECDSA oder Ed25519. Diese Signaturen sind gegen normale Computer sicher. Gegen einen großen, fehlertoleranten Quantencomputer sind sie es nicht, weil Shors Algorithmus aus dem öffentlichen Schlüssel den privaten zurückgewinnen kann.</p>
+<p>Die Frage ist also einfach: Kann jemand deinen öffentlichen Schlüssel sehen?</p>
+<ol class="steps">
+<li><b>Formatprüfung.</b> Wir prüfen, ob die Adresse für die gewählte Blockchain gültig ist, und erkennen ihren Typ.</li>
+<li><b>Chain-Abfrage.</b> Wir fragen öffentliche Nodes nach der Adresse: Guthaben, Anzahl der Transaktionen und ob sie je etwas signiert hat.</li>
+<li><b>Offenheits-Prüfung.</b> Wir ermitteln, ob der öffentliche Schlüssel hinter einem Hash versteckt ist, durch eine frühere Transaktion schon offenliegt oder von vornherein sichtbar ist.</li>
+<li><b>Ergebnis.</b> Du bekommst einen Status, die Zahlen dahinter und eine einfache Erklärung.</li>
+</ol>
+</section>
+<section id="results">
+<h2>Was dein Ergebnis bedeutet</h2>
+<div class="table">
+<div class="tr th"><span>Ergebnis</span><span>Bedeutung</span></div>
+<div class="tr"><span><i class="dot red"></i>Offen</span><span>Diese Adresse hat mindestens eine Transaktion signiert, ihr öffentlicher Schlüssel steht also für immer auf der Chain.</span></div>
+<div class="tr"><span><i class="dot red"></i>Von Haus aus offen</span><span>Das Adressformat selbst enthält den öffentlichen Schlüssel. Gilt für jede Solana-Wallet und für Bitcoin-Taproot-Adressen (bc1p).</span></div>
+<div class="tr"><span><i class="dot green"></i>Geschützt</span><span>Die Adresse hat noch nie etwas signiert. Bekannt ist nur ein Hash des öffentlichen Schlüssels, und einen Hash kann man nicht zurückrechnen. Das erste Senden ändert das.</span></div>
+<div class="tr"><span><i class="dot green"></i>Kein privater Schlüssel</span><span>Eine Solana-Adresse, die nicht auf der Ed25519-Kurve liegt. Es gibt keinen privaten Schlüssel, also nichts zurückzurechnen. Ein Programm kontrolliert das Guthaben.</span></div>
+<div class="tr"><span><i class="dot cu"></i>Smart Contract</span><span>Eine EVM-Vertragsadresse. Ihre Sicherheit hängt von den Schlüsseln derer ab, die den Vertrag kontrollieren.</span></div>
+<div class="tr"><span><i class="dot cu"></i>Programmkonto</span><span>Ein ausführbares Solana-Programm, keine Wallet.</span></div>
+</div>
+<p class="note">Offen heißt nicht, dass dir heute jemand dein Guthaben nehmen kann. Es heißt, der Schlüssel ist schon öffentlich und wird angreifbar, sobald die Quanten-Hardware gut genug ist.</p>
+</section>
+<section id="address-types">
+<h2>Adresstypen</h2>
+<div class="table">
+<div class="tr th"><span>Adresse</span><span>Vor dem ersten Senden</span><span>Nach einem Senden</span></div>
+<div class="tr"><span>Bitcoin Legacy (1...)</span><span>Hinter einem Hash versteckt</span><span>Offen</span></div>
+<div class="tr"><span>Bitcoin P2SH (3...)</span><span>Hinter einem Hash versteckt</span><span>Offen</span></div>
+<div class="tr"><span>Bitcoin SegWit (bc1q...)</span><span>Hinter einem Hash versteckt</span><span>Offen</span></div>
+<div class="tr"><span>Bitcoin Taproot (bc1p...)</span><span>Von Haus aus offen</span><span>Offen</span></div>
+<div class="tr"><span>Ethereum, Base, Arbitrum, Polygon (0x...)</span><span>Hinter einem Hash versteckt</span><span>Offen</span></div>
+<div class="tr"><span>Solana-Wallet</span><span>Von Haus aus offen</span><span>Offen</span></div>
+</div>
+</section>
+<section id="next-steps">
+<h2>Was du jetzt tun kannst</h2>
+<h3>Bitcoin</h3>
+<p>Bewahre langfristiges Guthaben auf einer Adresse auf, die noch nie eine Transaktion gesendet hat, und benutze Adressen nicht doppelt. Die meisten modernen Wallets erzeugen dir eine frische Empfangsadresse. Eine SegWit-Adresse (bc1q) hält den Schlüssel bis zum ersten Senden versteckt. Taproot nicht.</p>
+<h3>Ethereum und EVM-Chains</h3>
+<p>EVM-Konten verwenden eine Adresse immer wieder, jedes Senden zeigt also den Schlüssel. Eine frische Adresse bleibt nur bis zur ersten ausgehenden Transaktion versteckt. Halte eine kalte Adresse, auf die du nur empfängst.</p>
+<h3>Solana</h3>
+<p>Bei Solana gibt es keine Hash-Schicht, eine frische Adresse hilft also nicht. Echter Schutz heißt, das Guthaben in ein quantenresistentes Vault-Programm mit Signaturen aus Hashes zu verschieben. Solche gibt es, aber sie sind optional und noch früh, prüfe jeden Vault also genau, bevor du ihm Geld anvertraust.</p>
+</section>
+<section id="wallet-scan">
+<h2>Vollständiger Wallet-Scan <span class="tag">Beta</span></h2>
+<p>Eine Bitcoin-Wallet nutzt für fast jede Zahlung eine neue Adresse, eine Wallet kann also Dutzende Adressen haben. Der vollständige Wallet-Scan prüft alle auf einmal anhand des öffentlichen Schlüssels deines Kontos.</p>
+<ol class="steps">
+<li><b>Füge den öffentlichen Schlüssel deines Kontos ein.</b> Er beginnt mit <code>xpub</code>, <code>ypub</code> oder <code>zpub</code>. Er zeigt Guthaben, bewegen kann er nie etwas.</li>
+<li><b>Wir leiten jede Adresse ab.</b> Empfangs- und Wechseladressen, bis 20 ungenutzte Adressen in Folge kommen. Legacy, Nested SegWit und Native SegWit sind abgedeckt.</li>
+<li><b>Du bekommst die Aufteilung.</b> BTC auf offenen Adressen, BTC noch hinter einem Hash und die offenen Adressen mit den meisten BTC zuerst.</li>
+</ol>
+<p style="margin-top:24px"><b>Wo du ihn findest.</b> Eine Schritt-für-Schritt-Anleitung mit Bildern steht auf der <a href="/de/#find-key">Startseite</a>. Kurzfassung:</p>
+<ul class="find-list">
+<li><b>Ledger Wallet</b> (früher Ledger Live): Accounts, dein Bitcoin-Konto, Schraubenschlüssel-Symbol, Advanced logs, die xpub-Zeile kopieren.</li>
+<li><b>Trezor Suite:</b> dein Bitcoin-Konto, Reiter Details, Show public key.</li>
+<li><b>Exodus:</b> Wallet, Bitcoin, drei Punkte, Export your xpub key.</li>
+<li><b>Sparrow:</b> Settings, Keystores, das Feld xpub oder zpub kopieren.</li>
+<li><b>Electrum:</b> Menü Wallet, Information, den Master Public Key kopieren.</li>
+<li><b>BlueWallet:</b> deine Wallet, drei Punkte, Options, Show Wallet XPUB.</li>
+<li><b>BitBox:</b> dein Bitcoin-Konto, die Schaltfläche info (i) neben dem Kontonamen.</li>
+</ul>
+<p>Menünamen können sich je nach App-Version leicht unterscheiden. Kopiere niemals etwas, das private key, xprv oder seed phrase heißt.</p>
+<p class="note">Der Schlüssel wird weder gespeichert noch protokolliert. Trotzdem sieht jeder, der ihn hat, alle deine Guthaben, füge ihn also nur hier ein und teile ihn nie öffentlich. Füge niemals einen privaten Schlüssel (xprv) oder eine Seed-Phrase ein. Taproot-Konten werden noch nicht abgedeckt.</p>
+</section>
+<section id="alerts">
+<h2>Telegram-Alarme <span class="tag">Beta</span></h2>
+<p>Der QSHIELD-Bot beobachtet deine Wallets und schreibt dir in zwei Fällen:</p>
+<ul class="list">
+<li>Eine geschützte Adresse sendet ihre erste Transaktion, ihr öffentlicher Schlüssel ist also gerade öffentlich geworden.</li>
+<li>Neues Guthaben landet auf einer Adresse, die schon offenliegt.</li>
+</ul>
+<p>Wallets werden alle 10 Minuten geprüft. Während der Beta kannst du bis zu 3 Wallets pro Chat kostenlos beobachten.</p>
+<div class="table">
+<div class="tr th"><span>Befehl</span><span>Was er tut</span></div>
+<div class="tr"><span><code>/scan address</code></span><span>Prüft eine Adresse sofort</span></div>
+<div class="tr"><span><code>/watch address</code></span><span>Startet die Beobachtung. Für Base, Arbitrum oder Polygon die Chain anhängen: <code>/watch 0x… base</code></span></div>
+<div class="tr"><span><code>/list</code></span><span>Zeigt deine beobachteten Wallets</span></div>
+<div class="tr"><span><code>/unwatch 1</code></span><span>Beendet die Beobachtung von Wallet Nummer 1 aus der Liste</span></div>
+<div class="tr"><span><code>/wallet zpub…</code></span><span>Vollständiger Bitcoin-Wallet-Scan direkt in Telegram</span></div>
+</div>
+<p>Bei jedem Scan-Ergebnis auf qshld.tech kannst du auf "Get alerts for this wallet" tippen, dann beobachtet der Bot sie sofort.</p>
+</section>
+<section id="vault">
+<h2>QSHIELD Vault <span class="tag">Testnet</span></h2>
+<p>Ein Smart-Contract-Vault auf der Robinhood Chain (zuerst im Testnet). Guthaben im Vault bewegt sich nur mit einer Einmal-Signatur aus Hashes. Die Wallet, die die Transaktion sendet, zahlt nur das Gas und hat keine Rechte über den Vault. Öffne ihn unter <a href="/de/vault">qshld.tech/vault</a>.</p>
+<h3>So läuft eine Abhebung</h3>
+<ul class="list">
+<li>Dein Browser erzeugt ein Geheimnis aus 32 Byte und leitet daraus die Einmal-Schlüssel 0, 1, 2 und so weiter ab. Das Geheimnis wird verschlüsselt gespeichert (PBKDF2 und AES-GCM) und nirgendwohin gesendet.</li>
+<li>Der Vault speichert den Hash genau eines öffentlichen Schlüssels. Eine Abhebung ist eine Winternitz-Signatur (Keccak256, w = 16, 67 Ketten) über Chain-ID, Vault-Adresse, Nonce, Operation, Empfänger, Token, Betrag und den Hash des nächsten Schlüssels.</li>
+<li>Der Vertrag prüft die Signatur nur mit Hashes, legt den Schlüssel still, speichert den nächsten Schlüssel und sendet dann das Guthaben.</li>
+</ul>
+<h3>Regeln, die Einmal-Schlüssel sicher halten</h3>
+<ul class="list">
+<li>Ein Schlüssel signiert genau eine Nachricht. Wartet eine Abhebung noch, sendet die App dieselbe Signatur nochmal und weigert sich, etwas Neues zu signieren.</li>
+<li>Die App prüft das Guthaben vor dem Signieren. Kann eine gültige Abhebung trotzdem nicht abgeschlossen werden (zum Beispiel weil der Empfänger die Überweisung ablehnt), ist der Schlüssel verbraucht und das Guthaben bleibt im Vault. Du signierst dann mit dem nächsten Schlüssel neu.</li>
+<li>Wer mit zu wenig Gas einreicht, lässt die ganze Transaktion scheitern, so kann niemand einen Schlüssel verbrennen.</li>
+</ul>
+<h3>Was er nicht tut</h3>
+<p>Er schützt keine Coins in deiner normalen Wallet und macht keine Chain quantensicher. Eine Abhebung kostet etwa zehnmal so viel Gas wie eine normale Überweisung. Es gibt keinen Admin-Schlüssel, kein Update und keine Wiederherstellung durch uns: Verlierst du Backup-Datei und Passwort, bleibt der Vault zu. Das Mainnet folgt, sobald der Testnet-Lauf gehalten hat.</p>
+<div class="table">
+<div class="tr th"><span>Vertrag</span><span>Was er tut</span></div>
+<div class="tr"><span><code>QShieldVaultFactory</code></span><span>Erstellt Vaults. Hat keine Rechte über sie.</span></div>
+<div class="tr"><span><code>QShieldVault</code></span><span>Hält ETH und ERC-20-Token. Nur <code>execute</code> mit einer gültigen Einmal-Signatur bewegt Guthaben.</span></div>
+<div class="tr"><span><code>WOTS</code></span><span>Der Winternitz-Prüfer, den der Vault nutzt.</span></div>
+</div>
+</section>
+<section id="wallet">
+<h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
+<p>Eine Wallet für den Alltag, die mit denselben Einmal-Schlüsseln aus Hashes signiert wie der Vault. Sie braucht keine Browser-Erweiterung. Das Geheimnis liegt in einer verschlüsselten Backup-Datei und lässt sich zusätzlich als 24 Wiederherstellungswörter aufschreiben. Öffne sie unter <a href="/de/wallet">qshld.tech/wallet</a>. Nur Testnet und noch nicht auditiert, sende kein echtes Geld.</p>
+<h3>So funktioniert es</h3>
+<ul class="list">
+<li>Deine Wallet ist ein eigener kleiner Vertrag. Ihre Adresse hängt nur von deinem ersten Schlüssel ab, die App findet sie also allein aus der Backup-Datei wieder.</li>
+<li>Jede Aktion ist eine Winternitz-Signatur über Chain-ID, Wallet-Adresse, Nonce, Operation, Empfänger, Token, Betrag, Gebühr, den Hash eventueller Aufrufdaten und den Hash des nächsten Schlüssels.</li>
+<li>Du signierst im Browser. Der QSHIELD-Gas-Server reicht die signierte Aktion ein und zahlt das Gas. Er kann sie ausliefern oder nicht ausliefern. Ändern kann er sie nicht, und jeder andere darf sie ebenfalls ausliefern.</li>
+<li>Der Vertrag kann ETH und ERC-20-Token senden, andere Verträge aufrufen und pro Token ein Tageslimit durchsetzen.</li>
+<li>Getauscht wird über <code>QShieldSwap</code>, einen kleinen Vertrag vor einem Router im Stil von Uniswap V3. Eine Seite eines Tauschs ist immer ETH, und die QSHIELD-Gebühr wird von der ETH-Seite genommen. Router, Gebühr und Gebührenempfänger stehen beim Deployment fest und lassen sich nicht ändern. Im Testnet zeigt er auf eine Test-Börse mit einem Test-Token.</li>
+</ul>
+<h3>Gut zu wissen</h3>
+<ul class="list">
+<li>Die Wallet hat ihre eigene Backup-Datei. Ein Vault-Backup öffnet keine Wallet, und die beiden teilen sich nie einen Schlüssel.</li>
+<li>Ist eine signierte Überweisung noch nicht angekommen, sendet die App dieselbe signierte Nachricht nochmal und weigert sich, mit diesem Schlüssel etwas Neues zu signieren.</li>
+<li>Im Testnet zahlen wir das Gas. Eine signierte Aktion kann eine kleine Gebühr in ETH für den Auslieferer enthalten.</li>
+<li>Der Gas-Server nutzt für sein eigenes Gas-Konto einen normalen Schlüssel. Dieses Konto hat keine Rechte über irgendeine Wallet.</li>
+</ul>
+<div class="table">
+<div class="tr th"><span>Vertrag</span><span>Was er tut</span></div>
+<div class="tr"><span><code>QShieldWalletFactory</code></span><span>Erstellt Wallets an einer vorhersagbaren Adresse. Hat keine Rechte über sie.</span></div>
+<div class="tr"><span><code>QShieldWallet</code></span><span>Hält ETH und Token. Nur <code>execute</code> mit einer gültigen Einmal-Signatur bewirkt etwas.</span></div>
+<div class="tr"><span><code>QShieldSwap</code></span><span>Nimmt die Tauschgebühr und gibt den Handel an die Börse weiter. Hält zwischen den Aufrufen nie Guthaben.</span></div>
+</div>
+</section>
+<section id="threat-index">
+<h2>Bedrohungsindex</h2>
+<p>Der Bedrohungsindex ist unser eigener Wert von 0 bis 100 dafür, wie nah Quanten-Hardware daran ist, die Signaturen zu knacken, auf denen Krypto läuft. Er ist ein Modell, keine Messung.</p>
+<ul class="list">
+<li>Öffentliche Hardware-Roadmaps der großen Quanten-Labore</li>
+<li>Begutachtete Ressourcenschätzungen für das Knacken von 256-Bit-Elliptische-Kurven-Schlüsseln</li>
+<li>Fortschritte bei der Fehlerkorrektur und Demonstrationen logischer Qubits</li>
+<li>Post-Quanten-Standards des NIST und wie schnell Blockchains sie übernehmen</li>
+</ul>
+<p>Die Bereitschaftswerte der Blockchains folgen derselben Idee: Wie weit ist jedes Netzwerk davon entfernt, Nutzern den Wechsel zu quantensicheren Signaturen zu ermöglichen.</p>
+</section>
+<section id="token">
+<h2>$QSHLD</h2>
+<p>Der Scan einzelner Adressen ist kostenlos und bleibt kostenlos. Telegram-Alarme und vollständige Wallet-Scans sind während der Beta kostenlos und laufen zum Launch über $QSHLD: Halter schalten mehr beobachtete Wallets, schnellere Prüfungen und Wallet-Berichte frei. Bezahlte Aktionen verbrennen Token.</p>
+<p>Die Halter-Stufen stehen auf der Hauptseite als kommend, bis sie live sind. Die Vertragsadresse wird auf qshld.tech veröffentlicht. Vertraue keiner Adresse, die du von jemand anderem bekommst.</p>
+</section>
+<section id="api">
+<h2>API <span class="tag">Beta</span></h2>
+<p>Derselbe Scan wie auf der Website, als ein HTTP-Endpunkt. Während der Beta ist kein Schlüssel nötig.</p>
+<pre><code><span class="k">GET</span> https://qshld-api-production.up.railway.app/api/scan?address=<span class="v">ADDRESS</span>&amp;chain=<span class="v">CHAIN</span></code></pre>
+<div class="table">
+<div class="tr th"><span>Parameter</span><span>Werte</span></div>
+<div class="tr"><span><code>address</code></span><span>Die zu prüfende Wallet-Adresse</span></div>
+<div class="tr"><span><code>chain</code></span><span><code>btc</code>, <code>eth</code>, <code>sol</code>, <code>base</code>, <code>arb</code>, <code>poly</code></span></div>
+</div>
+<p>Beispielantwort:</p>
+<pre><code>{
+  "success": true,
+  "chain": "Bitcoin",
+  "status": "exposed",
+  "address_type": "P2WPKH (SegWit)",
+  "outgoing_tx": 37,
+  "total_tx": 81,
+  "balance": "0.4120 BTC",
+  "public_key": "on-chain",
+  "detail": "37 outgoing transactions detected. Public key permanently visible on-chain."
+}</code></pre>
+<p><code>status</code> ist einer von <code>exposed</code>, <code>inherently_exposed</code>, <code>protected</code>, <code>no_private_key</code>, <code>contract</code> oder <code>program</code>. Fehler kommen als <code>{"error": "..."}</code> mit einem 4xx- oder 5xx-Code zurück.</p>
+<p>Limit: 10 Anfragen pro Minute und IP. Browser können sie nur von qshld.tech aus aufrufen, Aufrufe von Servern funktionieren überall.</p>
+<h3>Vollständiger Wallet-Scan</h3>
+<pre><code><span class="k">POST</span> https://qshld-api-production.up.railway.app/api/wallet
+Content-Type: application/json
+
+{ "key": "<span class="v">zpub…</span>" }</code></pre>
+<p>Liefert <code>total_balance</code>, <code>exposed_balance</code>, <code>protected_balance</code>, <code>exposed_percent</code>, <code>addresses_used</code> und <code>exposed_addresses</code>. <code>status</code> ist einer von <code>protected</code>, <code>partial</code>, <code>exposed</code>, <code>empty</code> oder <code>unused</code>. Limit: 3 Anfragen pro Minute und IP.</p>
+</section>
+<section id="privacy">
+<h2>Datenschutz</h2>
+<ul class="list">
+<li>Keine Konten, kein Wallet verbinden, keine Signaturen.</li>
+<li>Wir führen keine Datenbank gescannter Adressen oder Ergebnisse. Wir speichern nur die Adressen, die der Telegram-Bot für dich beobachten soll, und /unwatch löscht sie.</li>
+<li>Erweiterte öffentliche Schlüssel aus dem vollständigen Wallet-Scan werden nie gespeichert oder protokolliert.</li>
+<li>Server-Logs halten für kurze Zeit eine gekürzte Adresse und das Ergebnis fest, damit wir Fehler beheben können.</li>
+<li>Die Abfrage selbst geht an öffentliche Blockchain-Nodes, wie bei jedem Block-Explorer.</li>
+</ul>
+</section>
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary>Meine Wallet zeigt Offen. Werde ich gerade gehackt?</summary><p>Nein. Kein heutiger Quantencomputer kann diese Schlüssel knacken. Offen heißt, der Schlüssel ist schon öffentlich und wird angreifbar, sobald die Hardware da ist. Du hast Zeit umzuziehen, solltest aber nicht bis zum letzten Moment warten.</p></details>
+<details><summary>Warum liegt jede Solana-Wallet offen?</summary><p>Bei Solana ist die Adresse der öffentliche Schlüssel. Dazwischen gibt es keinen Hash, der Schlüssel ist also sichtbar, sobald die Adresse existiert.</p></details>
+<details><summary>Fragt QSHIELD jemals nach meiner Seed-Phrase?</summary><p>Niemals. Wer danach fragt, will dir dein Geld stehlen, egal unter welchem Namen.</p></details>
+<details><summary>Ist QSHIELD eine Wallet?</summary><p>Der Scanner liest nur und erklärt. Die QSHIELD Wallet und der QSHIELD Vault sind eigene Apps auf dieser Seite. Ihre Schlüssel entstehen in deinem Browser und wir verwahren nie dein Guthaben.</p></details>
+<details><summary>Ist QSHIELD quantensicher?</summary><p>Niemand kann ehrlich "absolut sicher" versprechen. Wallet und Vault sind quantenresistent: Sie signieren mit Einmal-Schlüsseln aus Hashes (Winternitz-Signaturen), derselben Familie von Signaturen, die das NIST für die Post-Quanten-Zeit standardisiert hat. Vorerst nur im Testnet.</p></details>
+<details><summary>Wann ist der Q-Day?</summary><p>Das weiß niemand. Öffentliche Schätzungen reichen von 2029 bis 2035. Der Countdown auf unserer Seite nutzt die früheste, denn mit diesem Datum solltest du planen.</p></details>
+</section>
+<p class="legal-mini">QSHIELD ist ein Informationswerkzeug und keine Finanzberatung. Die Ergebnisse beruhen auf öffentlichen Daten und unseren eigenen Modellen. Zeitpläne zur Quantentechnik sind Prognosen und können sich ändern.</p>
+</main>
+</div>
+<footer class="foot">
+<a class="brand" href="/de/"><img alt="" height="26" src="/assets/logo-128.png" width="26"/><span>QSHIELD</span></a>
+<nav aria-label="Fußzeile" class="foot-links"><a href="/de/">Scanner</a><a href="/de/vault">Vault</a><a href="/de/docs#api">API</a></nav>
+<span class="foot-c">© 2026 QSHIELD</span>
+</footer>
+<script src="/assets/docs.js"></script>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/menu.js"></script>
+</body>
+</html>

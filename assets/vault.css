@@ -229,3 +229,8 @@
 .pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--mist);cursor:pointer}
 .pweye:hover,.pweye[aria-pressed=true]{color:var(--gold)}
 .pweye:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+/* nobody but the user holds the keys */
+.wkeep{margin:0 0 18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,77,94,.5);background:rgba(255,77,94,.08);color:#ffc2c8;font-size:.9rem;line-height:1.55}
+.wkeep b{display:block;color:#fff;margin-bottom:4px}
+.wkeep-mini{font-size:.86rem;color:#ffc2c8}

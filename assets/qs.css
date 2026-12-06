@@ -498,3 +498,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;backgr
   .hero-cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
   .hero-cta .btn-gold{padding-top:17px;padding-bottom:17px;font-size:1.05rem}
 }
+/* language switch */
+.nav-links .lang{display:flex;align-items:center;gap:0;margin-left:6px;padding-left:6px;border-left:1px solid var(--line-2)}
+.nav-links .lang a{padding:8px 6px;font-size:.76rem;font-weight:700;letter-spacing:.04em}
+.nav-links .lang a.on,.nav-sheet .lang a.on{color:var(--gold)}
+.nav-sheet .lang{display:flex;gap:6px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line-2)}
+.nav-sheet .lang a{flex:1;text-align:center}

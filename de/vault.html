@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app https://rpc.testnet.chain.robinhood.com https://sepolia.base.org; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QSHIELD Vault | Quantenresistenter Vault für deine Kryptos</title>
+<meta content="Ein quantenresistenter Vault für Kryptos. Coins in einem QSHIELD Vault bewegen sich nur mit einer Einmal-Signatur aus Hashes, ein geleakter Wallet-Schlüssel öffnet ihn also nicht. Die Schlüssel entstehen in deinem Browser. Testnet auf der Robinhood Chain." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://qshld.tech/de/vault" rel="canonical"/><link href="https://qshld.tech/vault" hreflang="x-default" rel="alternate"/><link href="https://qshld.tech/vault" hreflang="en" rel="alternate"/><link href="https://qshld.tech/de/vault" hreflang="de" rel="alternate"/><link href="https://qshld.tech/es/vault" hreflang="es" rel="alternate"/>
+
+
+
+
+<meta content="website" property="og:type"/>
+<meta content="https://qshld.tech/de/vault" property="og:url"/>
+<meta content="QSHIELD Vault | Ein Vault, der deinen privaten Schlüssel ignoriert" property="og:title"/>
+<meta content="Coins im Vault bewegen sich nur mit einer Einmal-Signatur aus Hashes. Testnet auf der Robinhood Chain." property="og:description"/>
+<meta content="https://qshld.tech/og-vault.jpg" property="og:image"/>
+<meta content="https://qshld.tech/og-vault.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="QSHIELD Vault: eine goldene Tresortür mit leuchtendem Qubit-Kern" property="og:image:alt"/>
+<meta content="QSHIELD" property="og:site_name"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@qshld" name="twitter:site"/>
+<meta content="QSHIELD Vault | Ein Vault, der deinen privaten Schlüssel ignoriert" name="twitter:title"/>
+<meta content="Coins im Vault bewegen sich nur mit einer Einmal-Signatur aus Hashes." name="twitter:description"/>
+<meta content="https://qshld.tech/og-vault.jpg" name="twitter:image"/>
+<meta content="#020306" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/satoshi-400.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="/media/vault-door.jpg" rel="preload"/>
+<link href="/assets/qs.css" rel="stylesheet"/>
+<link href="/assets/vault.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "QSHIELD Vault", "url": "https://qshld.tech/vault", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "A quantum-resistant vault for crypto. Funds only move with a hash-based one-time signature (Winternitz). Testnet on Robinhood Chain.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-vault.jpg", "inLanguage": "de"}</script>
+</head>
+<body class="vault-page">
+<div aria-hidden="true" class="grain"></div>
+<div aria-hidden="true" class="progress"><i id="progress"></i></div>
+<canvas aria-hidden="true" class="sparks" id="sparks"></canvas>
+<div class="tn-bar">Nur Testnet. Noch nicht auditiert. Sende kein echtes Geld.</div>
+<header class="nav-wrap" id="navwrap">
+<nav aria-label="Hauptmenü" class="nav">
+<a class="brand" href="/de/"><img alt="" height="30" src="/assets/logo-128.png" width="30"/><span>QSHIELD</span></a>
+<ul class="nav-links">
+<li><a href="/de/">Scanner</a></li>
+<li><a href="#app">Vault öffnen</a></li>
+<li><a href="/de/wallet">Wallet</a></li>
+<li><a href="#burn">So läuft es</a></li>
+<li><a href="#why">Warum Hashes</a></li>
+<li><a href="#roadmap">Roadmap</a></li>
+<li><a href="/de/docs#vault">Docs</a></li>
+
+<li class="lang" translate="no"><a data-lang="en" href="/vault" hreflang="en" lang="en">EN</a><a aria-current="true" class="on" data-lang="de" href="/de/vault" hreflang="de" lang="de">DE</a><a data-lang="es" href="/es/vault" hreflang="es" lang="es">ES</a></li></ul>
+<a class="btn btn-gold" href="#app">Vault öffnen</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero vhero" id="hero">
+<div class="media"><img alt="" src="/media/vault-door.jpg"/><video aria-hidden="true" data-eager="" data-src="/media/vault-door.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div aria-hidden="true" class="hero-veil"></div>
+<div class="hero-in">
+<div class="eyebrow rv"><i></i>QSHIELD Vault, Testnet-Ausgabe</div>
+<h1 class="h-xl split" data-split="">Ein Vault, der deinen <span class="gold-text">privaten Schlüssel ignoriert.</span></h1>
+<p class="lede rv" style="--d:.35s">Stell dir einen Tresor für deine Kryptos vor, dessen Code nur einmal funktioniert. Jedes Mal, wenn du etwas herausnimmst, ändert sich der Code. Quantencomputer sind schlecht darin, diese Art Schloss zu knacken. Selbst wenn deine normale Wallet eines Tages geknackt wird, bleibt der Vault zu.</p>
+<div class="vhero-btns rv" style="--d:.5s"><a class="btn btn-gold" href="#app">Vault öffnen</a><a class="btn btn-ghost" href="#how">So funktioniert es</a></div>
+</div>
+</section>
+<section class="sec vapp-sec" id="app">
+<div aria-hidden="true" class="aurora"><i></i><i></i><i></i></div>
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Öffne deinen Vault</h2>
+<p class="rv">Vier Schritte, etwa zwei Minuten. Nur Testnet, du spielst also mit kostenlosem Test-ETH vom Faucet. Alles passiert in deinem Browser und deiner Wallet.</p>
+</div>
+<div class="vapp rv" id="vapp">
+<ol class="vsteps-bar" id="v-bar">
+<li data-s="1"><b>1</b><span>Verbinden</span></li>
+<li data-s="2"><b>2</b><span>Schlüssel</span></li>
+<li data-s="3"><b>3</b><span>Backup</span></li>
+<li data-s="4"><b>4</b><span>Vault</span></li>
+</ol>
+<div class="vp" id="p-connect">
+<h3>Verbinde eine Wallet fürs Gas</h3>
+<p>Jede Browser-Wallet funktioniert, zum Beispiel MetaMask oder Rabby. Sie zahlt nur die Netzwerkgebühren und bekommt nie Rechte über den Vault.</p>
+<button class="btn btn-gold" id="v-connect" type="button">Wallet verbinden</button>
+<p class="vnote" hidden="" id="v-nowallet">Keine Browser-Wallet gefunden. Installiere MetaMask oder Rabby und lade die Seite neu.</p>
+</div>
+<div class="vp" hidden="" id="p-network">
+<h3>Wechsle ins Testnet</h3>
+<p>Der Vault läuft vorerst auf <b id="v-netname">Robinhood Chain Testnet</b>.</p>
+<button class="btn btn-gold" id="v-switch" type="button">Netzwerk wechseln</button>
+</div>
+<div class="vp" hidden="" id="p-soon">
+<h3>Die Verträge sind unterwegs</h3>
+<p>Die Vault-Verträge für <b id="v-soonnet">dieses Netzwerk</b> werden gerade deployt. Schau bald wieder vorbei. Test-ETH kannst du dir schon jetzt am Faucet holen.</p>
+<a class="btn btn-ghost" href="#" id="v-faucet" rel="noopener" target="_blank">Test-ETH holen</a>
+</div>
+<div class="vp" hidden="" id="p-start">
+<h3>Neu hier oder zurück?</h3>
+<div class="vchoice">
+<button class="vcard" id="v-new" type="button"><b>Neuen Vault erstellen</b><span>Schlüssel erzeugen, Backup speichern, Vault deployen.</span></button>
+<button class="vcard" id="v-restore" type="button"><b>Aus Backup wiederherstellen</b><span>Lade deine Backup-Datei, um einen bestehenden Vault zu öffnen.</span></button>
+</div>
+</div>
+<form autocomplete="off" class="vp" hidden="" id="p-new" novalidate="">
+<h3>Wähle ein starkes Passwort</h3>
+<p>Es verschlüsselt deine Backup-Datei. Wir können es nicht zurücksetzen. Verlierst du die Datei oder das Passwort, kann niemand den Vault öffnen, auch wir nicht.</p>
+<div class="wkeep" role="note"><b>Nur du hast Zugriff auf diesen Vault.</b> Dein Passwort und deine Backup-Datei kommen nie bei QSHIELD an. Wir haben keinen Admin-Zugang, keine Kopie und kein Zurücksetzen. Verlierst du sie, kann niemand deinen Vault zurückholen, auch nicht unser Team. Wer sich als QSHIELD-Support ausgibt und nach deiner Datei oder deinem Passwort fragt, ist ein Betrüger.</div>
+<label class="vf"><span>Passwort, mindestens 10 Zeichen</span><input autocomplete="new-password" id="v-pw1" minlength="10" type="password"/></label>
+<label class="vf"><span>Passwort wiederholen</span><input autocomplete="new-password" id="v-pw2" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Schlüssel erzeugen</button><button class="btn btn-ghost" data-back="" type="button">Zurück</button></div>
+</form>
+<form autocomplete="off" class="vp" hidden="" id="p-verify" novalidate="">
+<h3>Zeig, dass du das Backup gespeichert hast</h3>
+<p>Deine Backup-Datei wurde gerade heruntergeladen. Bewahre sie sicher auf, wähle sie dann hier aus und gib das Passwort ein. Einzahlungen werden nach dieser Prüfung freigeschaltet.</p>
+<label class="vf"><span>Backup-Datei</span><input accept=".json,application/json" id="v-file" type="file"/></label>
+<label class="vf"><span>Passwort</span><input autocomplete="current-password" id="v-pw3" type="password"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Backup prüfen</button><button class="btn btn-ghost" id="v-redl" type="button">Nochmal herunterladen</button></div>
+</form>
+<div class="vp" hidden="" id="p-create">
+<h3>Vault deployen</h3>
+<p>Eine Transaktion erstellt deinen persönlichen Vault-Vertrag. Er speichert den Hash deines ersten Einmal-Schlüssels und sonst nichts.</p>
+<button class="btn btn-gold" id="v-create" type="button">Vault erstellen</button>
+</div>
+<form autocomplete="off" class="vp" hidden="" id="p-restore" novalidate="">
+<h3>Vault wiederherstellen</h3>
+<label class="vf"><span>Backup-Datei</span><input accept=".json,application/json" id="v-rfile" type="file"/></label>
+<label class="vf"><span>Passwort</span><input autocomplete="current-password" id="v-rpw" type="password"/></label>
+<label class="vf" hidden="" id="v-raddr-wrap"><span>Vault-Adresse (wir konnten sie nicht automatisch finden)</span><input id="v-raddr" placeholder="0x..." spellcheck="false" type="text"/></label>
+<div class="vrow"><button class="btn btn-gold" type="submit">Wiederherstellen</button><button class="btn btn-ghost" data-back="" type="button">Zurück</button></div>
+</form>
+<div class="vp" hidden="" id="p-dash">
+<div class="vdash-top">
+<div>
+<span class="vlabel">Dein Vault</span>
+<div class="vaddr"><code id="v-addr"></code><button class="vmini" id="v-copy" type="button">Kopieren</button><a class="vmini" id="v-explorer" rel="noopener" target="_blank">Explorer</a></div>
+</div>
+<div class="vbal"><span class="vlabel">Guthaben</span><b id="v-bal">0</b><small id="v-keys"></small></div>
+</div>
+<div class="vpending" hidden="" id="v-pending">
+<p id="v-ptext"></p>
+<div class="vrow"><button class="btn btn-gold" id="v-resend" type="button">Nochmal senden</button></div>
+</div>
+<div class="vgrid">
+<form autocomplete="off" class="vbox" id="v-dform" novalidate="">
+<h4>Einzahlen</h4>
+<p>Sende Test-ETH aus deiner Wallet in den Vault. Token: Schick jeden ERC-20 direkt an die Vault-Adresse.</p>
+<label class="vf"><span>Betrag in ETH</span><input id="v-damt" inputmode="decimal" placeholder="0.01" type="text"/></label>
+<button class="btn btn-gold" type="submit">Einzahlen</button>
+</form>
+<form autocomplete="off" class="vbox" id="v-wform" novalidate="">
+<h4>Abheben</h4>
+<p>Signiert in deinem Browser mit deinem nächsten Einmal-Schlüssel.</p>
+<label class="vf"><span>Empfänger</span><input id="v-wto" placeholder="0x..." spellcheck="false" type="text"/></label>
+<div class="vf2">
+<label class="vf"><span>Asset</span><select id="v-wasset"><option value="eth">ETH</option><option value="token">ERC-20-Token</option></select></label>
+<label class="vf"><span>Betrag</span><input id="v-wamt" inputmode="decimal" placeholder="0.005" type="text"/></label>
+</div>
+<label class="vf" hidden="" id="v-wtoken-wrap"><span>Token-Adresse <em id="v-tinfo"></em></span><input id="v-wtoken" placeholder="0x..." spellcheck="false" type="text"/></label>
+<label class="vf" id="v-upw-wrap"><span>Backup-Passwort (entsperrt deine Schlüssel für 15 Minuten)</span><input autocomplete="current-password" id="v-upw" type="password"/></label>
+<button class="btn btn-gold" type="submit">Signieren und abheben</button>
+</form>
+</div>
+<div class="vhist">
+<h4>Verlauf</h4>
+<ul id="v-hist"><li class="vempty">Noch nichts.</li></ul>
+</div>
+<div class="vrow vtools">
+<button class="vmini" hidden="" id="v-lock" type="button">Schlüssel sperren</button>
+<button class="vmini" id="v-backup" type="button">Backup herunterladen</button>
+<button class="vmini warn" id="v-forget" type="button">Aus diesem Browser entfernen</button>
+</div>
+</div>
+<p aria-live="polite" class="vmsg" id="v-msg" role="status"></p>
+</div>
+</section>
+<section class="sec vstats">
+<div class="stat-grid">
+<div class="spot rv"><b class="count" data-to="67">0</b><span>Hash-Ketten in jeder Signatur</span></div>
+<div class="spot rv" style="--d:.08s"><b class="count" data-to="1">0</b><span>Nutzung pro Schlüssel. Dann ist er für immer weg.</span></div>
+<div class="spot rv" style="--d:.16s"><b>0</b><span>Admin-Schlüssel, Updates oder Pausen-Schalter</span></div>
+<div class="spot rv" style="--d:.24s"><b class="count" data-to="47">0</b><span>Vertragstests, Angriffsfälle eingeschlossen</span></div>
+</div>
+</section>
+<section class="sec" id="how">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Drei Ideen, ein Vault</h2>
+<p class="rv">Keine neue Chain, keine neue Wallet-App. Ein Smart Contract, der nur auf Hashes hört, und eine Seite, die die Schlüssel für dich erzeugt.</p>
+</div>
+<div class="vsteps">
+<article class="vstep rv">
+<div class="vstep-media media"><img alt="" loading="lazy" src="/media/vault-chain.jpg"/><video aria-hidden="true" data-src="/media/vault-chain.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="vstep-copy"><span class="num">01</span><h3>Schlüssel entstehen in deinem Browser</h3><p>Dein Browser erzeugt ein Geheimnis und macht daraus eine lange Reihe von Einmal-Schlüsseln. Nichts geht an einen Server. Bevor du einzahlen kannst, speicherst du eine verschlüsselte Backup-Datei und zeigst, dass du sie hast.</p></div>
+</article>
+<article class="vstep rv">
+<div class="vstep-media media"><img alt="" loading="lazy" src="/media/vault-key.jpg"/><video aria-hidden="true" data-src="/media/vault-key.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="vstep-copy"><span class="num">02</span><h3>Jede Abhebung verbrennt einen Schlüssel</h3><p>Um Coins zu bewegen, signierst du genau eine Nachricht: dieser Betrag, dieser Token, dieser Empfänger, dieser Vault, diese Chain. Der Vault prüft sie nur mit Hashes, legt den Schlüssel still, und in derselben Transaktion übernimmt der nächste.</p></div>
+</article>
+<article class="vstep rv">
+<div class="vstep-media media"><img alt="" loading="lazy" src="/media/vault-door.jpg"/></div>
+<div class="vstep-copy"><span class="num">03</span><h3>Deine Wallet zahlt nur das Gas</h3><p>Du sendest die Transaktion weiter von einer normalen Wallet wie MetaMask oder Rabby. Diese Wallet hat keinerlei Rechte über den Vault. Knackt man sie, bekommt man das Gasgeld, nicht den Vault.</p></div>
+</article>
+</div>
+</section>
+<section class="sec bdsec" id="burn">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Sieh zu, wie ein Code verbrennt</h2>
+<p class="rv">Das passiert im Vault jedes Mal, wenn du Geld herausnimmst. Drück den Knopf und sieh selbst.</p>
+</div>
+<div class="bd rv">
+<div class="bd-top">
+<div><span class="vlabel">Demo-Vault</span><b class="bd-bal" id="bd-bal">1.00 ETH</b></div>
+<div class="bd-used"><span class="vlabel">Verbrannte Codes</span><b id="bd-used">0</b></div>
+</div>
+<div aria-live="polite" class="bd-row" id="bd-row"></div>
+<div class="bd-ctrl">
+<button class="btn btn-gold" id="bd-go" type="button">0.1 ETH abheben</button>
+<button class="btn btn-ghost" id="bd-steal" type="button">Alten Code nochmal versuchen</button>
+</div>
+<ul class="bd-log" id="bd-log"><li>Dein Vault enthält 1 ETH. Code #1 ist bereit.</li></ul>
+<p class="bd-note">Nur eine Demo, nichts berührt eine echte Chain. Der echte Vault macht genau das, mit 67 Hash-Ketten pro Code.</p>
+</div>
+</section>
+<section class="sec" id="why">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Warum sich Quantencomputer damit schwertun</h2>
+<p class="rv">Quantencomputer sind keine Magie. Sie sind unfassbar gut in einer bestimmten Art Mathematik, und heutige Wallets sind zufällig genau darauf gebaut.</p>
+</div>
+<div class="why">
+<div class="why-card bad rv">
+<span class="why-tag">Normale Wallets</span>
+<h3>Ein Schloss mit verstecktem Muster</h3>
+<p>Fast jede Wallet nutzt heute Kurven-Mathematik. Diese Mathematik hat ein verstecktes Muster, und Quantencomputer haben einen Trick namens Shors Algorithmus, der genau dieses Muster findet. Er baut deinen privaten Schlüssel aus dem öffentlichen nach. Jeder Schlüssel, der je auf der Chain war, liegt offen.</p>
+<div class="why-meter"><i style="--w:6%"></i></div>
+<small>Geknackt durch Shors Algorithmus</small>
+</div>
+<div class="why-card good rv" style="--d:.1s">
+<span class="why-tag">QSHIELD Vault</span>
+<h3>Ein Hash ist ein Mixer</h3>
+<p>Aus einem Smoothie macht man kein Obst mehr. Ein Hash hat kein Muster, das man finden könnte, deshalb kann der beste Quantentrick (Grovers Algorithmus) nur schneller raten. Dann bleiben immer noch etwa 2<sup>128</sup> Versuche, mehr als alle Computer der Erde probieren könnten, bevor die Sonne erlischt. Signaturen aus Hashes stehen auf der Post-Quanten-Liste des NIST (SLH-DSA, FIPS 205).</p>
+<div class="why-meter"><i style="--w:92%"></i></div>
+<small>Grover halbiert nur die Bits</small>
+</div>
+</div>
+</section>
+<section class="sec vwallet" id="wallet-next">
+<div class="vw rv">
+<div class="vw-media media"><img alt="" loading="lazy" src="/media/vault-key.jpg"/><video aria-hidden="true" data-src="/media/vault-key.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="vw-copy">
+<span class="tag" style="align-self:flex-start">Live im Testnet</span>
+<h2 class="h-lg">Der Vault wird zur <span class="gold-text">Wallet.</span></h2>
+<p>Der Vault braucht eine normale Wallet, um das Gas zu zahlen. Die QSHIELD Wallet nicht. Unser Gas-Server liefert aus, was du signierst, du sendest, empfängst und tauschst also nur mit Einmal-Schlüsseln aus Hashes.</p>
+<ul class="vw-list">
+<li><b>Keine normale Wallet nötig</b><span>Das Gas übernehmen wir, jede Aktion ist mit Hashes signiert.</span></li>
+<li><b>Senden, empfangen, tauschen</b><span>ETH und Token, hinter demselben Hash-Schloss.</span></li>
+<li><b>Auf deinem Handy</b><span>Leg sie auf den Home-Bildschirm, funktioniert in jedem Browser.</span></li>
+</ul>
+<a class="btn btn-gold" href="/de/wallet" style="align-self:flex-start;margin-top:18px">Wallet öffnen</a>
+</div>
+</div>
+<div class="vcold rv">
+<div class="vc-copy">
+<span class="tag" style="align-self:flex-start">Für große Beträge</span>
+<h3>QSHIELD Cold</h3>
+<p>Dein Backup und eine winzige Signier-App auf einem USB-Stick. Du signierst an einem Laptop, der nie online geht, die Signatur kommt als QR-Code heraus, dein Handy scannt ihn und sendet. Dein Geheimnis berührt nie das Internet.</p>
+</div>
+<ol class="vc-steps">
+<li><b>1</b><span>Steck den Stick in einen Offline-Laptop</span></li>
+<li><b>2</b><span>Abhebung signieren, QR-Code bekommen</span></li>
+<li><b>3</b><span>Mit dem Handy scannen, fertig</span></li>
+</ol>
+</div>
+</section>
+<section class="sec" id="roadmap">
+<div class="sec-head"><h2 class="h-lg split" data-split="">Das Testnet ist das Aufwärmen</h2><p class="rv">Das Mainnet ist das Hauptereignis. Das ist der Weg dorthin.</p></div>
+<div class="tl">
+<div class="tl-step live rv"><i></i><span class="tl-tag">Live</span><h3>Scanner und Alarme</h3><p>Prüfungen auf sechs Blockchains, vollständige Bitcoin-Wallet-Scans und ein Telegram-Bot, der dich anpingt, wenn eine Wallet offenliegt.</p></div>
+<div class="tl-step live rv" style="--d:.08s"><i></i><span class="tl-tag">Live</span><h3>Vault im Testnet</h3><p>Der hash-gesicherte QSHIELD Vault im Testnet der Robinhood Chain. Offen für alle, kostenlos zum Ausprobieren.</p></div>
+<div class="tl-step live rv" style="--d:.16s"><i></i><span class="tl-tag">Live</span><h3>Wallet im Testnet</h3><p>Die QSHIELD Wallet: senden, empfangen und tauschen mit Einmal-Schlüsseln aus Hashes, ohne Erweiterung, das Gas übernehmen wir. Kostenlos im Testnet der Robinhood Chain.</p></div>
+<div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Als Nächstes</span><h3>Mainnet</h3><p>Sobald der Testnet-Lauf gehalten hat, gehen Vault und Wallet ins Mainnet.</p></div>
+<div class="tl-step next rv" style="--d:.28s"><i></i><span class="tl-tag">In Arbeit</span><h3>Mehr Blockchains</h3><p>Dasselbe Hash-Schloss für Solana und Starknet. Beide sind auf lokalen Chains gebaut und getestet, ihre Testnetze kommen als Nächstes.</p></div>
+<div class="tl-step perk rv" style="--d:.32s"><i></i><span class="tl-tag">Danach</span><h3>Vorteile für $QSHLD-Halter</h3><p>Halter schalten mehr beobachtete Wallets, schnellere Prüfungen und vollständige Wallet-Berichte frei.</p></div>
+</div>
+</section>
+<section class="sec" id="fine">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Das Kleingedruckte, in einfachen Worten</h2>
+<p class="rv">Uns ist lieber, du weißt genau, was das hier tut, als dass du glaubst, es tut mehr.</p>
+</div>
+<div class="fine">
+<div class="fine-row rv"><b class="ok">Geschützt</b><p>Coins im Vault. Sie bewegen sich nur mit einer gültigen Einmal-Signatur, und jede Signatur gilt nur für einen Betrag, einen Empfänger, einen Vault und eine Chain.</p></div>
+<div class="fine-row rv"><b class="no">Nicht geschützt</b><p>Coins in deiner normalen Wallet und die Chain selbst. Das ist ein Vault, keine quantensichere Chain oder Wallet.</p></div>
+<div class="fine-row rv"><b class="mid">Kostet mehr Gas</b><p>Eine Abhebung verbraucht etwa zehnmal so viel Gas wie eine normale Überweisung, weil der Vertrag rund 500 Hashes prüft. Auf einem L2 bleibt die Gebühr klein, aber kostenlos ist sie nicht.</p></div>
+<div class="fine-row rv"><b class="mid">Dein Backup ist alles</b><p>Verlierst du Backup-Datei und Passwort, bleibt der Vault für immer zu. Kein Zurücksetzen, kein Support-Ticket, kein Admin-Schlüssel.</p></div>
+<div class="fine-row rv"><b class="mid">Erst das Testnet</b><p>Das Mainnet folgt, sobald der Testnet-Lauf gehalten hat.</p></div>
+</div>
+</section>
+<section class="sec" id="faq">
+<div class="sec-head"><h2 class="h-lg split" data-split="">Fragen</h2></div>
+<div class="faq">
+<details class="rv"><summary>Brauche ich einen USB-Stick oder spezielle Hardware?</summary><p>Nein. Dein Browser erzeugt die Schlüssel und du bekommst eine verschlüsselte Backup-Datei. Bewahre sie in iCloud, Google Drive, einer E-Mail an dich selbst oder auf einem USB-Stick auf, wo du willst. Ohne dein Passwort ist die Datei für jeden Finder wertlos.</p></details>
+<details class="rv"><summary>Was genau ist die Backup-Datei?</summary><p>Eine kleine verschlüsselte Datei mit dem einen Geheimnis, aus dem alle deine Codes stammen. Denk an die alten TAN-Listen der Bank: Die Datei ist die ganze Liste, und jeder Code darauf funktioniert genau einmal.</p></details>
+<details class="rv"><summary>Kann QSHIELD mein Guthaben bewegen?</summary><p>Nein. Der Vault hat keinen Besitzer, keinen Admin-Schlüssel und keinen Update-Weg. Nur eine gültige Einmal-Signatur aus deinen Schlüsseln bewegt etwas.</p></details>
+<details class="rv"><summary>Was, wenn eine Abhebung hängt?</summary><p>Die App behält die signierte Abhebung und sendet genau dieselbe nochmal. Sie signiert nie etwas Neues mit einem Schlüssel, der schon signiert hat. Diese Regel hält Einmal-Schlüssel sicher.</p></details>
+<details class="rv"><summary>Warum funktioniert jeder Schlüssel nur einmal?</summary><p>Ein Winternitz-Schlüssel gibt beim Signieren einen Teil seines Geheimnisses preis. Eine Signatur ist sicher. Zwei verschiedene Signaturen desselben Schlüssels könnten jemandem erlauben, eine dritte zu fälschen. Deshalb legt der Vault jeden Schlüssel direkt nach Gebrauch still.</p></details>
+<details class="rv"><summary>Was, wenn ich die Wallet fürs Gas verliere?</summary><p>Dem Vault passiert nichts. Verbinde einfach eine andere Wallet und mach weiter. Für den Vault zählt nur dein Backup.</p></details>
+<details class="rv"><summary>Läuft das schon im Mainnet?</summary><p>Nein. Vorerst nur im Testnet. Das Mainnet folgt, sobald der Testnet-Lauf gehalten hat.</p></details>
+</div>
+</section>
+<section class="final">
+<div class="media"><img alt="" loading="lazy" src="/media/vault-key.jpg"/><video aria-hidden="true" data-src="/media/vault-key.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="final-in">
+<h2 class="h-xl split" data-split="">Sichere es mit Hashes.</h2>
+<p class="rv">Testnet, kostenlos, dauert etwa zwei Minuten.</p>
+<div class="final-btns rv"><a class="btn btn-gold" href="#app">Vault öffnen</a><a class="btn btn-ghost" href="/de/">Erst eine Wallet scannen</a></div>
+</div>
+</section>
+<section class="legal"><p><strong>Haftungsausschluss.</strong> Der QSHIELD Vault ist experimentelle Software, die in Testnetzen läuft. Die Verträge sind nicht auditiert. Sende kein echtes Geld. Test-Token haben keinen Wert. Nichts hier ist Finanzberatung oder eine Sicherheitsgarantie. Nur du kontrollierst deine Backup-Datei und dein Passwort. Verlierst du sie, kann niemand deinen Vault wiederherstellen.</p></section>
+</main>
+<footer class="foot">
+<a class="brand" href="/de/"><img alt="" height="26" src="/assets/logo-128.png" width="26"/><span>QSHIELD</span></a>
+<nav aria-label="Fußzeile" class="foot-links"><a href="/de/">Scanner</a><a href="/de/wallet">Wallet</a><a href="/de/docs#vault">Vault-Docs</a><a href="/de/docs">Docs</a></nav>
+<span class="foot-c">© 2026 QSHIELD</span>
+</footer>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/lenis.min.js"></script>
+<script defer="" src="/assets/ethers.umd.min.js"></script>
+<script defer="" src="/assets/wots.js"></script>
+<script defer="" src="/assets/vault-config.js"></script>
+<script defer="" src="/assets/vault.js"></script>
+<script defer="" src="/assets/pw.js"></script>
+<script defer="" src="/assets/menu.js"></script>
+</body>
+</html>

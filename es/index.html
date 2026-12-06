@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QSHIELD | Wallet cripto resistente a la computación cuántica, bóveda y escáner</title>
+<meta content="Comprueba si tu wallet cripto está expuesta a los ordenadores cuánticos y pásate a una wallet y una bóveda resistentes que firman con claves de un solo uso hechas de hashes. Escaneo gratis para Bitcoin, Ethereum y Solana." name="description"/>
+<meta content="quantum computing, Q-Day, bitcoin, ethereum, solana, wallet scanner, public key exposure, Shor's algorithm, post-quantum" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://qshld.tech/es/" rel="canonical"/><link href="https://qshld.tech/" hreflang="x-default" rel="alternate"/><link href="https://qshld.tech/" hreflang="en" rel="alternate"/><link href="https://qshld.tech/de/" hreflang="de" rel="alternate"/><link href="https://qshld.tech/es/" hreflang="es" rel="alternate"/>
+
+
+
+
+<meta content="website" property="og:type"/>
+<meta content="https://qshld.tech/es/" property="og:url"/>
+<meta content="QSHIELD | Tu clave privada tiene fecha de caducidad" property="og:title"/>
+<meta content="Comprueba si tu wallet está expuesta a los ordenadores cuánticos. Después pásate a una wallet y una bóveda que firman con claves de un solo uso hechas de hashes." property="og:description"/>
+<meta content="https://qshld.tech/og-qshld.jpg" property="og:image"/>
+<meta content="https://qshld.tech/og-qshld.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="QSHIELD: Tu clave privada tiene fecha de caducidad. Escanea cualquier wallet en qshld.tech" property="og:image:alt"/>
+<meta content="QSHIELD" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="QSHIELD | Tu clave privada tiene fecha de caducidad" name="twitter:title"/>
+<meta content="Comprueba si tu wallet está expuesta a los ordenadores cuánticos. Después pásate a una wallet que firma con claves de un solo uso hechas de hashes." name="twitter:description"/>
+<meta content="@qshld" name="twitter:site"/>
+<meta content="https://qshld.tech/og-qshld.jpg" name="twitter:image"/>
+<meta content="QSHIELD: Tu clave privada tiene fecha de caducidad. Escanea cualquier wallet en qshld.tech" name="twitter:image:alt"/>
+<meta content="#020306" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="QSHIELD" name="application-name"/>
+<meta content="QSHIELD" name="apple-mobile-web-app-title"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="telephone=no" name="format-detection"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/satoshi-400.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="/media/hero.jpg" rel="preload"/>
+<link href="/assets/qs.css" rel="stylesheet"/>
+<link href="/assets/vault.css" rel="stylesheet"/>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "QSHIELD", "url": "https://qshld.tech/", "logo": "https://qshld.tech/icon-512.png", "sameAs": ["https://x.com/qshld"], "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "WebSite", "name": "QSHIELD", "url": "https://qshld.tech/", "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "QSHIELD", "url": "https://qshld.tech/", "description": "Free, read only scanner that checks if a crypto wallet's public key is exposed to future quantum computers, plus a quantum-resistant wallet and vault that sign with one-time hash keys. The scanner supports Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon. Wallet and vault run on Robinhood Chain testnet.", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-qshld.jpg", "inLanguage": "es"}]</script>
+</head>
+<body>
+<div aria-hidden="true" class="intro" id="intro"><div class="intro-in"><img alt="" src="/assets/logo-128.png"/><div class="intro-line"><i></i></div></div></div>
+<div aria-hidden="true" class="grain"></div>
+<div aria-hidden="true" class="progress"><i id="progress"></i></div>
+<header class="nav-wrap" id="navwrap">
+<nav aria-label="Menú principal" class="nav">
+<a class="brand" href="#top"><img alt="" height="30" src="/assets/logo-128.png" width="30"/><span>QSHIELD</span></a>
+<ul class="nav-links">
+<li><a href="#simple">¿Qué es esto?</a></li>
+<li><a href="/es/vault">Bóveda</a></li>
+<li><a href="/es/wallet">Wallet</a></li>
+<li><a href="#wallet">Escaneo BTC</a></li>
+<li><a href="#qday">Radar Q-Day</a></li>
+<li><a href="#alerts">Alertas</a></li>
+<li><a href="#token">$QSHLD</a></li>
+<li><a href="/es/docs">Docs</a></li>
+
+<li class="lang" translate="no"><a data-lang="en" href="/" hreflang="en" lang="en">EN</a><a data-lang="de" href="/de/" hreflang="de" lang="de">DE</a><a aria-current="true" class="on" data-lang="es" href="/es/" hreflang="es" lang="es">ES</a></li></ul>
+<a class="btn btn-gold" data-focus-scan="" href="#top">Escanear wallet</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero" id="hero">
+<div class="media"><img alt="" src="/media/hero.jpg"/><video aria-hidden="true" data-eager="" data-src="/media/hero.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div aria-hidden="true" class="hero-veil"></div>
+<div aria-hidden="true" class="hero-tint"></div>
+<div class="hero-in">
+<div class="eyebrow rv"><i></i>Protección cuántica para tus criptos</div>
+<h1 class="h-xl split" data-split="">Protege tus criptos de los <span class="gold-text">ordenadores cuánticos.</span></h1>
+<p class="lede rv" style="--d:.35s">Los ordenadores cuánticos se construyen para romper la cerradura de casi todas las wallets cripto. Comprueba si la tuya ya está expuesta y pásate a claves que funcionan una sola vez.</p>
+<div class="hero-cta rv" style="--d:.4s"><a class="btn btn-gold" href="/es/wallet">Obtener la wallet</a><a class="btn btn-ghost" href="#scanner">Primero revisar mi wallet</a></div>
+<p class="hero-step rv" style="--d:.45s"><b>1</b>Revisa tu wallet. Gratis, tarda diez segundos.</p>
+<form autocomplete="off" class="scanner rv" id="scanner" novalidate="" style="--d:.5s">
+<div aria-label="Cadena" class="chains" role="radiogroup">
+<button aria-checked="true" class="chip on" data-chain="btc" role="radio" type="button">Bitcoin</button>
+<button aria-checked="false" class="chip" data-chain="eth" role="radio" type="button">Ethereum</button>
+<button aria-checked="false" class="chip" data-chain="sol" role="radio" type="button">Solana</button>
+<button aria-checked="false" class="chip" data-chain="base" role="radio" type="button">Base</button>
+<button aria-checked="false" class="chip" data-chain="arb" role="radio" type="button">Arbitrum</button>
+<button aria-checked="false" class="chip" data-chain="poly" role="radio" type="button">Polygon</button>
+</div>
+<div class="scan-row">
+<label class="sr" for="addr">Dirección de la wallet</label>
+<input class="scan-input" id="addr" placeholder="Pega una dirección de Bitcoin" spellcheck="false" type="text"/>
+<button class="btn btn-gold" type="submit">Escanear wallet</button>
+</div>
+<p class="scan-note">Solo lectura. Nunca pedimos claves, frases semilla ni firmas.</p>
+</form>
+<div class="hero-path">
+<a class="hero-vault rv" href="/es/wallet" style="--d:.6s">
+<span class="hv-img"><img alt="" height="68" src="/media/vault-key.jpg" width="120"/></span>
+<span class="hv-txt"><b><em>2</em>Consigue la QSHIELD Wallet</b><small>Envía, recibe e intercambia. Cada clave funciona una vez y luego desaparece.</small><span aria-hidden="true" class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+<span aria-hidden="true" class="hv-go">→</span>
+</a>
+<a class="hero-vault rv" href="/es/vault" style="--d:.68s">
+<span class="hv-img"><img alt="" height="68" src="/media/vault-door.jpg" width="120"/></span>
+<span class="hv-txt"><b><em>3</em>Guarda tus ahorros en la bóveda</b><small>Una caja fuerte para las monedas que no usas a diario.</small></span>
+<span aria-hidden="true" class="hv-go">→</span>
+</a>
+</div>
+<p class="hero-note rv" style="--d:.75s">Pruébalo gratis en testnet. Sin extensión, nosotros pagamos el gas.</p>
+<div class="report-wrap" hidden="" id="report-wrap"><div aria-live="polite" class="report" id="report"></div></div>
+</div>
+</section>
+<section class="sec simple" id="simple">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">¿Qué es esto, en palabras sencillas?</h2>
+<p class="rv">Sin jerga técnica. Tres cosas que debes saber y lo que hacemos al respecto.</p>
+</div>
+<div class="simple-grid">
+<article class="sc rv">
+<div class="sc-img media"><img alt="" loading="lazy" src="/media/hero.jpg"/></div>
+<div class="sc-copy"><span class="sc-n">01 · El problema</span><h3>Llega un nuevo tipo de ordenador.</h3><p>Tu wallet cripto está protegida con unas matemáticas que un ordenador normal tardaría miles de millones de años en romper. Los ordenadores cuánticos se construyen justo para romper este tipo de matemáticas. Google, IBM y varios gobiernos compiten por construirlos, y la NSA ya pide a las agencias de EE. UU. que cambien a cerraduras más seguras.</p></div>
+</article>
+<article class="sc rv" style="--d:.08s">
+<div class="sc-img media"><img alt="" loading="lazy" src="/media/step1.jpg"/></div>
+<div class="sc-copy"><span class="sc-n">02 · La comprobación</span><h3>Descubre si tu wallet está expuesta.</h3><p>Cada vez que envías criptos, tu wallet muestra al mundo una parte de su cerradura, y queda visible para siempre. Esa es la parte que necesita un ordenador cuántico. Pega tu dirección y en diez segundos te decimos si la tuya ya está a la vista.</p></div>
+</article>
+<article class="sc rv" style="--d:.16s">
+<div class="sc-img media"><img alt="" loading="lazy" src="/media/vault-door.jpg"/></div>
+<div class="sc-copy"><span class="sc-n">03 · La solución</span><h3>Guarda tus monedas en la bóveda.</h3><p>La QSHIELD Vault usa otro tipo de cerradura, hecha de hashes. Imagina un código que funciona una sola vez y luego desaparece. Los ordenadores cuánticos son malos rompiendo este tipo de cerradura, así que ni una wallet rota puede abrir la bóveda.</p></div>
+</article>
+</div>
+<div class="vs rv">
+<div class="vs-row vs-head"><span></span><span>Wallet normal</span><span>QSHIELD Vault</span></div>
+<div class="vs-row"><span>La cerradura</span><span>Matemáticas de curva elíptica</span><span class="g">Códigos de un solo uso hechos de hashes</span></div>
+<div class="vs-row"><span>Ordenadores cuánticos</span><span class="r">Pueden romperla</span><span class="g">Les cuesta romperla</span></div>
+<div class="vs-row"><span>Cada clave se usa</span><span class="r">Una y otra vez</span><span class="g">Una sola vez</span></div>
+<div class="vs-row"><span>Si se filtra la clave de tu wallet</span><span class="r">Pierdes tus monedas</span><span class="g">La bóveda sigue cerrada</span></div>
+</div>
+<div class="simple-cta rv"><a class="btn btn-gold" data-focus-scan="" href="#top">Revisar mi wallet</a><a class="btn btn-ghost" href="/es/wallet">Abrir la wallet</a><a class="btn btn-ghost" href="/es/vault">Abrir la bóveda</a></div>
+</section>
+<div aria-hidden="true" class="ticker"><div class="tk">
+<span>Algoritmo de Shor</span><span>secp256k1</span><span>Ed25519</span><span>ECDSA</span><span>Schnorr</span><span>ML-DSA</span><span>SLH-DSA</span><span>ML-KEM</span><span>Firmas Winternitz</span><span>Código de superficie</span><span>Qubits lógicos</span><span>Criptografía de retículos</span><span>Recolectar ahora, descifrar después</span>
+<span>Algoritmo de Shor</span><span>secp256k1</span><span>Ed25519</span><span>ECDSA</span><span>Schnorr</span><span>ML-DSA</span><span>SLH-DSA</span><span>ML-KEM</span><span>Firmas Winternitz</span><span>Código de superficie</span><span>Qubits lógicos</span><span>Criptografía de retículos</span><span>Recolectar ahora, descifrar después</span>
+</div></div>
+<section class="story" id="how">
+<div class="story-pin">
+<div class="layer" data-layer="0"><div class="media"><img alt="" loading="lazy" src="/media/step1.jpg"/><video aria-hidden="true" data-src="/media/step1.mp4" loop="" muted="" playsinline="" preload="none"></video></div></div>
+<div class="layer" data-layer="1"><div class="media"><img alt="" loading="lazy" src="/media/step2.jpg"/><video aria-hidden="true" data-src="/media/step2.mp4" loop="" muted="" playsinline="" preload="none"></video></div></div>
+<div class="layer" data-layer="2"><div class="media"><img alt="" loading="lazy" src="/media/step3.jpg"/><video aria-hidden="true" data-src="/media/step3.mp4" loop="" muted="" playsinline="" preload="none"></video></div></div>
+<div class="layer" data-layer="3"><div class="media"><img alt="" loading="lazy" src="/media/step4.jpg"/><video aria-hidden="true" data-src="/media/step4.mp4" loop="" muted="" playsinline="" preload="none"></video></div></div>
+<div class="layer" data-layer="4"><div class="media"><img alt="" loading="lazy" src="/media/step5.jpg"/><video aria-hidden="true" data-src="/media/step5.mp4" loop="" muted="" playsinline="" preload="none"></video></div></div>
+<div class="story-title">Cómo se vacía una wallet después del Q-Day</div>
+<div class="story-copy">
+<article class="chapter on"><div class="num">01</div><h3>Envías una transacción.</h3><p>Para firmarla, tu wallet publica tu clave pública. Hasta ese momento la cadena solo conocía un hash de ella, y un hash no se puede revertir.</p><code>tx.sign(privateKey) reveals publicKey</code></article>
+<article class="chapter"><div class="num">02</div><h3>La clave queda pública para siempre.</h3><p>Las blockchains nunca olvidan. Cada clave revelada desde 2009 está a la vista, indexada y disponible para cualquiera que tenga un nodo.</p><code>exposed keys on ledger: all of them</code></article>
+<article class="chapter"><div class="num">03</div><h3>Recolectar ahora, descifrar después.</h3><p>Hoy nadie necesita hackear nada. Los datos ya son públicos. Un atacante solo tiene que esperar a que llegue el hardware.</p><code>wait(until: faultTolerantQC)</code></article>
+<article class="chapter"><div class="num">04</div><h3>Se ejecuta el algoritmo de Shor.</h3><p>Un ordenador cuántico tolerante a fallos resuelve el problema de curva elíptica detrás de ECDSA y Ed25519. Entra la clave pública, sale la clave privada.</p><code>shor(publicKey) returns privateKey</code></article>
+<article class="chapter"><div class="num">05</div><h3>Muévete antes de que pase.</h3><p>Los fondos en una dirección que nunca ha firmado nada siguen ocultos tras un hash. En Solana la dirección es la clave pública, así que toda wallet de SOL está expuesta de origen.</p><a class="btn btn-gold" data-focus-scan="" href="#top">Escanea tu wallet</a></article>
+</div>
+<div aria-hidden="true" class="rail"><button class="on" data-go="0">Firmar<i></i></button><button data-go="1">Expuesta<i></i></button><button data-go="2">Recolectar<i></i></button><button data-go="3">Romper<i></i></button><button data-go="4">Proteger<i></i></button></div>
+</div>
+</section>
+<section class="cd" id="countdown">
+<div class="media"><img alt="" loading="lazy" src="/media/final.jpg"/><video aria-hidden="true" data-src="/media/final.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="cd-in">
+<div class="eyebrow rv"><i></i>Estimación pública más temprana del Q-Day</div>
+<div aria-label="Cuenta atrás hasta junio de 2029" class="cd-digits rv" role="timer" style="--d:.1s">
+<div class="cd-cell"><b id="cd-d">000</b><small>días</small></div><span class="cd-sep">:</span>
+<div class="cd-cell"><b id="cd-h">00</b><small>horas</small></div><span class="cd-sep">:</span>
+<div class="cd-cell"><b id="cd-m">00</b><small>minutos</small></div><span class="cd-sep">:</span>
+<div class="cd-cell"><b id="cd-s">00</b><small>segundos</small></div>
+</div>
+<p class="rv" style="--d:.2s">El Q-Day es el día en que un ordenador cuántico pueda romper las firmas en las que se basa cripto. Las estimaciones públicas van de 2029 a 2035. Contamos hacia la más temprana, porque es la que debes tener en cuenta.</p>
+</div>
+</section>
+<section class="sec" id="qday">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Radar Q-Day</h2>
+<p class="rv">Lo que se movió este trimestre. Los gobiernos piden prisa a sus propios sistemas. Bitcoin aún no ha empezado su migración.</p>
+</div>
+<div class="qd">
+<div class="qd-big rv">
+<b class="count" data-suffix="M+" data-to="6">0</b>
+<span>bitcoins están en direcciones con la clave pública expuesta. Es alrededor del 30 % de todos los BTC en circulación.</span>
+<small>Estimación de Glassnode, publicada en diciembre de 2026</small>
+</div>
+<div class="news">
+<a class="news-row rv" href="https://theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-as-crypto-weighs-anthropics-lattice-research-449534" rel="noopener" target="_blank"><time>2 dic 2026</time><span>La NSA pide a los operadores de sistemas de seguridad nacional de EE. UU. que aceleren su paso a la criptografía postcuántica.</span><em>The Block</em></a>
+<a class="news-row rv" href="https://crypto.news/crypto-market-crash-bitcoin-ai-quantum-security-fears/" rel="noopener" style="--d:.05s" target="_blank"><time>3 dic 2026</time><span>Glassnode estima que más de 6 millones de BTC están ligados a claves públicas expuestas mientras el mercado cae.</span><em>crypto.news</em></a>
+<a class="news-row rv" href="https://www.coindesk.com/tech/2026/09/24/eu-financial-watchdogs-warn-quantum-computing-poses-imminent-threat-to-blockchain-encryption" rel="noopener" style="--d:.1s" target="_blank"><time>24 sep 2026</time><span>Los supervisores financieros de la UE advierten que la amenaza cuántica para el cifrado de blockchain podría llegar antes de que los ordenadores cuánticos sean viables comercialmente.</span><em>CoinDesk</em></a>
+<a class="news-row rv" href="https://www.kucoin.com/news/flash/quantum-computing-threat-to-bitcoin-2026-research-cuts-resource-gap-by-20x" rel="noopener" style="--d:.15s" target="_blank"><time>mar 2026</time><span>Investigación de Google Quantum AI: menos de 500.000 qubits físicos podrían romper la curva de Bitcoin, unas 20 veces menos que las estimaciones anteriores.</span><em>Informe vía KuCoin</em></a>
+</div>
+</div>
+</section>
+<section class="sec" id="index">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Índice de amenaza cuántica</h2>
+<p class="rv">Nuestra puntuación de lo cerca que está el hardware cuántico de romper las firmas cripto. Basada en hojas de ruta públicas de hardware, estándares del NIST y estimaciones de recursos revisadas por pares.</p>
+</div>
+<div class="ti">
+<div class="gauge rv" id="gauge">
+<svg aria-hidden="true" viewbox="0 0 200 200">
+<defs><lineargradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8FE3FF"></stop><stop offset=".55" stop-color="#F3D19C"></stop><stop offset="1" stop-color="#FF4D5E"></stop></lineargradient></defs>
+<circle class="g-ticks" cx="100" cy="100" pathlength="100" r="96"></circle>
+<circle class="g-bg" cx="100" cy="100" r="86"></circle>
+<circle class="g-fg" cx="100" cy="100" id="g-fg" pathlength="100" r="86"></circle>
+</svg>
+<div class="g-num"><div><b class="count" data-to="42">0</b><span>de 100</span><em>Elevado</em></div></div>
+</div>
+<div class="facts">
+<div class="fact rv"><b class="count" data-prefix="~" data-to="2330">0</b><span>qubits lógicos estimados para romper una clave de curva elíptica de 256 bits</span></div>
+<div class="fact rv" style="--d:.05s"><b class="count" data-prefix="~" data-suffix="%" data-to="30">0</b><span>de todos los bitcoins están en direcciones con la clave pública expuesta (estimación de Glassnode)</span></div>
+<div class="fact rv" style="--d:.08s"><b class="count" data-suffix="x" data-to="20">0</b><span>menos qubits necesarios para romper la curva de Bitcoin que en estimaciones anteriores, según investigación de Google Quantum AI de 2026</span></div>
+<div class="fact rv" style="--d:.1s"><b class="count" data-to="3">0</b><span>estándares postcuánticos que el NIST aprobó en agosto de 2024</span></div>
+<div class="fact rv" style="--d:.15s"><b>2029 a 2035</b><span>rango de las estimaciones públicas del Q-Day</span></div>
+<div class="fact rv" style="--d:.2s"><b class="count" data-to="0">0</b><span>capas de hash entre una dirección de Solana y su clave pública</span></div>
+</div>
+</div>
+</section>
+<section class="sec" id="chains">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Preparación por cadena</h2>
+<p class="rv">Lo lejos que está cada red de permitir a sus usuarios pasarse a firmas seguras frente a la computación cuántica. Puntuación de preparación de QSHIELD, cuanto más alta mejor.</p>
+</div>
+<div class="chain-list">
+<div class="crow rv"><span class="cn">Bitcoin</span><span class="cb"><i data-w="15"></i></span><b class="cp">15</b><span class="cr crit">Crítico</span></div>
+<div class="crow rv" style="--d:.05s"><span class="cn">Ethereum</span><span class="cb"><i data-w="35"></i></span><b class="cp">35</b><span class="cr high">Alto</span></div>
+<div class="crow rv" style="--d:.1s"><span class="cn">Solana</span><span class="cb"><i data-w="10"></i></span><b class="cp">10</b><span class="cr crit">Crítico</span></div>
+<div class="crow rv" style="--d:.15s"><span class="cn">Cardano</span><span class="cb"><i data-w="40"></i></span><b class="cp">40</b><span class="cr mod">Moderado</span></div>
+<div class="crow rv" style="--d:.2s"><span class="cn">Algorand</span><span class="cb"><i data-w="72"></i></span><b class="cp">72</b><span class="cr low">Bajo</span></div>
+<div class="crow rv" style="--d:.25s"><span class="cn">QRL</span><span class="cb"><i data-w="95"></i></span><b class="cp">95</b><span class="cr min">Mínimo</span></div>
+</div>
+</section>
+<section class="sec" id="wallet">
+<div class="sec-head">
+<h2 class="h-lg split" data-split="">Escanea toda tu wallet de Bitcoin</h2>
+<p class="rv">Una wallet de Bitcoin son decenas de direcciones, no una. Pega la clave pública de tu cuenta y QSHIELD revisa cada dirección de recepción y de cambio, y te dice exactamente cuántos BTC hay en direcciones expuestas.</p>
+</div>
+<div class="ws">
+<form autocomplete="off" class="ws-form rv" id="wsform" novalidate="">
+<label class="sr" for="wskey">Clave pública de la cuenta</label>
+<div class="scan-row"><input class="scan-input" id="wskey" placeholder="Pega tu xpub, ypub o zpub" spellcheck="false" type="text"/><button class="btn btn-gold" type="submit">Escanear wallet</button></div>
+<p class="scan-note">Solo la clave pública. Con ella vemos saldos, nunca puede mover fondos. No la guardamos. Nunca pegues una clave privada ni una frase semilla.</p>
+<div class="ws-out" hidden="" id="wsout"></div>
+</form>
+<div class="ws-side rv" style="--d:.1s">
+<div class="ws-stat"><b>Cada dirección</b><span>Direcciones de recepción y de cambio, Legacy, Nested y Native SegWit.</span></div>
+<div class="ws-stat"><b>Cantidades exactas</b><span>BTC en direcciones expuestas frente a BTC aún ocultos tras un hash.</span></div>
+<div class="ws-stat"><b>Una lista de traslado</b><span>Las direcciones expuestas con más BTC, para que sepas qué mover primero.</span></div>
+<span class="tag">Gratis durante la beta</span>
+</div>
+</div>
+<div class="guide rv" id="find-key">
+<h3 class="h-md">Dónde encontrar tu clave pública</h3>
+<p class="g-intro">Elige tu wallet. Tarda unos 20 segundos. Si tu app no aparece, escanea tus direcciones una a una con el escáner de arriba.</p>
+<div class="g-tabs" role="tablist"><button aria-selected="true" class="g-tab on" data-g="ledger" role="tab" type="button">Ledger</button><button aria-selected="false" class="g-tab" data-g="trezor" role="tab" type="button">Trezor Suite</button><button aria-selected="false" class="g-tab" data-g="exodus" role="tab" type="button">Exodus</button><button aria-selected="false" class="g-tab" data-g="sparrow" role="tab" type="button">Sparrow</button><button aria-selected="false" class="g-tab" data-g="electrum" role="tab" type="button">Electrum</button><button aria-selected="false" class="g-tab" data-g="bluewallet" role="tab" type="button">BlueWallet</button><button aria-selected="false" class="g-tab" data-g="bitbox" role="tab" type="button">BitBox</button></div>
+<ol class="g-steps" data-gp="ledger"><li><span class="g-n">1</span><p>Abre Ledger Wallet (antes Ledger Live) y ve a <b>Accounts</b>.</p><div class="g-ui"><span class="g-btn hot">Accounts</span></div></li><li><span class="g-n">2</span><p>Haz clic en tu cuenta de <b>Bitcoin</b>.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">3</span><p>Haz clic en el <b>icono de llave inglesa</b> arriba a la derecha para editar la cuenta.</p><div class="g-ui"><span class="g-btn hot">🔧</span></div></li><li><span class="g-n">4</span><p>Abre <b>Advanced logs</b> y copia la línea que empieza por <b>xpub</b>.</p><div class="g-ui"><span class="g-btn">Advanced logs</span><code class="g-key">xpub6C…</code></div></li></ol><ol class="g-steps" data-gp="trezor" hidden=""><li><span class="g-n">1</span><p>Abre Trezor Suite y elige tu cuenta de <b>Bitcoin</b> en la barra lateral.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">2</span><p>Abre la pestaña <b>Details</b>.</p><div class="g-ui"><span class="g-btn hot">Details</span></div></li><li><span class="g-n">3</span><p>Haz clic en <b>Show public key</b> y copia el texto.</p><div class="g-ui"><span class="g-btn hot">Show public key</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="exodus" hidden=""><li><span class="g-n">1</span><p>Ve a la vista <b>Wallet</b> y selecciona <b>Bitcoin</b>.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">2</span><p>Haz clic en los <b>tres puntos</b> arriba a la derecha.</p><div class="g-ui"><span class="g-btn hot">⋯</span></div></li><li><span class="g-n">3</span><p>Elige <b>Export your xpub key</b> y cópiala.</p><div class="g-ui"><span class="g-btn hot">Export your xpub key</span><code class="g-key">xpub6D…</code></div></li></ol><ol class="g-steps" data-gp="sparrow" hidden=""><li><span class="g-n">1</span><p>Abre tu wallet y haz clic en <b>Settings</b> a la izquierda.</p><div class="g-ui"><span class="g-btn hot">Settings</span></div></li><li><span class="g-n">2</span><p>En <b>Keystores</b>, baja hasta el final.</p><div class="g-ui"><span class="g-btn">Keystores</span></div></li><li><span class="g-n">3</span><p>Copia el campo <b>xpub / zpub</b>.</p><div class="g-ui"><span class="g-btn hot">xpub / zpub</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="electrum" hidden=""><li><span class="g-n">1</span><p>Abre tu wallet y haz clic en el menú <b>Wallet</b>.</p><div class="g-ui"><span class="g-btn hot">Wallet</span></div></li><li><span class="g-n">2</span><p>Elige <b>Information</b>.</p><div class="g-ui"><span class="g-btn hot">Information</span></div></li><li><span class="g-n">3</span><p>Copia la <b>Master Public Key</b>.</p><div class="g-ui"><span class="g-btn hot">Master Public Key</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="bluewallet" hidden=""><li><span class="g-n">1</span><p>Abre tu wallet de Bitcoin y toca los <b>tres puntos</b> arriba a la derecha.</p><div class="g-ui"><span class="g-btn hot">⋯</span></div></li><li><span class="g-n">2</span><p>En <b>Options</b>, toca <b>Show Wallet XPUB</b>.</p><div class="g-ui"><span class="g-btn hot">Show Wallet XPUB</span></div></li><li><span class="g-n">3</span><p>Copia la clave que aparece bajo el código QR.</p><div class="g-ui"><span class="g-btn">Copiar</span><code class="g-key">zpub6r…</code></div></li></ol><ol class="g-steps" data-gp="bitbox" hidden=""><li><span class="g-n">1</span><p>Abre la BitBoxApp y elige tu cuenta de <b>Bitcoin</b> a la izquierda.</p><div class="g-ui"><span class="g-btn hot">Bitcoin</span></div></li><li><span class="g-n">2</span><p>Haz clic en el botón <b>info (i)</b> junto al nombre de la cuenta.</p><div class="g-ui"><span class="g-btn hot">i</span></div></li><li><span class="g-n">3</span><p>Copia la clave pública extendida.</p><div class="g-ui"><span class="g-btn">Copiar</span><code class="g-key">zpub6r…</code></div></li></ol>
+<p class="g-note">Los nombres de los menús pueden variar un poco según la versión. Nunca copies nada que se llame private key, xprv o seed phrase.</p>
+</div>
+</section>
+<section class="sec" id="alerts">
+<div class="al rv">
+<div class="al-copy">
+<h2 class="h-lg">Recibe un aviso en cuanto una wallet quede expuesta.</h2>
+<p>El bot de QSHIELD vigila tus wallets día y noche. Recibes un mensaje de Telegram cuando una dirección protegida envía su primera transacción o cuando llegan fondos nuevos a una dirección que ya está expuesta.</p>
+<div class="al-btns"><a class="btn btn-gold" href="#" id="botlink" rel="noopener" target="_blank">Abrir el bot en Telegram</a><a class="btn btn-ghost" href="/es/docs#alerts">Cómo funciona</a></div>
+<p class="scan-note" id="botnote">Gratis durante la beta para hasta 3 wallets.</p>
+</div>
+<div aria-hidden="true" class="al-chat">
+<div class="msg me">/watch bc1q8c6f…7a2w</div>
+<div class="msg">👁 Vigilando en Bitcoin<br/>Ahora: 🟢 PROTEGIDA, 0,84 BTC</div>
+<div class="msg alert">🚨 <b>Tu wallet acaba de quedar expuesta</b><br/>Ha enviado su primera transacción, así que su clave pública ya está en la cadena para siempre.</div>
+</div>
+</div>
+</section>
+<section class="token" id="token">
+<div class="media"><img alt="" loading="lazy" src="/media/token.jpg"/><video aria-hidden="true" data-src="/media/token.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="token-in">
+<div class="eyebrow rv"><i></i>Token de utilidad</div>
+<h2 class="h-xl"><span class="gold-text">$QSHLD</span></h2>
+<p class="lede rv">El escaneo de una dirección es gratis y lo seguirá siendo. La vigilancia de wallets, los escaneos completos y los informes son gratis durante la beta y pasan a funcionar con $QSHLD en el lanzamiento. Las acciones de pago queman tokens.</p>
+<div class="ca rv"><span>Contrato</span><code id="ca-val">Coming soon</code><button class="btn btn-ghost" hidden="" id="ca-copy" type="button">Copiar</button><a class="btn btn-gold" hidden="" href="#" id="ca-buy" rel="noopener" target="_blank">Comprar</a></div>
+<div class="tiers">
+<div class="tier rv"><div class="t-top"><h3>Scout</h3><span class="tag">En el lanzamiento</span></div><div class="t-amt"><b class="count" data-to="100">0</b>$QSHLD en tu poder</div><ul><li>Alertas de Telegram para hasta 5 wallets</li><li>Escaneos completos de wallets de Bitcoin</li><li>Resumen semanal del Q-Day</li></ul></div>
+<div class="tier main rv" style="--d:.1s"><div class="t-top"><h3>Sentinel</h3><span class="tag">En el lanzamiento</span></div><div class="t-amt"><b class="count" data-to="1000">0</b>$QSHLD en tu poder</div><ul><li>Alertas de Telegram para hasta 25 wallets</li><li>Lista de migración para tu tipo de wallet</li><li>Revisiones prioritarias cada pocos minutos</li></ul></div>
+<div class="tier rv" style="--d:.2s"><div class="t-top"><h3>Fortress</h3><span class="tag">En el lanzamiento</span></div><div class="t-amt"><b class="count" data-to="10000">0</b>$QSHLD en tu poder</div><ul><li>Vigilancia en las seis cadenas</li><li>Acceso anticipado a integraciones de la bóveda</li><li>Votos sobre las puntuaciones de preparación</li></ul></div>
+</div>
+<p class="burn rv"><b>Deflacionario por diseño.</b> Los informes de wallet y las llamadas a la API se pagan en $QSHLD y se queman en la cadena. Sin emisión, sin inflación.</p>
+</div>
+</section>
+<section class="sec" id="roadmap">
+<div class="sec-head"><h2 class="h-lg split" data-split="">El testnet es el calentamiento</h2><p class="rv">Esto es lo que ya funciona hoy y hacia dónde vamos. La mainnet es el evento principal.</p></div>
+<div class="tl">
+<div class="tl-step live rv"><i></i><span class="tl-tag">En vivo</span><h3>Escáner y alertas</h3><p>Comprobaciones en seis cadenas, escaneos completos de wallets de Bitcoin y un bot de Telegram que te avisa cuando una wallet queda expuesta.</p></div>
+<div class="tl-step live rv" style="--d:.08s"><i></i><span class="tl-tag">En vivo</span><h3>Bóveda en testnet</h3><p>La QSHIELD Vault con cerradura de hash en el testnet de Robinhood Chain. Abierta a todos, gratis para probar.</p></div>
+<div class="tl-step live rv" style="--d:.16s"><i></i><span class="tl-tag">En vivo</span><h3>Wallet en testnet</h3><p>La QSHIELD Wallet: envía, recibe e intercambia con claves de un solo uso hechas de hashes, sin extensión, nosotros pagamos el gas. Gratis en el testnet de Robinhood Chain.</p></div>
+<div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Siguiente</span><h3>Mainnet</h3><p>Cuando el testnet haya demostrado que aguanta, la bóveda y la wallet pasan a mainnet.</p></div>
+<div class="tl-step next rv" style="--d:.28s"><i></i><span class="tl-tag">En desarrollo</span><h3>Más cadenas</h3><p>La misma cerradura de hash para Solana y Starknet. Ambas están construidas y probadas en cadenas locales, sus redes de prueba son lo siguiente.</p></div>
+<div class="tl-step perk rv" style="--d:.32s"><i></i><span class="tl-tag">Después</span><h3>Ventajas para quienes tienen $QSHLD</h3><p>Quienes tienen el token desbloquean más wallets vigiladas, revisiones más rápidas e informes completos.</p></div>
+</div>
+</section>
+<section class="final">
+<div class="media"><img alt="" loading="lazy" src="/media/step5.jpg"/><video aria-hidden="true" data-src="/media/step5.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
+<div class="final-in">
+<h2 class="h-xl split" data-split="">Descúbrelo en diez segundos.</h2>
+<p class="rv">Pega una dirección. Sin conectar wallet, sin registro.</p>
+<div class="final-btns rv"><a class="btn btn-gold" data-focus-scan="" href="#top">Escanear wallet</a><a class="btn btn-ghost" href="/es/docs">Leer la documentación</a></div>
+</div>
+</section>
+<section class="legal"><p><strong>Aviso legal.</strong> QSHIELD es una herramienta informativa. El índice de amenaza, las puntuaciones de preparación y los resultados del escáner se basan en datos públicos y en nuestros propios modelos. No son asesoramiento financiero ni garantía de seguridad. Los plazos de la computación cuántica son proyecciones y pueden cambiar mucho. $QSHLD es un token de utilidad que da acceso a funciones de QSHIELD. No es un valor, no representa propiedad en ninguna entidad y no conlleva expectativa de beneficio. Comprarlo o mantenerlo implica riesgo, incluida la pérdida total. Los mercados cripto son volátiles y en muchos lugares no están regulados. Investiga por tu cuenta. QSHIELD no se hace responsable de ninguna pérdida.</p></section>
+</main>
+<footer class="foot">
+<a class="brand" href="#top"><img alt="" height="26" src="/assets/logo-128.png" width="26"/><span>QSHIELD</span></a>
+<nav aria-label="Pie de página" class="foot-links"><a href="/es/vault">Bóveda</a><a href="/es/docs">Docs</a><a href="/es/docs#api">API</a></nav>
+<span class="foot-c">© 2026 QSHIELD</span>
+</footer>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/lenis.min.js"></script>
+<script defer="" src="/assets/qs.js"></script>
+<script defer="" src="/assets/menu.js"></script>
+</body>
+</html>

@@ -7,6 +7,10 @@
 <meta name="description" content="How to try the QSHIELD Wallet on testnet step by step, how the quantum-resistant wallet and vault work, how the quantum exposure scan works and what every result means.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qshld.tech/docs">
+<link rel="alternate" hreflang="x-default" href="https://qshld.tech/docs">
+<link rel="alternate" hreflang="en" href="https://qshld.tech/docs">
+<link rel="alternate" hreflang="de" href="https://qshld.tech/de/docs">
+<link rel="alternate" hreflang="es" href="https://qshld.tech/es/docs">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://qshld.tech/docs">
 <meta property="og:title" content="QSHIELD Docs">
@@ -48,6 +52,7 @@
       <li><a href="/wallet">Wallet</a></li>
       <li><a href="/#token">$QSHLD</a></li>
       <li><a href="/docs" class="on" aria-current="page">Docs</a></li>
+      <li class="lang" translate="no"><a href="/docs" hreflang="en" lang="en" data-lang="en" class="on" aria-current="true">EN</a><a href="/de/docs" hreflang="de" lang="de" data-lang="de">DE</a><a href="/es/docs" hreflang="es" lang="es" data-lang="es">ES</a></li>
     </ul>
     <a href="/" class="btn btn-gold">Scan wallet</a>
   </nav>
@@ -80,6 +85,15 @@
         <li><b>Swap.</b> Scroll to Swap, type a small amount of ETH and press <b>Sign and swap</b>. You get tHASH, a test token on a test exchange.</li>
       </ol>
       <p>You never pay gas. Our gas server delivers what you signed and pays for it. It cannot change a single byte of it.</p>
+      <h3>Nobody can recover your wallet</h3>
+      <p><b>Your password, your backup file and your 24 words never reach QSHIELD.</b> There is no admin access, no copy on our servers and no reset. If you lose them, nobody can get your wallet back, also not our team. Keep the backup file and the words in two separate safe places. Anyone who claims to be QSHIELD support and asks for your file, password or words is a scammer.</p>
+      <h3>Coming back later</h3>
+      <ul class="list">
+        <li>The wallet stays in the browser you made it in. Open the page and it is there, no upload needed.</li>
+        <li>Balance, address and activity show without a password. You type your password only to sign, then your keys stay unlocked for 15 minutes.</li>
+        <li>You need the backup file only on a new device, after clearing your browser data, or in a private window.</li>
+        <li>On a phone, add the page to your home screen and restore your backup once inside that app. On iPhone the home screen app keeps its own storage, separate from Safari.</li>
+      </ul>
       <h3>Things worth trying</h3>
       <ul class="list">
         <li>Open <b>Explorer</b> next to your address and look at your wallet on the public block explorer.</li>
@@ -311,6 +325,7 @@ Content-Type: application/json
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
 <script src="assets/docs.js"></script>
+<script src="assets/i18n.js" defer></script>
 <script src="assets/menu.js" defer></script>
 </body>
 </html>

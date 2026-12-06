@@ -37,7 +37,8 @@ const WALLET_ABI = [
   'event Sent(address indexed token, address indexed to, uint256 amount)',
   'event Called(address indexed to, uint256 value, bytes32 dataHash)',
   'event Skipped(uint8 indexed kind, address indexed to, address token, uint256 amount, uint8 reason)',
-  'event Failed(uint8 indexed kind, address indexed to, address token, uint256 amount)'
+  'event Failed(uint8 indexed kind, address indexed to, address token, uint256 amount)',
+  'event HashApproved(bytes32 indexed hash)'
 ];
 const ERC20_ABI = ['function transfer(address,uint256) returns (bool)', 'function balanceOf(address) view returns (uint256)', 'function decimals() view returns (uint8)', 'function symbol() view returns (string)', 'function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)'];
 const SWAP_ABI = [
@@ -91,7 +92,7 @@ async function api(path, body) {
 const key = () => 'qs-wallet-v1:' + chainId;
 function load() { try { return JSON.parse(localStorage.getItem(key()) || 'null'); } catch { return null; } }
 function save() { try { localStorage.setItem(key(), JSON.stringify(rec)); } catch {} }
-function wipe() { try { localStorage.removeItem(key()); localStorage.removeItem(key() + ':pending'); } catch {} }
+function wipe() { try { localStorage.removeItem(key()); localStorage.removeItem(key() + ':pending'); localStorage.removeItem(key() + ':hist'); } catch {} }
 function getPending() { try { return JSON.parse(localStorage.getItem(key() + ':pending') || 'null'); } catch { return null; } }
 function setPending(p) { try { p ? localStorage.setItem(key() + ':pending', JSON.stringify(p)) : localStorage.removeItem(key() + ':pending'); } catch {} }
 
@@ -329,6 +330,7 @@ async function dash() {
   await refresh();
   setupSwap().catch(() => {});
   activity().catch(() => {});
+  dappsStart().catch(() => { $('#w-apps').hidden = !info.wcProjectId; });
 }
 
 async function refresh() {
@@ -390,24 +392,53 @@ $('#w-copy2').addEventListener('click', e => copy(e.currentTarget));
 $('#w-faucet').addEventListener('click', () => { const ok = () => msg('Address copied. Paste it at the faucet and press Send tokens.', 'ok'); if (navigator.clipboard) navigator.clipboard.writeText(rec.wallet).then(ok).catch(() => msg('Copy your address first, the faucet asks for it.')); else msg('Copy your address first, the faucet asks for it.'); });
 
 /* ---------- activity ---------- */
+// The chain keeps everything, but one log query may only cover a short stretch of blocks.
+// So the app keeps what it has seen on this device and only asks for what is new.
+const HIST_SPAN = 9000, HIST_CATCHUP = 30, HIST_MAX = 200;
+function histGet() { try { return JSON.parse(localStorage.getItem(key() + ':hist') || 'null') || { to: 0, rows: [] }; } catch { return { to: 0, rows: [] }; } }
+function histSet(h) { try { localStorage.setItem(key() + ':hist', JSON.stringify(h)); } catch {} }
+let histBusy = false;
 async function activity() {
-  const latest = await provider.getBlockNumber();
-  const logs = await provider.getLogs({ address: rec.wallet, fromBlock: Math.max(0, latest - 9000), toBlock: latest });
+  if (histBusy) return; histBusy = true;
+  try {
+    const latest = await provider.getBlockNumber();
+    const h = histGet();
+    let from = h.to ? h.to + 1 : Math.max(0, latest - HIST_SPAN);
+    // after a long break: catch up in steps, newest first, older gaps are on the explorer
+    if (latest - from > HIST_SPAN * HIST_CATCHUP) { from = latest - HIST_SPAN * HIST_CATCHUP; h.gap = true; }
+    const seen = new Set(h.rows.map(r => r.id));
+    for (let end = latest; end >= from; end -= HIST_SPAN) {
+      const start = Math.max(from, end - HIST_SPAN + 1);
+      const logs = await provider.getLogs({ address: rec.wallet, fromBlock: start, toBlock: end });
+      for (const l of logs) {
+        const id = l.transactionHash + ':' + l.index;
+        if (seen.has(id)) continue;
+        let p; try { p = WI.parseLog(l); } catch { continue; }
+        if (!p) continue;
+        const r = histRow(p, l); if (!r) continue;
+        seen.add(id); h.rows.push({ id, b: l.blockNumber, i: l.index, tx: l.transactionHash, ...r });
+      }
+    }
+    h.rows.sort((x, y) => y.b - x.b || y.i - x.i);
+    h.rows = h.rows.slice(0, HIST_MAX); h.to = latest; histSet(h);
+    histRender(h);
+  } finally { histBusy = false; }
+}
+function histRow(p, l) {
   const known = a => a === ZADDR ? ['ETH', 18] : (t => t ? [t.symbol, t.decimals] : null)((rec.tokens || []).find(t => t.addr === E.getAddress(a)));
-  const rows = [];
-  for (const l of logs.reverse().slice(0, 40)) {
-    let p; try { p = WI.parseLog(l); } catch { continue; }
-    if (!p) continue;
-    let t, c, d;
-    if (p.name === 'Deposited') { t = 'In'; c = 'in'; d = `${fmt(p.args.amount)} ETH from ${short(p.args.from)}`; }
-    else if (p.name === 'Sent') { const k = known(p.args.token); t = 'Out'; c = 'out'; d = k ? `${fmt(p.args.amount, k[1])} ${k[0]} to ${short(p.args.to)}` : `Token transfer to ${short(p.args.to)}`; }
-    else if (p.name === 'Called') { const isSwap = swapAddr && E.getAddress(p.args.to) === swapAddr; const kt = (rec.tokens || []).find(x => x.addr === E.getAddress(p.args.to)); t = isSwap ? 'Swap' : kt ? 'Allow' : 'Call'; c = 'out'; d = isSwap ? (p.args.value > 0n ? `Bought tokens with ${fmt(p.args.value)} ETH` : 'Sold tokens for ETH') : kt ? `${kt.symbol} allowed for swaps` : `Contract ${short(p.args.to)}`; }
-    else if (p.name === 'Skipped') { t = 'Skipped'; c = 'skip'; d = `Not sent, ${SKIP[Number(p.args.reason)] || 'reason unknown'}`; }
-    else if (p.name === 'Failed') { t = 'Failed'; c = 'skip'; d = `The other side rejected it (${short(p.args.to)})`; }
-    else continue;
-    rows.push(`<li><span class="t ${c}">${t}</span><span class="d">${esc(d)}</span>${chain.explorer ? `<a href="${esc(chain.explorer)}/tx/${esc(l.transactionHash)}" target="_blank" rel="noopener">View</a>` : '<span></span>'}</li>`);
-  }
+  if (p.name === 'Deposited') return { t: 'In', c: 'in', d: `${fmt(p.args.amount)} ETH from ${short(p.args.from)}` };
+  if (p.name === 'Sent') { const k = known(p.args.token); return { t: 'Out', c: 'out', d: k ? `${fmt(p.args.amount, k[1])} ${k[0]} to ${short(p.args.to)}` : `Token transfer to ${short(p.args.to)}` }; }
+  if (p.name === 'Called') { const isSwap = swapAddr && E.getAddress(p.args.to) === swapAddr; const kt = (rec.tokens || []).find(x => x.addr === E.getAddress(p.args.to)); return { t: isSwap ? 'Swap' : kt ? 'Allow' : 'Call', c: 'out', d: isSwap ? (p.args.value > 0n ? `Bought tokens with ${fmt(p.args.value)} ETH` : 'Sold tokens for ETH') : kt ? `${kt.symbol} allowed for swaps` : `Contract ${short(p.args.to)}` }; }
+  if (p.name === 'Skipped') return { t: 'Skipped', c: 'skip', d: `Not sent, ${SKIP[Number(p.args.reason)] || 'reason unknown'}` };
+  if (p.name === 'HashApproved') return { t: 'Signed', c: 'out', d: 'Message approved for an app' };
+  if (p.name === 'Failed') return { t: 'Failed', c: 'skip', d: `The other side rejected it (${short(p.args.to)})` };
+  return null;
+}
+function histRender(h) {
+  const rows = h.rows.map(r => `<li><span class="t ${esc(r.c)}">${esc(r.t)}</span><span class="d">${esc(r.d)}</span>${chain.explorer ? `<a href="${esc(chain.explorer)}/tx/${esc(r.tx)}" target="_blank" rel="noopener">View</a>` : '<span></span>'}</li>`);
   $('#w-hist').innerHTML = rows.length ? rows.join('') : '<li class="vempty">Nothing yet.</li>';
+  const all = $('#w-histall');
+  if (all && chain.explorer) { all.href = `${chain.explorer}/address/${rec.wallet}`; all.hidden = false; }
 }
 
 /* ---------- sign and deliver ---------- */
@@ -476,7 +507,7 @@ async function deliver(p) {
     if (ev && ev.name === 'Failed') { outcome = 'fail'; }
   }
   await refresh(); activity().catch(() => {});
-  return { outcome, why };
+  return { outcome, why, tx: r.tx };
 }
 const KEY_NOTE = 'Your funds are still in the wallet. That one-time key is used up, the next one is ready.';
 
@@ -618,8 +649,249 @@ $('#w-backup').addEventListener('click', () => { if (rec && rec.file) download(r
 $('#w-forget').addEventListener('click', () => {
   if (getPending()) return msg('A signed action is still on its way. Wait until it arrived before you remove the wallet from this device.', 'err');
   if (!confirm('Remove this wallet from this device? You can only get back in with your backup file and password.')) return;
-  hideWords(); lock(); wipe(); rec = null; route();
+  dappsForget().catch(() => {}); hideWords(); lock(); wipe(); rec = null; route();
 });
+
+/* ---------- apps (WalletConnect) ----------
+   Apps can only ask. Every request opens a window here, and nothing is signed without the user pressing Approve.
+   Transactions become a signed call (operation 3) or transfer (operation 1). A message becomes an approved hash
+   (operation 4), which apps check through ERC-1271. Permits and orders are refused, because an approved permit
+   would let someone else take tokens later. */
+let wk = null, wkStarting = null;
+const reqQueue = []; let reqBusy = false;
+const WC_METHODS = ['eth_sendTransaction', 'personal_sign', 'eth_signTypedData_v4', 'eth_signTypedData', 'wallet_switchEthereumChain'];
+const RISKY_TYPED = /permit|order|delegat|authoriz|approv|transfer|withdraw|grant/i;
+const caip = () => `eip155:${chainId}`;
+const appName = meta => { const n = String((meta && meta.name) || 'An app').replace(/[^\x20-\x7e]/g, '').trim().slice(0, 40) || 'An app'; return n; };
+const appHost = meta => { try { return new URL(meta.url).host; } catch { return 'unknown site'; } };
+
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load the connect module.')); document.head.appendChild(s); });
+}
+async function dappsStart() {
+  if (!info.wcProjectId) { $('#w-apps').hidden = true; return null; }
+  $('#w-apps').hidden = false;
+  if (wk) return wk;
+  if (wkStarting) return wkStarting;
+  wkStarting = (async () => {
+    if (!window.QSWC) await loadScript('/assets/walletconnect.min.js');
+    const { Core, WalletKit } = window.QSWC;
+    const core = new Core({ projectId: info.wcProjectId, telemetryEnabled: false, customStoragePrefix: 'qs-wc-' + chainId });
+    const k = await WalletKit.init({ core, metadata: { name: APP, description: 'A wallet that signs with one-time hash keys.', url: 'https://qshld.tech', icons: ['https://qshld.tech/icon-192.png'] } });
+    k.on('session_proposal', p => queueReq({ type: 'proposal', p }));
+    k.on('session_request', r => queueReq({ type: 'request', r }));
+    k.on('session_delete', () => renderSessions());
+    wk = k; renderSessions();
+    // requests that came in while the page was closed
+    try { for (const r of k.getPendingSessionRequests() || []) queueReq({ type: 'request', r }); } catch {}
+    return k;
+  })();
+  try { return await wkStarting; } finally { wkStarting = null; }
+}
+
+function renderSessions() {
+  const ul = $('#w-sessions'); if (!wk) { ul.innerHTML = ''; return; }
+  const ss = Object.values(wk.getActiveSessions() || {});
+  ul.innerHTML = ss.map(s => `<li><span><b>${esc(appName(s.peer.metadata))}</b><small>${esc(appHost(s.peer.metadata))}</small></span><button type="button" class="vmini warn" data-topic="${esc(s.topic)}">Disconnect</button></li>`).join('') || '<li class="vempty">No apps connected.</li>';
+}
+$('#w-sessions').addEventListener('click', e => {
+  const b = e.target.closest('[data-topic]'); if (!b || !wk) return;
+  wk.disconnectSession({ topic: b.dataset.topic, reason: window.QSWC.getSdkError('USER_DISCONNECTED') }).catch(() => {}).finally(renderSessions);
+});
+async function dappsForget() {
+  if (!wk) return;
+  for (const s of Object.values(wk.getActiveSessions() || {})) { try { await wk.disconnectSession({ topic: s.topic, reason: window.QSWC.getSdkError('USER_DISCONNECTED') }); } catch {} }
+  renderSessions();
+}
+
+async function pair(uri) {
+  uri = String(uri || '').trim();
+  if (!/^wc:[0-9a-f]{64}@2\?/i.test(uri)) throw new Error('That is not a WalletConnect link. It starts with wc: and comes from the app.');
+  const k = await dappsStart(); if (!k) throw new Error('Connecting apps is not switched on yet.');
+  msg('Connecting to the app...');
+  await k.pair({ uri });
+  msg('');
+}
+$('#w-wcform').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => { await pair($('#w-wcuri').value); $('#w-wcuri').value = ''; }); });
+
+/* QR scan with the camera, read in this browser */
+let camStream = null, camLoop = 0;
+function camStop() { cancelAnimationFrame(camLoop); if (camStream) camStream.getTracks().forEach(t => t.stop()); camStream = null; $('#w-wcvideo').hidden = true; }
+$('#w-wcstop').addEventListener('click', camStop);
+$('#w-wcscan').addEventListener('click', e => busy(e.currentTarget, async () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('This browser has no camera access. Copy the link from the app instead.');
+  await dappsStart(); if (!window.QSWC) return;
+  camStop();
+  try { camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+  catch { throw new Error('The camera is blocked. Allow it for qshld.tech, or copy the link from the app instead.'); }
+  const v = $('#w-wccam'); v.srcObject = camStream; $('#w-wcvideo').hidden = false; await v.play();
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  const tick = () => {
+    if (!camStream) return;
+    if (v.videoWidth) {
+      const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth); c.width = w; c.height = h; x.drawImage(v, 0, 0, w, h);
+      const r = window.QSWC.jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+      if (r && /^wc:/i.test(r.data)) { camStop(); pair(r.data).catch(err => msg(niceError(err), 'err')); return; }
+    }
+    camLoop = requestAnimationFrame(tick);
+  };
+  tick();
+}));
+
+/* the request window */
+function queueReq(item) { reqQueue.push(item); nextReq(); }
+async function nextReq() {
+  if (reqBusy || !reqQueue.length) return;
+  reqBusy = true;
+  const item = reqQueue.shift();
+  try { item.type === 'proposal' ? await onProposal(item.p) : await onRequest(item.r); }
+  catch (e) { msg(niceError(e), 'err'); }
+  finally { reqBusy = false; closeReq(); nextReq(); }
+}
+let reqResolve = null;
+function askUser({ app, verified, title, body, warn, needPw, okText, okEnabled = true }) {
+  const m = $('#w-req');
+  $('#w-req-app').innerHTML = `${esc(app)}${verified}`;
+  $('#w-req-title').textContent = title;
+  $('#w-req-body').innerHTML = body;
+  const w = $('#w-req-warn'); w.hidden = !warn; w.textContent = warn || '';
+  $('#w-req-pwwrap').hidden = !needPw || !!wm; $('#w-req-pw').value = '';
+  const ok = $('#w-req-ok'); ok.textContent = okText || 'Approve'; ok.hidden = !okEnabled; ok.disabled = false;
+  $('#w-req-no').textContent = okEnabled ? 'Reject' : 'Close';
+  m.hidden = false; document.body.classList.add('wmodal-open');
+  (okEnabled ? ok : $('#w-req-no')).focus();
+  return new Promise(r => { reqResolve = r; });
+}
+function closeReq() { $('#w-req').hidden = true; document.body.classList.remove('wmodal-open'); $('#w-req-pw').value = ''; }
+$('#w-req-no').addEventListener('click', () => { if (reqResolve) { const r = reqResolve; reqResolve = null; r(false); } });
+$('#w-req-ok').addEventListener('click', () => { if (reqResolve) { const r = reqResolve; reqResolve = null; r(true); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#w-req').hidden && reqResolve) { const r = reqResolve; reqResolve = null; r(false); } });
+
+function verifiedTag(ctx) {
+  const v = ctx && ctx.verified;
+  if (v && v.isScam) return ' <em class="bad">Known scam site</em>';
+  if (v && v.validation === 'VALID') return ' <em class="ok">Verified</em>';
+  if (v && v.validation === 'INVALID') return ' <em class="bad">Site does not match</em>';
+  return ' <em>Not verified</em>';
+}
+
+async function onProposal(p) {
+  const { buildApprovedNamespaces, getSdkError } = window.QSWC;
+  const meta = p.params.proposer.metadata, ctx = p.verifyContext;
+  const reject = reason => wk.rejectSession({ id: p.id, reason: getSdkError(reason) }).catch(() => {});
+  if (ctx && ctx.verified && ctx.verified.isScam) {
+    await askUser({ app: appName(meta), verified: verifiedTag(ctx), title: 'Blocked', body: `<p>${esc(appHost(meta))} is on the WalletConnect list of scam sites. The connection was refused.</p>`, okEnabled: false });
+    return reject('USER_REJECTED');
+  }
+  let ns;
+  try {
+    ns = buildApprovedNamespaces({ proposal: p.params, supportedNamespaces: { eip155: { chains: [caip()], methods: WC_METHODS, events: ['accountsChanged', 'chainChanged'], accounts: [`${caip()}:${rec.wallet}`] } } });
+  } catch {
+    await askUser({ app: appName(meta), verified: verifiedTag(ctx), title: 'Network not supported', body: `<p>This app wants a network this wallet does not run on. The wallet only runs on ${esc(chain.name)}. Switch the app to that network and connect again.</p>`, okEnabled: false });
+    return reject('UNSUPPORTED_CHAINS');
+  }
+  const yes = await askUser({ app: appName(meta), verified: verifiedTag(ctx), title: 'Connect to this app?',
+    body: `<dl class="wreq-dl"><dt>Site</dt><dd>${esc(appHost(meta))}</dd><dt>Network</dt><dd>${esc(chain.name)}</dd></dl><p>The app sees your wallet address and can ask you to approve actions. It cannot move anything on its own.</p>`,
+    warn: ctx && ctx.verified && ctx.verified.validation === 'INVALID' ? 'This request does not come from the site it names. Only connect if you opened the app yourself.' : '',
+    okText: 'Connect' });
+  if (!yes) return reject('USER_REJECTED');
+  await wk.approveSession({ id: p.id, namespaces: ns });
+  renderSessions();
+  msg(`Connected to ${appName(meta)}.`, 'ok');
+}
+
+const ERC20_SEL = { '0x095ea7b3': 'approve', '0xa9059cbb': 'transfer', '0x23b872dd': 'transferFrom', '0xa22cb465': 'setApprovalForAll' };
+async function describeTx(to, value, data) {
+  const rows = [`<dt>To</dt><dd><code>${esc(to)}</code></dd>`];
+  if (value > 0n) rows.push(`<dt>Sends</dt><dd>${esc(fmt(value))} ETH</dd>`);
+  let warn = '';
+  const sel = data.length >= 10 ? data.slice(0, 10).toLowerCase() : '';
+  const kind = ERC20_SEL[sel];
+  let tok = null;
+  if (kind) { try { const c = new E.Contract(to, ERC20_ABI, provider); const [sym, dec] = await Promise.all([c.symbol(), c.decimals()]); tok = { sym: tokenName(sym), dec: Number(dec) }; } catch {} }
+  if (kind === 'approve' || kind === 'transfer') {
+    try {
+      const [who, amt] = TI.decodeFunctionData(kind, data);
+      const unlimited = amt >= (1n << 255n);
+      const amtTxt = unlimited ? 'unlimited' : tok ? `${fmt(amt, tok.dec)} ${tok.sym}` : amt.toString();
+      rows.push(kind === 'approve' ? `<dt>Allows</dt><dd><code>${esc(who)}</code> to take ${esc(amtTxt)}</dd>` : `<dt>Transfers</dt><dd>${esc(amtTxt)} to <code>${esc(who)}</code></dd>`);
+      if (kind === 'approve' && unlimited) warn = 'This lets that address take all of this token from your wallet, now and later. Only approve it for an app you trust.';
+    } catch {}
+  } else if (kind === 'setApprovalForAll') { rows.push('<dt>Action</dt><dd>Hand over all items of this collection</dd>'); warn = 'This lets someone else move every item of this collection out of your wallet.'; }
+  else if (kind === 'transferFrom') rows.push('<dt>Action</dt><dd>Move tokens</dd>');
+  else if (data !== '0x') rows.push(`<dt>Action</dt><dd>Contract call <code>${esc(sel || data.slice(0, 10))}</code></dd>`);
+  return { body: `<dl class="wreq-dl">${rows.join('')}</dl><p class="wreq-note">Signed with your next one-time key. The gas is on us.</p>`, warn };
+}
+
+async function onRequest(r) {
+  const { getSdkError } = window.QSWC;
+  const { topic, id, params } = r; const { request, chainId: reqChain } = params;
+  const session = (wk.getActiveSessions() || {})[topic];
+  const meta = session ? session.peer.metadata : null, ctx = r.verifyContext;
+  const answer = result => wk.respondSessionRequest({ topic, response: { id, jsonrpc: '2.0', result } });
+  const fail = (code, message) => wk.respondSessionRequest({ topic, response: { id, jsonrpc: '2.0', error: { code, message } } }).catch(() => {});
+  const method = request.method, args = Array.isArray(request.params) ? request.params : [];
+  if (reqChain && reqChain !== caip()) return fail(4901, 'This wallet only runs on ' + chain.name + '.');
+  if (method === 'wallet_switchEthereumChain') { const want = args[0] && Number(args[0].chainId); return want === chainId ? answer(null) : fail(4902, 'This wallet only runs on ' + chain.name + '.'); }
+  if (!WC_METHODS.includes(method)) return fail(4200, 'QSHIELD Wallet does not support ' + String(method).slice(0, 40) + '.');
+  if (getPending()) return fail(-32000, 'A signed action of this wallet is still on its way. Try again in a minute.');
+
+  let plan;
+  if (method === 'eth_sendTransaction') {
+    const tx = args[0] || {};
+    if (tx.from && (!E.isAddress(tx.from) || E.getAddress(tx.from) !== E.getAddress(rec.wallet))) return fail(4100, 'That is not this wallet.');
+    if (!tx.to || !E.isAddress(tx.to)) return fail(-32602, 'QSHIELD Wallet cannot deploy contracts.');
+    const to = E.getAddress(tx.to);
+    if (to === E.getAddress(rec.wallet)) return fail(-32602, 'An app may not call the wallet itself.');
+    let value; try { value = BigInt(tx.value || 0); } catch { return fail(-32602, 'Bad value.'); }
+    const data = tx.data || tx.input || '0x';
+    if (!/^0x([0-9a-f]{2})*$/i.test(data) || data.length > 2 + 2 * 19000) return fail(-32602, 'Bad call data.');
+    const code = await provider.getCode(to);
+    if (code === '0x' && data !== '0x') return fail(-32602, 'That address is not a contract.');
+    const bal = await provider.getBalance(rec.wallet), fee = BigInt(info.fee || 0);
+    if (value + fee > bal) return fail(-32000, `The wallet only holds ${fmt(bal)} ETH.`);
+    const d = await describeTx(to, value, data);
+    plan = { title: 'Approve this transaction?', ...d,
+      op: code === '0x' ? { kind: 1, to, token: ZADDR, amount: value, label: `${fmt(value)} ETH to ${short(to)}`, what: 'transfer' }
+                        : { kind: 3, to, token: ZADDR, amount: value, data, label: `${appName(meta)} on ${short(to)}`, what: 'app transaction' },
+      result: tx => tx };
+  } else {
+    let hash, shown;
+    if (method === 'personal_sign') {
+      // the standard order is [message, address], some apps still send [address, message]
+      const swapArgs = E.isAddress(String(args[0] || '')) && args[1] != null && E.getAddress(args[0]) === E.getAddress(rec.wallet);
+      const raw = String((swapArgs ? args[1] : args[0]) || '');
+      let text = raw;
+      if (/^0x([0-9a-f]{2})*$/i.test(raw)) { try { text = E.toUtf8String(raw); } catch { text = raw; } }
+      if (/[\x00-\x08\x0e-\x1f]/.test(text)) text = raw;
+      hash = E.hashMessage(/^0x([0-9a-f]{2})*$/i.test(raw) ? E.getBytes(raw) : raw);
+      shown = `<pre class="wreq-msg">${esc(text.slice(0, 2000))}</pre>`;
+    } else {
+      let td; try { td = typeof args[1] === 'string' ? JSON.parse(args[1]) : args[1]; } catch { return fail(-32602, 'Bad typed data.'); }
+      if (!td || !td.types || !td.primaryType || !td.domain) return fail(-32602, 'Bad typed data.');
+      if (RISKY_TYPED.test(td.primaryType) || Object.keys(td.types).some(t => t !== 'EIP712Domain' && RISKY_TYPED.test(t)))
+        return fail(4001, 'QSHIELD Wallet does not sign permits or orders. Use a normal transaction instead.');
+      const types = { ...td.types }; delete types.EIP712Domain;
+      try { hash = E.TypedDataEncoder.hash(td.domain, types, td.message); } catch { return fail(-32602, 'Bad typed data.'); }
+      if (td.domain.chainId != null && Number(td.domain.chainId) !== chainId) return fail(4901, 'That message is for another network.');
+      shown = `<pre class="wreq-msg">${esc(JSON.stringify(td.message, null, 2).slice(0, 2000))}</pre>`;
+    }
+    plan = { title: 'Sign this message?', body: `${shown}<p class="wreq-note">This app checks the signature on chain, so the message is approved with your next one-time key and stays approved. Gas is on us.</p>`,
+      warn: '', op: { kind: 4, to: rec.wallet, token: ZADDR, amount: 0n, data: hash, label: `message for ${appName(meta)}`, what: 'message' }, result: () => '0x' };
+  }
+  const yes = await askUser({ app: appName(meta), verified: verifiedTag(ctx), title: plan.title, body: plan.body, warn: plan.warn, needPw: true });
+  if (!yes) return fail(4001, 'Rejected in QSHIELD Wallet.');
+  $('#w-req-ok').disabled = true;
+  try {
+    if (!wm) await ensureUnlocked($('#w-req-pw'));
+    closeReq();
+    const p = await signOp(plan.op);
+    const res = await deliver(p);
+    if (res.outcome !== 'ok') { msg(res.outcome === 'skip' ? `Nothing happened because ${res.why}. ${KEY_NOTE}` : `The app's contract rejected it. ${KEY_NOTE}`, 'err'); return fail(-32000, res.outcome === 'skip' ? 'Not executed: ' + res.why : 'The contract call failed.'); }
+    msg(`Done. ${plan.op.kind === 4 ? 'Message signed' : 'Transaction sent'} for ${appName(meta)}.`, 'ok');
+    return answer(plan.result(res.tx));
+  } catch (e) { fail(-32000, niceError(e)); throw e; }
+}
 
 boot().catch(() => { stepBar(0); show('q-soon'); });
 })();

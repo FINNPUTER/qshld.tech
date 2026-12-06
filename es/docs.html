@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Documentación de QSHIELD | Cómo funcionan la wallet, la bóveda y el escáner resistentes a la computación cuántica</title>
+<meta content="Cómo probar la QSHIELD Wallet en testnet paso a paso, cómo funcionan la wallet y la bóveda resistentes a la computación cuántica, cómo funciona el escaneo y qué significa cada resultado." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://qshld.tech/es/docs" rel="canonical"/><link href="https://qshld.tech/docs" hreflang="x-default" rel="alternate"/><link href="https://qshld.tech/docs" hreflang="en" rel="alternate"/><link href="https://qshld.tech/de/docs" hreflang="de" rel="alternate"/><link href="https://qshld.tech/es/docs" hreflang="es" rel="alternate"/>
+
+
+
+
+<meta content="article" property="og:type"/>
+<meta content="https://qshld.tech/es/docs" property="og:url"/>
+<meta content="Documentación de QSHIELD" property="og:title"/>
+<meta content="Cómo funciona el escáner y qué significa cada resultado." property="og:description"/>
+<meta content="https://qshld.tech/og-qshld.jpg" property="og:image"/>
+<meta content="https://qshld.tech/og-qshld.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="QSHIELD: Tu clave privada tiene fecha de caducidad. Escanea cualquier wallet en qshld.tech" property="og:image:alt"/>
+<meta content="QSHIELD" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@qshld" name="twitter:site"/>
+<meta content="Documentación de QSHIELD" name="twitter:title"/>
+<meta content="Cómo funciona el escáner y qué significa cada resultado." name="twitter:description"/>
+<meta content="https://qshld.tech/og-qshld.jpg" name="twitter:image"/>
+<meta content="#020306" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/qs.css" rel="stylesheet"/>
+<link href="/assets/docs.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="grain"></div>
+<header class="nav-wrap">
+<nav aria-label="Menú principal" class="nav">
+<a class="brand" href="/es/"><img alt="" height="30" src="/assets/logo-128.png" width="30"/><span>QSHIELD</span></a>
+<ul class="nav-links">
+<li><a href="/es/#how">Cómo funciona</a></li>
+<li><a href="/es/#qday">Radar Q-Day</a></li>
+<li><a href="/es/#wallet">Escaneo BTC</a></li>
+<li><a href="/es/#alerts">Alertas</a></li>
+<li><a href="/es/vault">Bóveda</a></li>
+<li><a href="/es/wallet">Wallet</a></li>
+<li><a href="/es/#token">$QSHLD</a></li>
+<li><a aria-current="page" class="on" href="/es/docs">Docs</a></li>
+
+<li class="lang" translate="no"><a data-lang="en" href="/docs" hreflang="en" lang="en">EN</a><a data-lang="de" href="/de/docs" hreflang="de" lang="de">DE</a><a aria-current="true" class="on" data-lang="es" href="/es/docs" hreflang="es" lang="es">ES</a></li></ul>
+<a class="btn btn-gold" href="/es/">Escanear wallet</a>
+</nav>
+</header>
+<div class="doc-wrap">
+<aside class="doc-side"><nav aria-label="Docs">
+<a href="#overview">Resumen</a><a href="#try">Probar la wallet</a><a href="#how-it-works">Cómo funciona el escaneo</a><a href="#results">Qué significa tu resultado</a><a href="#address-types">Tipos de dirección</a><a href="#next-steps">Qué hacer ahora</a><a href="#wallet-scan">Escaneo completo de wallet</a><a href="#alerts">Alertas de Telegram</a><a href="#vault">QSHIELD Vault</a><a href="#wallet">QSHIELD Wallet</a><a href="#threat-index">Índice de amenaza</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacidad</a><a href="#faq">Preguntas</a>
+</nav></aside>
+<main class="doc">
+<section id="overview">
+<h1>Documentación de QSHIELD</h1>
+<p class="lead">QSHIELD comprueba si la clave pública de una wallet ya es visible en la cadena. Un futuro ordenador cuántico con el algoritmo de Shor podría convertir una clave pública visible en la clave privada. El escaneo te dice cómo está hoy cada dirección y qué puedes hacer.</p>
+<div class="cards">
+<div class="card"><b>Solo lectura</b><span>Pega una dirección. Sin conectar wallet, sin firmas, sin frase semilla. Nunca.</span></div>
+<div class="card"><b>Seis cadenas</b><span>Bitcoin, Ethereum, Solana, Base, Arbitrum y Polygon.</span></div>
+<div class="card"><b>Gratis</b><span>El escaneo básico es gratis y lo seguirá siendo.</span></div>
+</div>
+</section>
+<section id="try">
+<h2>Prueba la wallet en dos minutos <span class="tag">Testnet</span></h2>
+<p>Aquí todo es dinero de juego en una red de prueba. Solo necesitas un navegador. También funciona en el móvil.</p>
+<ol class="list">
+<li><b>Abre la wallet.</b> Ve a <a href="/es/wallet">qshld.tech/wallet</a> y pulsa <b>Abrir wallet</b>.</li>
+<li><b>Elige una contraseña.</b> Tu navegador crea tus claves y se descarga un archivo de copia. No se nos envía nada.</li>
+<li><b>Demuestra que la guardaste.</b> Selecciona el archivo de copia que acabas de descargar y escribe otra vez tu contraseña. Se crea tu wallet y ves su dirección.</li>
+<li><b>Consigue ETH de prueba.</b> Pulsa <b>Copiar dirección</b> y luego <b>Conseguir ETH de prueba</b>. Se abre el faucet de Robinhood Chain. Pega tu dirección en el campo y pulsa <b>Send tokens</b>. No hace falta conectar ninguna wallet ahí. Vuelve a la wallet, el saldo aparece en unos segundos.</li>
+<li><b>Envía.</b> Pega cualquier dirección en Destinatario, escribe una cantidad pequeña y pulsa <b>Firmar y enviar</b>. Bajo tu saldo verás que se ha usado una clave. Esa clave desaparece para siempre.</li>
+<li><b>Intercambia.</b> Baja hasta Intercambiar, escribe una cantidad pequeña de ETH y pulsa <b>Firmar e intercambiar</b>. Recibes tHASH, un token de prueba en un exchange de prueba.</li>
+</ol>
+<p>Nunca pagas gas. Nuestro servidor de gas entrega lo que firmaste y lo paga. No puede cambiar ni un byte.</p>
+<h3>Nadie puede recuperar tu wallet</h3>
+<p><b>Tu contraseña, tu archivo de copia y tus 24 palabras nunca llegan a QSHIELD.</b> No hay acceso de administrador, ni copia en nuestros servidores, ni forma de restablecer nada. Si los pierdes, nadie puede recuperar tu wallet, tampoco nuestro equipo. Guarda el archivo y las palabras en dos lugares seguros distintos. Quien diga ser soporte de QSHIELD y te pida el archivo, la contraseña o las palabras es un estafador.</p>
+<h3>Volver más tarde</h3>
+<ul class="list">
+<li>La wallet se queda en el navegador donde la creaste. Abre la página y ahí está, sin subir nada.</li>
+<li>Saldo, dirección y actividad se ven sin contraseña. Solo escribes la contraseña para firmar, y después tus claves quedan desbloqueadas 15 minutos.</li>
+<li>Solo necesitas el archivo de copia en un dispositivo nuevo, después de borrar los datos del navegador o en una ventana privada.</li>
+<li>En el móvil, añade la página a tu pantalla de inicio y restaura tu copia una vez dentro de esa app. En iPhone la app de la pantalla de inicio tiene su propio almacenamiento, separado de Safari.</li>
+</ul>
+<h3>Cosas que vale la pena probar</h3>
+<ul class="list">
+<li>Abre <b>Explorer</b> junto a tu dirección y mira tu wallet en el explorador de bloques público.</li>
+<li>Pulsa <b>Palabras de recuperación</b> abajo, apúntalas, quita la wallet del dispositivo y restáurala.</li>
+<li>Bloquea las claves e intenta enviar. Sin tu contraseña no se mueve nada.</li>
+</ul>
+<p>¿Has visto algo raro? Cuéntanoslo en X en <a href="https://x.com/qshld" rel="noopener" target="_blank">@qshld</a>.</p>
+</section>
+<section id="how-it-works">
+<h2>Cómo funciona el escaneo</h2>
+<p>La mayoría de las wallets firman con criptografía de curva elíptica, ECDSA o Ed25519. Esas firmas son seguras frente a ordenadores normales. No lo son frente a un ordenador cuántico grande y tolerante a fallos, porque el algoritmo de Shor puede recuperar una clave privada a partir de su clave pública.</p>
+<p>Así que la pregunta es sencilla: ¿alguien puede ver tu clave pública?</p>
+<ol class="steps">
+<li><b>Comprobación de formato.</b> Verificamos que la dirección es válida para la cadena elegida y detectamos su tipo.</li>
+<li><b>Consulta en la cadena.</b> Preguntamos a nodos públicos por la dirección: saldo, número de transacciones y si alguna vez firmó algo.</li>
+<li><b>Comprobación de exposición.</b> Averiguamos si la clave pública está oculta tras un hash, ya revelada por una transacción anterior o visible por diseño.</li>
+<li><b>Resultado.</b> Recibes un estado, los datos que lo respaldan y una explicación sencilla.</li>
+</ol>
+</section>
+<section id="results">
+<h2>Qué significa tu resultado</h2>
+<div class="table">
+<div class="tr th"><span>Resultado</span><span>Significado</span></div>
+<div class="tr"><span><i class="dot red"></i>Expuesta</span><span>Esta dirección ha firmado al menos una transacción, así que su clave pública está en la cadena para siempre.</span></div>
+<div class="tr"><span><i class="dot red"></i>Expuesta por diseño</span><span>El propio formato de la dirección contiene la clave pública. Pasa con todas las wallets de Solana y con las direcciones Taproot de Bitcoin (bc1p).</span></div>
+<div class="tr"><span><i class="dot green"></i>Protegida</span><span>La dirección nunca ha firmado nada. Solo se conoce un hash de la clave pública, y un hash no se puede revertir. El primer envío lo cambia.</span></div>
+<div class="tr"><span><i class="dot green"></i>Sin clave privada</span><span>Una dirección de Solana que no está en la curva Ed25519. No existe clave privada, así que no hay nada que recuperar. Un programa controla los fondos.</span></div>
+<div class="tr"><span><i class="dot cu"></i>Contrato inteligente</span><span>Una dirección de contrato EVM. Su seguridad depende de las claves de quien controle el contrato.</span></div>
+<div class="tr"><span><i class="dot cu"></i>Cuenta de programa</span><span>Un programa ejecutable de Solana, no una wallet.</span></div>
+</div>
+<p class="note">Expuesta no significa que alguien pueda llevarse tus fondos hoy. Significa que la clave ya es pública y estará en riesgo cuando el hardware cuántico sea lo bastante bueno.</p>
+</section>
+<section id="address-types">
+<h2>Tipos de dirección</h2>
+<div class="table">
+<div class="tr th"><span>Dirección</span><span>Antes del primer envío</span><span>Después de un envío</span></div>
+<div class="tr"><span>Bitcoin legacy (1...)</span><span>Oculta tras un hash</span><span>Expuesta</span></div>
+<div class="tr"><span>Bitcoin P2SH (3...)</span><span>Oculta tras un hash</span><span>Expuesta</span></div>
+<div class="tr"><span>Bitcoin SegWit (bc1q...)</span><span>Oculta tras un hash</span><span>Expuesta</span></div>
+<div class="tr"><span>Bitcoin Taproot (bc1p...)</span><span>Expuesta por diseño</span><span>Expuesta</span></div>
+<div class="tr"><span>Ethereum, Base, Arbitrum, Polygon (0x...)</span><span>Oculta tras un hash</span><span>Expuesta</span></div>
+<div class="tr"><span>Wallet de Solana</span><span>Expuesta por diseño</span><span>Expuesta</span></div>
+</div>
+</section>
+<section id="next-steps">
+<h2>Qué hacer ahora</h2>
+<h3>Bitcoin</h3>
+<p>Guarda los fondos a largo plazo en una dirección que nunca haya enviado una transacción y no reutilices direcciones. La mayoría de las wallets modernas te crean una dirección de recepción nueva. Una dirección SegWit (bc1q) mantiene la clave oculta hasta su primer envío. Taproot no.</p>
+<h3>Ethereum y cadenas EVM</h3>
+<p>Las cuentas EVM reutilizan una sola dirección, así que cada envío revela la clave. Una dirección nueva solo queda oculta hasta su primera transacción saliente. Ten una dirección fría en la que solo recibas.</p>
+<h3>Solana</h3>
+<p>En Solana no hay capa de hash, así que una dirección nueva no ayuda. La protección real es mover los fondos a un programa de bóveda resistente a la computación cuántica que use firmas basadas en hashes. Existen, pero son opcionales y aún tempranos, así que revisa bien cualquier bóveda antes de confiarle fondos.</p>
+</section>
+<section id="wallet-scan">
+<h2>Escaneo completo de wallet <span class="tag">Beta</span></h2>
+<p>Una wallet de Bitcoin usa una dirección nueva para casi cada pago, así que una wallet puede tener decenas de direcciones. El escaneo completo las revisa todas a la vez a partir de la clave pública de tu cuenta.</p>
+<ol class="steps">
+<li><b>Pega la clave pública de tu cuenta.</b> Empieza por <code>xpub</code>, <code>ypub</code> o <code>zpub</code>. Permite ver saldos, nunca mover fondos.</li>
+<li><b>Derivamos cada dirección.</b> Direcciones de recepción y de cambio, hasta encontrar 20 sin usar seguidas. Cubrimos Legacy, Nested SegWit y Native SegWit.</li>
+<li><b>Recibes el reparto.</b> BTC en direcciones expuestas, BTC aún ocultos tras un hash y las direcciones expuestas con más BTC primero.</li>
+</ol>
+<p style="margin-top:24px"><b>Dónde encontrarla.</b> Hay una guía paso a paso con imágenes en la <a href="/es/#find-key">página principal</a>. Versión corta:</p>
+<ul class="find-list">
+<li><b>Ledger Wallet</b> (antes Ledger Live): Accounts, tu cuenta de Bitcoin, icono de llave inglesa, Advanced logs, copia la línea xpub.</li>
+<li><b>Trezor Suite:</b> tu cuenta de Bitcoin, pestaña Details, Show public key.</li>
+<li><b>Exodus:</b> Wallet, Bitcoin, tres puntos, Export your xpub key.</li>
+<li><b>Sparrow:</b> Settings, Keystores, copia el campo xpub o zpub.</li>
+<li><b>Electrum:</b> menú Wallet, Information, copia la Master Public Key.</li>
+<li><b>BlueWallet:</b> tu wallet, tres puntos, Options, Show Wallet XPUB.</li>
+<li><b>BitBox:</b> tu cuenta de Bitcoin, el botón info (i) junto al nombre de la cuenta.</li>
+</ul>
+<p>Los nombres de los menús pueden variar un poco según la versión. Nunca copies nada que se llame private key, xprv o seed phrase.</p>
+<p class="note">La clave no se guarda ni se registra. Aun así, cualquiera que la tenga puede ver todos tus saldos, así que pégala solo aquí y nunca la compartas en público. Nunca pegues una clave privada (xprv) ni una frase semilla. Las cuentas Taproot aún no están cubiertas.</p>
+</section>
+<section id="alerts">
+<h2>Alertas de Telegram <span class="tag">Beta</span></h2>
+<p>El bot de QSHIELD vigila tus wallets y te escribe en dos casos:</p>
+<ul class="list">
+<li>Una dirección protegida envía su primera transacción, así que su clave pública acaba de hacerse pública.</li>
+<li>Llegan fondos nuevos a una dirección que ya está expuesta.</li>
+</ul>
+<p>Las wallets se revisan cada 10 minutos. Durante la beta puedes vigilar hasta 3 wallets por chat gratis.</p>
+<div class="table">
+<div class="tr th"><span>Comando</span><span>Qué hace</span></div>
+<div class="tr"><span><code>/scan address</code></span><span>Revisa una dirección al momento</span></div>
+<div class="tr"><span><code>/watch address</code></span><span>Empieza a vigilar. Para Base, Arbitrum o Polygon añade la cadena: <code>/watch 0x… base</code></span></div>
+<div class="tr"><span><code>/list</code></span><span>Muestra tus wallets vigiladas</span></div>
+<div class="tr"><span><code>/unwatch 1</code></span><span>Deja de vigilar la wallet número 1 de la lista</span></div>
+<div class="tr"><span><code>/wallet zpub…</code></span><span>Escaneo completo de wallet de Bitcoin dentro de Telegram</span></div>
+</div>
+<p>Desde cualquier resultado de escaneo en qshld.tech puedes pulsar "Get alerts for this wallet" y el bot empieza a vigilarla al momento.</p>
+</section>
+<section id="vault">
+<h2>QSHIELD Vault <span class="tag">Testnet</span></h2>
+<p>Una bóveda de contrato inteligente en Robinhood Chain (primero en testnet). Los fondos de la bóveda solo se mueven con una firma de un solo uso hecha de hashes. La wallet que envía la transacción solo paga el gas y no tiene derechos sobre la bóveda. Ábrela en <a href="/es/vault">qshld.tech/vault</a>.</p>
+<h3>Cómo funciona un retiro</h3>
+<ul class="list">
+<li>Tu navegador crea un secreto de 32 bytes y deriva de él las claves de un solo uso 0, 1, 2 y así sucesivamente. El secreto se guarda cifrado (PBKDF2 y AES-GCM) y nunca se envía a ningún sitio.</li>
+<li>La bóveda guarda el hash de una sola clave pública. Un retiro es una firma Winternitz (Keccak256, w = 16, 67 cadenas) sobre el id de cadena, la dirección de la bóveda, el nonce, la operación, el destinatario, el token, la cantidad y el hash de la siguiente clave.</li>
+<li>El contrato comprueba la firma solo con hashes, retira la clave, guarda la siguiente y después envía los fondos.</li>
+</ul>
+<h3>Reglas que mantienen seguras las claves de un solo uso</h3>
+<ul class="list">
+<li>Una clave firma un solo mensaje. Si un retiro está pendiente, la app envía la misma firma otra vez y se niega a firmar nada nuevo.</li>
+<li>La app comprueba el saldo antes de firmar. Si un retiro válido aun así no se puede completar (por ejemplo, el destinatario rechaza la transferencia), la clave queda gastada y los fondos se quedan en la bóveda. Vuelves a firmar con la siguiente clave.</li>
+<li>Enviar con muy poco gas revierte toda la transacción, así que nadie puede quemar una clave de esa forma.</li>
+</ul>
+<h3>Lo que no hace</h3>
+<p>No protege las monedas de tu wallet normal ni hace que una cadena sea a prueba de computación cuántica. Un retiro cuesta unas diez veces el gas de una transferencia normal. No hay clave de administrador, ni actualizaciones, ni recuperación por nuestra parte: si pierdes el archivo de copia y su contraseña, la bóveda queda cerrada. La mainnet llegará cuando el testnet haya demostrado que aguanta.</p>
+<div class="table">
+<div class="tr th"><span>Contrato</span><span>Qué hace</span></div>
+<div class="tr"><span><code>QShieldVaultFactory</code></span><span>Crea bóvedas. No tiene derechos sobre ellas.</span></div>
+<div class="tr"><span><code>QShieldVault</code></span><span>Guarda ETH y tokens ERC-20. Solo <code>execute</code> con una firma de un solo uso válida mueve fondos.</span></div>
+<div class="tr"><span><code>WOTS</code></span><span>El verificador Winternitz que usa la bóveda.</span></div>
+</div>
+</section>
+<section id="wallet">
+<h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
+<p>Una wallet para el día a día que firma con las mismas claves de un solo uso hechas de hashes que la bóveda. No necesita extensión de navegador. El secreto se guarda como archivo de copia cifrado y también se puede apuntar como 24 palabras de recuperación. Ábrela en <a href="/es/wallet">qshld.tech/wallet</a>. Solo testnet y aún sin auditar, no envíes fondos reales.</p>
+<h3>Cómo funciona</h3>
+<ul class="list">
+<li>Tu wallet es un pequeño contrato propio. Su dirección depende solo de tu primera clave, así que la app puede encontrarla de nuevo solo con el archivo de copia.</li>
+<li>Cada acción es una firma Winternitz sobre el id de cadena, la dirección de la wallet, el nonce, la operación, el destinatario, el token, la cantidad, la comisión, el hash de los datos de llamada y el hash de la siguiente clave.</li>
+<li>Firmas en el navegador. El servidor de gas de QSHIELD envía la acción firmada y paga el gas. Puede entregarla o no entregarla. No puede cambiarla, y cualquier otro también puede entregarla.</li>
+<li>El contrato puede enviar ETH y tokens ERC-20, llamar a otros contratos y aplicar un límite diario por token.</li>
+<li>Los intercambios pasan por <code>QShieldSwap</code>, un pequeño contrato delante de un router al estilo de Uniswap V3. Un lado del intercambio siempre es ETH, y la comisión de QSHIELD se cobra del lado en ETH. Router, comisión y receptor de la comisión se fijan al desplegar y no se pueden cambiar. En testnet apunta a un exchange de prueba con un token de prueba.</li>
+</ul>
+<h3>Bueno saber</h3>
+<ul class="list">
+<li>La wallet tiene su propio archivo de copia. Una copia de la bóveda no abre una wallet y las dos nunca comparten una clave.</li>
+<li>Si una transferencia firmada aún no ha llegado, la app envía el mismo mensaje firmado otra vez y se niega a firmar uno nuevo con esa clave.</li>
+<li>En testnet pagamos nosotros el gas. Una acción firmada puede incluir una pequeña comisión en ETH para quien la entrega.</li>
+<li>El servidor de gas usa una clave normal para su propia cuenta de gas. Esa cuenta no tiene derechos sobre ninguna wallet.</li>
+</ul>
+<div class="table">
+<div class="tr th"><span>Contrato</span><span>Qué hace</span></div>
+<div class="tr"><span><code>QShieldWalletFactory</code></span><span>Crea wallets en una dirección predecible. No tiene derechos sobre ellas.</span></div>
+<div class="tr"><span><code>QShieldWallet</code></span><span>Guarda ETH y tokens. Solo <code>execute</code> con una firma de un solo uso válida hace algo.</span></div>
+<div class="tr"><span><code>QShieldSwap</code></span><span>Cobra la comisión del intercambio y pasa la operación al exchange. Nunca guarda fondos entre llamadas.</span></div>
+</div>
+</section>
+<section id="threat-index">
+<h2>Índice de amenaza</h2>
+<p>El índice de amenaza es nuestra propia puntuación de 0 a 100 sobre lo cerca que está el hardware cuántico de romper las firmas en las que se basa cripto. Es un modelo, no una medición.</p>
+<ul class="list">
+<li>Hojas de ruta públicas de hardware de los grandes laboratorios cuánticos</li>
+<li>Estimaciones de recursos revisadas por pares para romper claves de curva elíptica de 256 bits</li>
+<li>Avances en corrección de errores y demostraciones de qubits lógicos</li>
+<li>Estándares postcuánticos del NIST y la rapidez con que las cadenas los adoptan</li>
+</ul>
+<p>Las puntuaciones de preparación de las cadenas siguen la misma idea: lo lejos que está cada red de permitir a sus usuarios pasarse a firmas seguras frente a la computación cuántica.</p>
+</section>
+<section id="token">
+<h2>$QSHLD</h2>
+<p>El escaneo de una dirección es gratis y lo seguirá siendo. Las alertas de Telegram y los escaneos completos son gratis durante la beta y pasan a funcionar con $QSHLD en el lanzamiento: quienes tienen el token desbloquean más wallets vigiladas, revisiones más rápidas e informes de wallet. Las acciones de pago queman tokens.</p>
+<p>Los niveles para holders aparecen como próximos en la página principal hasta que estén activos. La dirección del contrato se publicará en qshld.tech. No confíes en ninguna dirección que te dé otra persona.</p>
+</section>
+<section id="api">
+<h2>API <span class="tag">Beta</span></h2>
+<p>El mismo escaneo que usa la web, como un endpoint HTTP. No hace falta clave durante la beta.</p>
+<pre><code><span class="k">GET</span> https://qshld-api-production.up.railway.app/api/scan?address=<span class="v">ADDRESS</span>&amp;chain=<span class="v">CHAIN</span></code></pre>
+<div class="table">
+<div class="tr th"><span>Parámetro</span><span>Valores</span></div>
+<div class="tr"><span><code>address</code></span><span>La dirección de wallet a escanear</span></div>
+<div class="tr"><span><code>chain</code></span><span><code>btc</code>, <code>eth</code>, <code>sol</code>, <code>base</code>, <code>arb</code>, <code>poly</code></span></div>
+</div>
+<p>Respuesta de ejemplo:</p>
+<pre><code>{
+  "success": true,
+  "chain": "Bitcoin",
+  "status": "exposed",
+  "address_type": "P2WPKH (SegWit)",
+  "outgoing_tx": 37,
+  "total_tx": 81,
+  "balance": "0.4120 BTC",
+  "public_key": "on-chain",
+  "detail": "37 outgoing transactions detected. Public key permanently visible on-chain."
+}</code></pre>
+<p><code>status</code> es uno de <code>exposed</code>, <code>inherently_exposed</code>, <code>protected</code>, <code>no_private_key</code>, <code>contract</code> o <code>program</code>. Los errores vuelven como <code>{"error": "..."}</code> con un código 4xx o 5xx.</p>
+<p>Límite: 10 peticiones por minuto por IP. Los navegadores solo pueden llamarla desde qshld.tech, las llamadas desde servidores funcionan desde cualquier sitio.</p>
+<h3>Escaneo completo de wallet</h3>
+<pre><code><span class="k">POST</span> https://qshld-api-production.up.railway.app/api/wallet
+Content-Type: application/json
+
+{ "key": "<span class="v">zpub…</span>" }</code></pre>
+<p>Devuelve <code>total_balance</code>, <code>exposed_balance</code>, <code>protected_balance</code>, <code>exposed_percent</code>, <code>addresses_used</code> y <code>exposed_addresses</code>. <code>status</code> es uno de <code>protected</code>, <code>partial</code>, <code>exposed</code>, <code>empty</code> o <code>unused</code>. Límite: 3 peticiones por minuto por IP.</p>
+</section>
+<section id="privacy">
+<h2>Privacidad</h2>
+<ul class="list">
+<li>Sin cuentas, sin conectar wallet, sin firmas.</li>
+<li>No guardamos una base de datos de direcciones escaneadas ni de resultados. Solo guardamos las direcciones que pides vigilar al bot de Telegram, y /unwatch las borra.</li>
+<li>Las claves públicas extendidas del escaneo completo nunca se guardan ni se registran.</li>
+<li>Los registros del servidor guardan por poco tiempo una dirección acortada y el resultado para poder corregir errores.</li>
+<li>La consulta en sí va a nodos públicos de blockchain, como cualquier explorador de bloques.</li>
+</ul>
+</section>
+<section id="faq">
+<h2>Preguntas</h2>
+<details><summary>Mi wallet dice Expuesta. ¿Me están hackeando?</summary><p>No. Ningún ordenador cuántico actual puede romper estas claves. Expuesta significa que la clave ya es pública y estará en riesgo cuando llegue el hardware. Tienes tiempo para mover tus fondos, pero no esperes al último momento.</p></details>
+<details><summary>¿Por qué toda wallet de Solana está expuesta?</summary><p>En Solana la dirección es la clave pública. No hay hash de por medio, así que la clave es visible desde que existe la dirección.</p></details>
+<details><summary>¿QSHIELD me pedirá alguna vez la frase semilla?</summary><p>Nunca. Quien te la pida está intentando robarte, use el nombre que use.</p></details>
+<details><summary>¿QSHIELD es una wallet?</summary><p>El escáner solo lee y explica. La QSHIELD Wallet y la QSHIELD Vault son apps aparte en este sitio. Sus claves se crean en tu navegador y nunca custodiamos tus fondos.</p></details>
+<details><summary>¿QSHIELD es a prueba de computación cuántica?</summary><p>Nadie puede prometer con honestidad algo "a prueba" de todo. La wallet y la bóveda son resistentes a la computación cuántica: firman con claves de un solo uso hechas de hashes (firmas Winternitz), la misma familia de firmas que el NIST estandarizó para la era postcuántica. Por ahora solo testnet.</p></details>
+<details><summary>¿Cuándo es el Q-Day?</summary><p>Nadie lo sabe. Las estimaciones públicas van de 2029 a 2035. La cuenta atrás de nuestra web usa la más temprana, porque es la fecha con la que hay que planificar.</p></details>
+</section>
+<p class="legal-mini">QSHIELD es una herramienta informativa y no asesoramiento financiero. Los resultados se basan en datos públicos y en nuestros propios modelos. Los plazos de la computación cuántica son proyecciones y pueden cambiar.</p>
+</main>
+</div>
+<footer class="foot">
+<a class="brand" href="/es/"><img alt="" height="26" src="/assets/logo-128.png" width="26"/><span>QSHIELD</span></a>
+<nav aria-label="Pie de página" class="foot-links"><a href="/es/">Escáner</a><a href="/es/vault">Bóveda</a><a href="/es/docs#api">API</a></nav>
+<span class="foot-c">© 2026 QSHIELD</span>
+</footer>
+<script src="/assets/docs.js"></script>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/menu.js"></script>
+</body>
+</html>

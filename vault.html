@@ -9,6 +9,10 @@
 <meta name="description" content="A quantum-resistant vault for crypto. Coins in a QSHIELD Vault only move with a hash-based one-time signature, so a leaked wallet key cannot open it. Keys are made in your browser. Testnet on Robinhood Chain.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qshld.tech/vault">
+<link rel="alternate" hreflang="x-default" href="https://qshld.tech/vault">
+<link rel="alternate" hreflang="en" href="https://qshld.tech/vault">
+<link rel="alternate" hreflang="de" href="https://qshld.tech/de/vault">
+<link rel="alternate" hreflang="es" href="https://qshld.tech/es/vault">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qshld.tech/vault">
 <meta property="og:title" content="QSHIELD Vault | A vault that ignores your private key">
@@ -59,6 +63,7 @@
       <li><a href="#why">Why hashes</a></li>
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="/docs#vault">Docs</a></li>
+      <li class="lang" translate="no"><a href="/vault" hreflang="en" lang="en" data-lang="en" class="on" aria-current="true">EN</a><a href="/de/vault" hreflang="de" lang="de" data-lang="de">DE</a><a href="/es/vault" hreflang="es" lang="es" data-lang="es">ES</a></li>
     </ul>
     <a href="#app" class="btn btn-gold">Open vault</a>
   </nav>
@@ -122,6 +127,7 @@
     <form class="vp" id="p-new" hidden autocomplete="off" novalidate>
       <h3>Pick a strong password</h3>
       <p>It encrypts your backup file. We can't reset it. Lose the file or the password and nobody can open the vault, including us.</p>
+<div class="wkeep" role="note"><b>Only you hold this vault.</b> Your password and your backup file never reach QSHIELD. We have no admin access, no copy and no reset. If you lose them, nobody can get your vault back, also not our team. Anyone who says they are QSHIELD support and asks for your file or password is a scammer.</div>
       <label class="vf"><span>Password, at least 10 characters</span><input type="password" id="v-pw1" minlength="10" autocomplete="new-password"></label>
       <label class="vf"><span>Repeat password</span><input type="password" id="v-pw2" autocomplete="new-password"></label>
       <div class="vrow"><button class="btn btn-gold" type="submit">Make my keys</button><button class="btn btn-ghost" type="button" data-back>Back</button></div>
@@ -359,6 +365,7 @@
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
 
+<script src="assets/i18n.js" defer></script>
 <script src="assets/lenis.min.js" defer></script>
 <script src="assets/ethers.umd.min.js" defer></script>
 <script src="assets/wots.js" defer></script>

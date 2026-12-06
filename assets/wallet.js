@@ -258,7 +258,10 @@ $('#q-verify').addEventListener('submit', e => { e.preventDefault(); busy(e.subm
   rec.wallet = await w.getAddress(); save();
   $('#w-pw3').value = ''; $('#w-file').value = '';
   unlock(secret);
-  route(); msg('Your wallet is live. Send some test ETH to it and try a transfer. You can also write down 24 recovery words, see "Recovery words" below.', 'ok');
+  route();
+  const gift = BigInt(info.starter || 0) > 0n && chain.faucet !== undefined;
+  msg(gift ? 'Your wallet is live. It comes with a little test ETH, so you can try a transfer right away. You can also write down 24 recovery words, see "Recovery words" below.'
+           : 'Your wallet is live. Send some test ETH to it and try a transfer. You can also write down 24 recovery words, see "Recovery words" below.', 'ok');
 }); });
 
 /* ---------- restore ---------- */

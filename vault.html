@@ -304,7 +304,8 @@
     <div class="tl-step live rv"><i></i><span class="tl-tag">Live</span><h3>Scanner and alerts</h3><p>Exposure checks on six chains, full Bitcoin wallet scans and a Telegram bot that pings you when a wallet gets exposed.</p></div>
     <div class="tl-step live rv" style="--d:.08s"><i></i><span class="tl-tag">Live</span><h3>Vault on testnet</h3><p>The hash-locked QSHIELD Vault on Robinhood Chain testnet. Open to everyone, free to try.</p></div>
     <div class="tl-step live rv" style="--d:.16s"><i></i><span class="tl-tag">Live</span><h3>Wallet on testnet</h3><p>The QSHIELD Wallet: send, receive and swap with one-time hash keys, no extension, gas handled for you. Free to try on Robinhood Chain testnet.</p></div>
-    <div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Next</span><h3>Audit, then mainnet</h3><p>Every line of the vault and wallet contracts checked by an outside security firm. After that comes mainnet with low limits, more EVM chains and QSHIELD Cold.</p></div>
+    <div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Next</span><h3>Mainnet</h3><p>Once the testnet run has held up, the vault and the wallet go to mainnet.</p></div>
+    <div class="tl-step next rv" style="--d:.28s"><i></i><span class="tl-tag">Building</span><h3>More chains</h3><p>The same hash lock for Solana and Starknet. Both are built and tested on local chains, their test networks come next.</p></div>
     <div class="tl-step perk rv" style="--d:.32s"><i></i><span class="tl-tag">Then</span><h3>$QSHLD holder perks</h3><p>Holders unlock more watched wallets, faster checks and full wallet reports.</p></div>
   </div>
 </section>
@@ -319,7 +320,7 @@
     <div class="fine-row rv"><b class="no">Not protected</b><p>Coins in your normal wallet, and the chain itself. This is a vault, not a quantum-proof chain or wallet.</p></div>
     <div class="fine-row rv"><b class="mid">Costs more gas</b><p>A withdrawal uses roughly ten times the gas of a plain transfer, because the contract checks about 500 hashes. On an L2 the fee stays small, but it's not free.</p></div>
     <div class="fine-row rv"><b class="mid">Your backup is everything</b><p>Lose the backup file and its password and the vault stays locked forever. No reset, no support ticket, no admin key.</p></div>
-    <div class="fine-row rv"><b class="mid">Testnet first</b><p>Mainnet only comes after an external audit, and then with low deposit caps that go up step by step.</p></div>
+    <div class="fine-row rv"><b class="mid">Testnet first</b><p>Mainnet follows once the testnet run has held up.</p></div>
   </div>
 </section>
 
@@ -332,7 +333,7 @@
     <details class="rv"><summary>What if a withdrawal gets stuck?</summary><p>The app keeps the signed withdrawal and sends the exact same one again. It never signs something new with a key that already signed. That rule is what keeps one-time keys safe.</p></details>
     <details class="rv"><summary>Why does every key work only once?</summary><p>A Winternitz key reveals part of its secret when it signs. One signature is safe. Two different signatures from the same key could let someone forge a third. So the vault retires every key right after it is used.</p></details>
     <details class="rv"><summary>What if I lose the wallet I use for gas?</summary><p>Nothing happens to the vault. Connect any other wallet and keep going. The vault only cares about your backup.</p></details>
-    <details class="rv"><summary>Is this live on mainnet?</summary><p>No. Testnet only until an external audit is done.</p></details>
+    <details class="rv"><summary>Is this live on mainnet?</summary><p>No. Testnet only for now. Mainnet follows once the testnet run has held up.</p></details>
   </div>
 </section>
 

@@ -79,7 +79,7 @@
   <div class="hero-in">
     <div class="eyebrow rv"><i></i>Quantum protection for your crypto</div>
     <h1 class="h-xl split" data-split>Keep your crypto safe from <span class="gold-text">quantum computers.</span></h1>
-    <p class="lede rv" style="--d:.35s">A new kind of computer is coming that can break the lock on most crypto wallets. QSHIELD does two things: it checks if your wallet is already exposed, and it gives you a vault with a different lock that quantum computers are bad at breaking.</p>
+    <p class="lede rv" style="--d:.35s">Quantum computers are built to break the lock on most crypto wallets. Check if yours is already exposed, then move to keys that work exactly once.</p>
 
     <p class="hero-step rv" style="--d:.45s"><b>1</b>Check your wallet. Free, takes ten seconds.</p>
     <form class="scanner rv" style="--d:.5s" id="scanner" autocomplete="off" novalidate>
@@ -98,11 +98,19 @@
       </div>
       <p class="scan-note">Read only. We never ask for keys, seed phrases or signatures.</p>
     </form>
-    <a class="hero-vault rv" style="--d:.6s" href="/vault">
-      <span class="hv-img"><img src="media/vault-door.jpg" alt="" width="120" height="68"></span>
-      <span class="hv-txt"><b><em>2</em>Lock your coins in the QSHIELD Vault</b><small>A safe with a code that works only once. Free to try on testnet.</small></span>
-      <span class="hv-go" aria-hidden="true">&#8594;</span>
-    </a>
+    <div class="hero-path">
+      <a class="hero-vault rv" style="--d:.6s" href="/wallet">
+        <span class="hv-img"><img src="media/vault-key.jpg" alt="" width="120" height="68"></span>
+        <span class="hv-txt"><b><em>2</em>Get the QSHIELD Wallet</b><small>Send, receive and swap. Every key works once, then it is gone.</small><span class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <span class="hv-go" aria-hidden="true">&#8594;</span>
+      </a>
+      <a class="hero-vault rv" style="--d:.68s" href="/vault">
+        <span class="hv-img"><img src="media/vault-door.jpg" alt="" width="120" height="68"></span>
+        <span class="hv-txt"><b><em>3</em>Lock savings in the Vault</b><small>A safe for coins you do not touch every day.</small></span>
+        <span class="hv-go" aria-hidden="true">&#8594;</span>
+      </a>
+    </div>
+    <p class="hero-note rv" style="--d:.75s">Free to try on testnet. No extension, gas handled for you.</p>
     <div class="report-wrap" id="report-wrap" hidden><div class="report" id="report" aria-live="polite"></div></div>
   </div>
 </section>
@@ -134,12 +142,7 @@
     <div class="vs-row"><span>Each key is used</span><span class="r">Over and over</span><span class="g">Exactly once</span></div>
     <div class="vs-row"><span>If your wallet key leaks</span><span class="r">Your coins are gone</span><span class="g">The vault stays shut</span></div>
   </div>
-  <a class="hero-vault rv" href="/wallet" style="margin:28px auto 0;max-width:640px">
-    <span class="hv-img"><img src="media/vault-key.jpg" alt="" width="120" height="68" loading="lazy"></span>
-    <span class="hv-txt"><b><em style="width:auto;padding:0 9px;border-radius:999px">New</em>Try the QSHIELD Wallet</b><small>Send, receive and swap with one-time hash keys. No extension, gas handled for you. Testnet.</small></span>
-    <span class="hv-go" aria-hidden="true">&#8594;</span>
-  </a>
-  <div class="simple-cta rv"><a href="#top" class="btn btn-gold" data-focus-scan>Check my wallet</a><a href="/vault" class="btn btn-ghost">Open the vault</a></div>
+  <div class="simple-cta rv"><a href="#top" class="btn btn-gold" data-focus-scan>Check my wallet</a><a href="/wallet" class="btn btn-ghost">Open the wallet</a><a href="/vault" class="btn btn-ghost">Open the vault</a></div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="tk">

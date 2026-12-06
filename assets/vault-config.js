@@ -7,9 +7,9 @@ window.QS_VAULT = {
       short: 'Robinhood testnet',
       rpc: 'https://rpc.testnet.chain.robinhood.com',
       explorer: 'https://explorer.testnet.chain.robinhood.com',
-      faucet: 'https://www.alchemy.com/faucets/robinhood-testnet',
-      factory: '',
-      fromBlock: 0
+      faucet: 'https://faucet.testnet.chain.robinhood.com',
+      factory: '0xc0A760049547159Ff403dB3d8E3c3927B4d97661',
+      fromBlock: 161755000
     },
     84532: {
       name: 'Base Sepolia',

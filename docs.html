@@ -302,6 +302,7 @@ Content-Type: application/json
         <li>Extended public keys from the full wallet scan are never stored or logged.</li>
         <li>Server logs keep a shortened address and the result for a short time so we can fix bugs.</li>
         <li>The lookup itself goes to public blockchain nodes, like any block explorer.</li>
+        <li>We count visits without cookies: which page, the language, the site you came from and a country worked out from your browser's time zone. No IP addresses and no identifiers are stored. Browsers that send "Do Not Track" are not counted.</li>
       </ul>
     </section>
 
@@ -327,5 +328,6 @@ Content-Type: application/json
 <script src="assets/docs.js"></script>
 <script src="assets/i18n.js" defer></script>
 <script src="assets/menu.js" defer></script>
+<script src="assets/hit.js" defer></script>
 </body>
 </html>

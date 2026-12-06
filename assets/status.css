@@ -12,7 +12,7 @@
 .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .st-c{padding:16px 18px;border-radius:16px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
 .st-c small{display:block;color:var(--mist);font-size:.8rem;margin-bottom:6px}
-.st-c b{font-size:1.15rem;word-break:break-all}
+.st-c b{font-size:1.15rem;overflow-wrap:anywhere}
 .st-c em{display:block;font-style:normal;font-size:.8rem;color:var(--mist);margin-top:4px}
 .st-c.bad{border-color:rgba(255,77,94,.55)}.st-c.bad b{color:var(--alarm)}
 .st-c.ok b{color:var(--safe)}
@@ -21,3 +21,20 @@
 .st-ev li.err{background:rgba(255,77,94,.08)}
 .st-ev a{color:var(--gold)}
 @media (max-width:640px){.st-ev li{grid-template-columns:1fr}}
+.st-head2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px}
+.st-head2 h2{margin:0}
+.st-range{display:flex;gap:6px}
+.st-range button{padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--mist);font:600 .84rem var(--f);cursor:pointer}
+.st-range button.on{color:#1A1006;background:var(--gold);border-color:var(--gold)}
+.st h3{font-size:.95rem;margin:0 0 10px;color:var(--frost)}
+.st-days{margin-top:18px}
+.st-bars{display:flex;align-items:flex-end;gap:6px;height:140px;padding:12px;border-radius:16px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.st-bars div{flex:0 1 44px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.st-bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#FBE3B8,var(--gold))}
+.st-bars small{font-size:.7rem;color:var(--mist)}
+.st-lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:18px}
+.st-list{padding:16px 18px;border-radius:16px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.st-row{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr auto;align-items:center;gap:10px;font-size:.86rem;padding:4px 0}
+.st-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-row i{display:block;height:8px;border-radius:4px;background:rgba(243,209,156,.6)}
+.st-row b{font-size:.86rem}

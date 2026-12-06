@@ -240,7 +240,7 @@ async function ensureWallet(pk0) {
   const addr = await addressFor(pk0);
   if ((await provider.getCode(addr)) === '0x') {
     msg('Creating your wallet on chain. This takes a few seconds...');
-    const r = await api('/api/relay/create', { pkHash: pk0 });
+    const r = await api('/api/relay/create', { pkHash: pk0, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })() });
     if (E.getAddress(r.wallet) !== E.getAddress(addr)) throw new Error('The server answered with a different wallet address. Stopped for safety.');
     for (let i = 0; i < 60 && (await provider.getCode(addr)) === '0x'; i++) await sleep(2000);
     if ((await provider.getCode(addr)) === '0x') throw new Error('The wallet is still being created. Try again in a minute.');

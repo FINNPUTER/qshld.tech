@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app https://rpc.testnet.chain.robinhood.com https://sepolia.base.org; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QSHIELD Vault | A vault that ignores your private key</title>
-<meta name="description" content="Coins in a QSHIELD Vault can only move with a hash-based one-time signature. Keys are made in your browser. Testnet on Robinhood Chain.">
+<title>QSHIELD Vault | Quantum-resistant vault for your crypto</title>
+<meta name="description" content="A quantum-resistant vault for crypto. Coins in a QSHIELD Vault only move with a hash-based one-time signature, so a leaked wallet key cannot open it. Keys are made in your browser. Testnet on Robinhood Chain.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qshld.tech/vault">
 <meta property="og:type" content="website">
@@ -22,6 +22,7 @@
 <meta property="og:site_name" content="QSHIELD">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@qshld">
 <meta name="twitter:title" content="QSHIELD Vault | A vault that ignores your private key">
 <meta name="twitter:description" content="Coins in the vault only move with a hash-based one-time signature.">
 <meta name="twitter:image" content="https://qshld.tech/og-vault.jpg">
@@ -36,6 +37,9 @@
 <link rel="preload" href="media/vault-door.jpg" as="image">
 <link rel="stylesheet" href="assets/qs.css">
 <link rel="stylesheet" href="assets/vault.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "QSHIELD Vault", "url": "https://qshld.tech/vault", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "A quantum-resistant vault for crypto. Funds only move with a hash-based one-time signature (Winternitz). Testnet on Robinhood Chain.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-vault.jpg"}
+</script>
 </head>
 <body class="vault-page">
 <div class="grain" aria-hidden="true"></div>
@@ -360,6 +364,7 @@
 <script src="assets/wots.js" defer></script>
 <script src="assets/vault-config.js" defer></script>
 <script src="assets/vault.js" defer></script>
+<script src="assets/pw.js" defer></script>
 <script src="assets/menu.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+# QSHIELD
+
+> QSHIELD protects crypto holders from future quantum computers. It has three parts: a free scanner that shows whether a wallet's public key is already exposed on-chain, a quantum-resistant wallet for daily use, and a quantum-resistant vault for savings. Wallet and vault sign with hash-based one-time keys (Winternitz signatures) instead of elliptic curve keys.
+
+Status: the scanner is live for Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon. Wallet and vault run on Robinhood Chain testnet with play money. They are not audited yet and hold no real funds. Mainnet follows once the testnet run has held up. QSHIELD does not claim to be "quantum proof". The correct terms are quantum-resistant and hash-based.
+
+## Pages
+
+- [Scanner](https://qshld.tech/): paste an address and see if its public key is exposed to quantum computers. Read only, no sign-up.
+- [QSHIELD Wallet](https://qshld.tech/wallet): send, receive and swap with one-time hash keys. Runs in the browser, no extension, gas paid by a gas server that cannot change what the user signed.
+- [QSHIELD Vault](https://qshld.tech/vault): a contract that only releases funds against a hash-based one-time signature.
+- [Docs](https://qshld.tech/docs): step by step guide to try the wallet, how the signatures work, what scan results mean, the public scan API.
+
+## Facts
+
+- Signature scheme: Winternitz one-time signatures, w=16, 67 hash chains, Keccak-256 on EVM chains. Every signed action commits to the hash of the next key.
+- Each key signs exactly once. The wallet refuses to sign twice with the same key.
+- Keys are generated in the browser. The secret is stored as an encrypted backup file or as 24 recovery words. QSHIELD never holds user keys or funds.
+- The contracts have no admin keys and no upgrade path.
+- Token: $QSHLD. The only valid contract address is the one posted by @qshld on X.
+- X: https://x.com/qshld

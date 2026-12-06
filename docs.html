@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Docs | QSHIELD</title>
-<meta name="description" content="How the QSHIELD quantum exposure scanner works, what every result means, what to do next, the threat index method, $QSHLD and the public scan API.">
+<title>QSHIELD Docs | How the quantum-resistant wallet, vault and scanner work</title>
+<meta name="description" content="How to try the QSHIELD Wallet on testnet step by step, how the quantum-resistant wallet and vault work, how the quantum exposure scan works and what every result means.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qshld.tech/docs">
 <meta property="og:type" content="article">
@@ -19,6 +19,7 @@
 <meta property="og:image:alt" content="QSHIELD: Your private key has an expiry date. Scan any wallet at qshld.tech">
 <meta property="og:site_name" content="QSHIELD">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@qshld">
 <meta name="twitter:title" content="QSHIELD Docs">
 <meta name="twitter:description" content="How the quantum exposure scanner works and what every result means.">
 <meta name="twitter:image" content="https://qshld.tech/og-qshld.jpg">
@@ -54,7 +55,7 @@
 
 <div class="doc-wrap">
   <aside class="doc-side"><nav aria-label="Docs">
-    <a href="#overview">Overview</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#vault">QSHIELD Vault</a><a href="#wallet">QSHIELD Wallet</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+    <a href="#overview">Overview</a><a href="#try">Try the wallet</a><a href="#how-it-works">How the scan works</a><a href="#results">What your result means</a><a href="#address-types">Address types</a><a href="#next-steps">What to do next</a><a href="#wallet-scan">Full wallet scan</a><a href="#alerts">Telegram alerts</a><a href="#vault">QSHIELD Vault</a><a href="#wallet">QSHIELD Wallet</a><a href="#threat-index">Threat index</a><a href="#token">$QSHLD</a><a href="#api">API</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
   </nav></aside>
 
   <main class="doc">
@@ -67,6 +68,27 @@
         <div class="card"><b>Free</b><span>The basic scan is free and stays free.</span></div>
       </div>
     </section>
+    <section id="try">
+      <h2>Try the wallet in two minutes <span class="tag">Testnet</span></h2>
+      <p>Everything here is play money on a test network. You need a browser and nothing else. It works on a phone too.</p>
+      <ol class="list">
+        <li><b>Open the wallet.</b> Go to <a href="/wallet">qshld.tech/wallet</a> and press <b>Open wallet</b>.</li>
+        <li><b>Pick a password.</b> Your browser makes your keys and a backup file downloads. Nothing is sent to us.</li>
+        <li><b>Prove you saved it.</b> Select the backup file you just downloaded and type your password once more. Your wallet is created and you see its address.</li>
+        <li><b>Get test ETH.</b> Press <b>Copy address</b>, then <b>Get test ETH</b>. The Robinhood Chain faucet opens. Paste your address into the field and press <b>Send tokens</b>. You do not need to connect a wallet there. Go back to the wallet, the balance shows up after a few seconds.</li>
+        <li><b>Send.</b> Paste any address under Recipient, type a small amount and press <b>Sign and send</b>. The counter under your balance now says one key used. That key is gone for good.</li>
+        <li><b>Swap.</b> Scroll to Swap, type a small amount of ETH and press <b>Sign and swap</b>. You get tHASH, a test token on a test exchange.</li>
+      </ol>
+      <p>You never pay gas. Our gas server delivers what you signed and pays for it. It cannot change a single byte of it.</p>
+      <h3>Things worth trying</h3>
+      <ul class="list">
+        <li>Open <b>Explorer</b> next to your address and look at your wallet on the public block explorer.</li>
+        <li>Press <b>Recovery words</b> at the bottom, write them down, remove the wallet from the device and restore it.</li>
+        <li>Lock the keys and try to send. Nothing moves without your password.</li>
+      </ul>
+      <p>Found something that looks wrong? Tell us on X at <a href="https://x.com/qshld" target="_blank" rel="noopener">@qshld</a>.</p>
+    </section>
+
 
     <section id="how-it-works">
       <h2>How the scan works</h2>
@@ -274,7 +296,8 @@ Content-Type: application/json
       <details><summary>My wallet says Exposed. Am I being hacked?</summary><p>No. No quantum computer today can break these keys. Exposed means the key is already public, so it will be at risk once the hardware arrives. You have time to move, and you should not wait until the last moment.</p></details>
       <details><summary>Why is every Solana wallet exposed?</summary><p>On Solana the address is the public key. There is no hash in between, so the key is visible from the moment the address exists.</p></details>
       <details><summary>Does QSHIELD ever ask for my seed phrase?</summary><p>Never. Anyone who asks for it is trying to steal your funds, whatever name they use.</p></details>
-      <details><summary>Is QSHIELD a wallet?</summary><p>No. QSHIELD scans and explains. It never holds or moves your funds.</p></details>
+      <details><summary>Is QSHIELD a wallet?</summary><p>The scanner only reads and explains. The QSHIELD Wallet and the QSHIELD Vault are separate apps on this site. Their keys are made in your browser and we never hold your funds.</p></details>
+      <details><summary>Is QSHIELD quantum proof?</summary><p>Nobody can honestly promise "proof". The wallet and the vault are quantum-resistant: they sign with hash-based one-time keys (Winternitz signatures), the same family of signatures that NIST standardized for the post-quantum era. Testnet only for now.</p></details>
       <details><summary>When is Q-Day?</summary><p>Nobody knows. Public estimates range from 2029 to 2035. The countdown on our site uses the earliest one, because that is the date to plan for.</p></details>
     </section>
 

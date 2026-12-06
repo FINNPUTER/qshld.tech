@@ -59,6 +59,7 @@ let wm = null, lockTimer = null, rec = null, timer = null, sw = null, quote = nu
 
 /* ---------- ui helpers ---------- */
 const msgEl = $('#w-msg');
+document.body.appendChild(msgEl); // lives on the page itself, so it stays in view while the cards scroll
 function msg(t, kind = '') { msgEl.textContent = t || ''; msgEl.className = 'vmsg' + (kind ? ' ' + kind : ''); }
 function show(id) { $$('.vp', $('#wapp')).forEach(p => (p.hidden = p.id !== id)); }
 function stepBar(n) { $$('#w-bar li').forEach(li => { const s = +li.dataset.s; li.classList.toggle('done', s < n); li.classList.toggle('now', s === n); }); }
@@ -321,6 +322,7 @@ async function dash() {
   $('#w-net').textContent = chain.name;
   const ex = $('#w-explorer'); if (chain.explorer) { ex.href = chain.explorer + '/address/' + a; ex.hidden = false; } else ex.hidden = true;
   const fa = $('#w-faucet'); if (chain.faucet) { fa.href = chain.faucet; fa.hidden = false; } else fa.hidden = true;
+  $('#w-fhelp').hidden = fa.hidden;
   const fee = BigInt(info.fee || 0), fe = $('#w-fee');
   fe.hidden = false; fe.textContent = fee > 0n ? `Network fee per action: ${fmt(fee)} ETH, taken from your wallet.` : 'Gas is on us while this runs on testnet.';
   renderAssets();
@@ -384,6 +386,8 @@ $('#w-tform').addEventListener('submit', e => { e.preventDefault(); busy(e.submi
 function copy(btn) { navigator.clipboard?.writeText(rec.wallet).then(() => { const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = t), 1400); }).catch(() => {}); }
 $('#w-copy').addEventListener('click', e => copy(e.currentTarget));
 $('#w-copy2').addEventListener('click', e => copy(e.currentTarget));
+// the faucet asks for the address, so it is copied on the way there
+$('#w-faucet').addEventListener('click', () => { const ok = () => msg('Address copied. Paste it at the faucet and press Send tokens.', 'ok'); if (navigator.clipboard) navigator.clipboard.writeText(rec.wallet).then(ok).catch(() => msg('Copy your address first, the faucet asks for it.')); else msg('Copy your address first, the faucet asks for it.'); });
 
 /* ---------- activity ---------- */
 async function activity() {

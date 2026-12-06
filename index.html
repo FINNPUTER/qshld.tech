@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QSHIELD | Is your wallet quantum-safe?</title>
-<meta name="description" content="Scan any BTC, ETH, SOL, Base, Arbitrum or Polygon address and see if its public key is exposed to future quantum computers. Free, read only, no sign-up.">
+<title>QSHIELD | Quantum-resistant crypto wallet, vault and wallet scanner</title>
+<meta name="description" content="Check if your crypto wallet is exposed to quantum computers, then move to a quantum-resistant wallet and vault that sign with one-time hash keys. Free scan for Bitcoin, Ethereum and Solana.">
 <meta name="keywords" content="quantum computing, Q-Day, bitcoin, ethereum, solana, wallet scanner, public key exposure, Shor's algorithm, post-quantum">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://qshld.tech/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qshld.tech/">
 <meta property="og:title" content="QSHIELD | Your private key has an expiry date">
-<meta property="og:description" content="Scan any wallet. See if its public key is already on-chain for a quantum computer to find. Free and read only.">
+<meta property="og:description" content="Check if your wallet is exposed to quantum computers. Then move to a wallet and a vault that sign with one-time hash keys.">
 <meta property="og:image" content="https://qshld.tech/og-qshld.jpg">
 <meta property="og:image:secure_url" content="https://qshld.tech/og-qshld.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +22,8 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QSHIELD | Your private key has an expiry date">
-<meta name="twitter:description" content="Scan any wallet. See if its public key is already on-chain for a quantum computer to find.">
+<meta name="twitter:description" content="Check if your wallet is exposed to quantum computers. Then move to a wallet that signs with one-time hash keys.">
+<meta name="twitter:site" content="@qshld">
 <meta name="twitter:image" content="https://qshld.tech/og-qshld.jpg">
 <meta name="twitter:image:alt" content="QSHIELD: Your private key has an expiry date. Scan any wallet at qshld.tech">
 <meta name="theme-color" content="#020306">
@@ -44,7 +45,7 @@
 <link rel="stylesheet" href="assets/qs.css">
 <link rel="stylesheet" href="assets/vault.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"QSHIELD","url":"https://qshld.tech/","description":"Free, read only scanner that checks if a crypto wallet's public key is exposed to future quantum computers. Supports Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon.","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://qshld.tech/og-qshld.jpg"}
+[{"@context": "https://schema.org", "@type": "Organization", "name": "QSHIELD", "url": "https://qshld.tech/", "logo": "https://qshld.tech/icon-512.png", "sameAs": ["https://x.com/qshld"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "QSHIELD", "url": "https://qshld.tech/"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "QSHIELD", "url": "https://qshld.tech/", "description": "Free, read only scanner that checks if a crypto wallet's public key is exposed to future quantum computers, plus a quantum-resistant wallet and vault that sign with one-time hash keys. The scanner supports Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon. Wallet and vault run on Robinhood Chain testnet.", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-qshld.jpg"}]
 </script>
 </head>
 <body>
@@ -80,6 +81,8 @@
     <div class="eyebrow rv"><i></i>Quantum protection for your crypto</div>
     <h1 class="h-xl split" data-split>Keep your crypto safe from <span class="gold-text">quantum computers.</span></h1>
     <p class="lede rv" style="--d:.35s">Quantum computers are built to break the lock on most crypto wallets. Check if yours is already exposed, then move to keys that work exactly once.</p>
+
+    <div class="hero-cta rv" style="--d:.4s"><a href="/wallet" class="btn btn-gold">Get the wallet</a><a href="#scanner" class="btn btn-ghost">Check my wallet first</a></div>
 
     <p class="hero-step rv" style="--d:.45s"><b>1</b>Check your wallet. Free, takes ten seconds.</p>
     <form class="scanner rv" style="--d:.5s" id="scanner" autocomplete="off" novalidate>

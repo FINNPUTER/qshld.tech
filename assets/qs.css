@@ -488,3 +488,13 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;backgr
   .hero .h-xl{font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1.02;margin-bottom:18px}
   .hero .lede{margin-bottom:24px;max-width:720px}
 }
+/* straight to the wallet */
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+@media (max-width:700px){
+  .hero{min-height:0}
+  .hero .h-xl{font-size:clamp(2rem,9vw,2.6rem)}
+  .hero .lede{font-size:.98rem;line-height:1.55;margin-bottom:18px}
+  .hero-cta{margin-bottom:26px}
+  .hero-cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
+  .hero-cta .btn-gold{padding-top:17px;padding-bottom:17px;font-size:1.05rem}
+}

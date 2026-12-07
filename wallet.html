@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: mediastream:; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app wss://relay.walletconnect.org wss://relay.walletconnect.com https://verify.walletconnect.org https://verify.walletconnect.com https://rpc.walletconnect.org https://pulse.walletconnect.org; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: mediastream:; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app https://qshld-api-mainnet-production.up.railway.app wss://relay.walletconnect.org wss://relay.walletconnect.com https://verify.walletconnect.org https://verify.walletconnect.com https://rpc.walletconnect.org https://pulse.walletconnect.org; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QSHIELD Wallet | Quantum-resistant crypto wallet with one-time hash keys</title>
@@ -88,8 +88,11 @@
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="sec-head">
     <h2 class="h-lg rv">Open your wallet</h2>
-    <p class="rv">About one minute. It runs on a test network, so everything in it is play money. Nothing to install.</p>
+    <p class="rv" id="w-intro">About one minute. It runs on a test network, so everything in it is play money. Nothing to install.</p>
   </div>
+
+  <div class="wnetsw" id="w-netsw" role="group" aria-label="Network" hidden><button type="button" data-net="test">Testnet</button><button type="button" data-net="main">Mainnet beta</button></div>
+  <div class="wbeta" id="w-beta" hidden><b>Mainnet beta. Real money.</b> The contracts are not audited yet. Keep small amounts. One action can move at most <span id="w-cap">0.05</span> ETH.</div>
 
   <div class="vapp rv" id="wapp">
     <ol class="vsteps-bar" id="w-bar">
@@ -184,7 +187,7 @@
 
       <form class="vbox wswap" id="w-xform" autocomplete="off" novalidate hidden>
         <h4>Swap</h4>
-        <p>Trade ETH against tokens, signed with a one-time key like everything else. QSHIELD fee: <b id="w-xfee">0.5</b>% of the ETH side. On testnet this runs against a test exchange with play money.</p>
+        <p>Trade ETH against tokens, signed with a one-time key like everything else. QSHIELD fee: <b id="w-xfee">0.5</b>%. <span id="w-xnote-test">On testnet this runs against a test exchange with play money.</span><span id="w-xnote-main" hidden>Prices and routes come from Relay, across the exchanges on Robinhood Chain. Add any token by its address to swap it.</span></p>
         <div class="wswap-row">
           <label class="vf"><span>I want to</span><select id="w-xdir"><option value="buy">Buy a token with ETH</option><option value="sell">Sell a token for ETH</option></select></label>
           <label class="vf"><span>Token</span><select id="w-xtoken"></select></label>

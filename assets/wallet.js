@@ -57,6 +57,9 @@ const CODE = typeof window.QS_WALLET_CODE === 'string' && /^0x[0-9a-f]+$/.test(w
 
 let provider = null, chainId = 0, chain = null, info = null, factory = null, wallet = null, pinned = false, swapAddr = '', maxOpGas = 1500000n;
 let wm = null, lockTimer = null, rec = null, timer = null, sw = null, quote = null, qTimer = null;
+// Mainnet beta: the most ETH one action may move (0 = no cap). The page cap and the server cap, whichever is lower.
+let maxValue = 0n;
+const APPROVE_SEL = '0x095ea7b3';
 
 /* ---------- ui helpers ---------- */
 const msgEl = $('#w-msg');
@@ -176,6 +179,7 @@ async function boot() {
   chainId = Number(info.chainId);
   chain = CFG.chains[chainId];
   if (!chain) return stop('The server names a network this page does not know.');
+  if (!!chain.mainnet !== (CFG.net === 'main')) return stop('The server runs on a different network than the one picked here.');
   // Contract addresses written into this page win over anything the server says.
   const pinF = E.isAddress(chain.factory || '') ? E.getAddress(chain.factory) : '';
   const pinS = E.isAddress(chain.swap || '') ? E.getAddress(chain.swap) : '';
@@ -183,6 +187,13 @@ async function boot() {
   const srvS = E.isAddress(info.swap || '') ? E.getAddress(info.swap) : '';
   if (pinF && srvF && pinF !== srvF) return stop('The server reports a different wallet contract than this page expects.');
   if (!(pinF || srvF)) { stepBar(0); return show('q-soon'); }
+  // With real money the page only works with contract addresses written into it.
+  if (chain.mainnet && !pinF) return stop('This page has no wallet contract for mainnet yet.');
+  if (chain.mainnet) {
+    const caps = [BigInt(chain.maxValueWei || 0), BigInt(info.maxValue || 0)].filter(x => x > 0n);
+    maxValue = caps.length ? caps.reduce((a, b) => a < b ? a : b) : 50000000000000000n;
+    netMainUI();
+  }
   if (BigInt(info.fee || 0) > MAX_FEE) return stop('The server asks for a fee above the limit built into this page.');
   pinned = !!pinF; swapAddr = pinS || (pinF ? '' : srvS);
   try { const g = BigInt(info.maxOpGas || 0); if (g >= 200000n && g <= 5000000n) maxOpGas = g; } catch {}
@@ -325,7 +336,7 @@ async function dash() {
   const fa = $('#w-faucet'); if (chain.faucet) { fa.href = chain.faucet; fa.hidden = false; } else fa.hidden = true;
   $('#w-fhelp').hidden = fa.hidden;
   const fee = BigInt(info.fee || 0), fe = $('#w-fee');
-  fe.hidden = false; fe.textContent = fee > 0n ? `Network fee per action: ${fmt(fee)} ETH, taken from your wallet.` : 'Gas is on us while this runs on testnet.';
+  fe.hidden = false; fe.textContent = fee > 0n ? `Network fee per action: ${fmt(fee)} ETH, taken from your wallet.` : chain.mainnet ? 'Gas is on us for now.' : 'Gas is on us while this runs on testnet.';
   renderAssets();
   await refresh();
   setupSwap().catch(() => {});
@@ -533,6 +544,7 @@ $('#w-sform').addEventListener('submit', e => { e.preventDefault(); busy(e.submi
   let amount;
   try { amount = E.parseUnits($('#w-amt').value.trim().replace(',', '.'), tok ? tok.decimals : 18); } catch { throw new Error('That amount is not a number.'); }
   if (amount <= 0n) throw new Error('Enter an amount above zero.');
+  if (!tok) capCheck(amount);
   const fee = BigInt(info.fee || 0);
   const ethBal = await provider.getBalance(rec.wallet);
   if (tok) {
@@ -551,8 +563,63 @@ $('#w-sform').addEventListener('submit', e => { e.preventDefault(); busy(e.submi
 }); });
 
 /* ---------- swap ---------- */
+function capCheck(v) { if (maxValue > 0n && v > maxValue) throw new Error(`During the beta one action can move at most ${fmt(maxValue)} ETH.`); }
+// Mainnet: swaps run through Relay. Tokens from the page's list are added once so they are there to pick.
+async function setupRelaySwap() {
+  const box = $('#w-xform');
+  for (const t of (chain.tokens || [])) {
+    if (!E.isAddress(t) || (rec.tokens || []).some(x => x.addr === E.getAddress(t))) continue;
+    try {
+      const tc = new E.Contract(E.getAddress(t), ERC20_ABI, provider);
+      const [symbol, decimals] = await Promise.all([tc.symbol(), tc.decimals()]);
+      rec.tokens = [...(rec.tokens || []), { addr: E.getAddress(t), symbol: tokenName(symbol), decimals: Number(decimals), bal: '0' }]; save(); renderAssets();
+    } catch {}
+  }
+  sw = { relay: true, bps: BigInt(info.swapFeeBps || 0) };
+  $('#w-xfee').textContent = (Number(sw.bps) / 100).toString();
+  $('#w-xnote-test').hidden = true; $('#w-xnote-main').hidden = false;
+  box.hidden = false; xLabels();
+}
+async function relayQuote(buy, tok, amount) {
+  const r = await api('/api/swap/quote', { wallet: rec.wallet, buy, token: tok.addr, amount: amount.toString() });
+  if (!r || !Array.isArray(r.steps) || !r.steps.length) return null;
+  let get; try { get = BigInt(r.out || 0); } catch { get = 0n; }
+  if (get <= 0n) return null;
+  return { relay: true, buy, tok, amount, get, steps: r.steps, feeBps: BigInt(r.feeBps || 0) };
+}
+// Every step the swap service hands over is checked here before it can be signed. The worst a wrong step
+// could do is spend what this swap is about anyway: the ETH you pay, or the tokens you sell.
+function checkRelaySteps(q) {
+  let total = 0n, swaps = 0;
+  const out = [];
+  for (const st of q.steps) {
+    if (!E.isAddress(st.to) || typeof st.data !== 'string' || !/^0x([0-9a-f]{2})*$/i.test(st.data)) throw new Error('The swap route looks wrong. Nothing was signed.');
+    let v; try { v = BigInt(st.value || 0); } catch { throw new Error('The swap route looks wrong. Nothing was signed.'); }
+    const to = E.getAddress(st.to);
+    if (to === E.getAddress(rec.wallet)) throw new Error('The swap route looks wrong. Nothing was signed.');
+    const sel = st.data.slice(0, 10).toLowerCase();
+    if (sel === APPROVE_SEL) {
+      if (q.buy || to !== q.tok.addr || v !== 0n) throw new Error('The swap route asks for an approval it should not need. Nothing was signed.');
+      const [, amt] = TI.decodeFunctionData('approve', st.data);
+      if (amt > q.amount) throw new Error('The swap route asks to approve more than you sell. Nothing was signed.');
+      out.push({ to, data: st.data, value: 0n, approve: true });
+      continue;
+    }
+    if (to === q.tok.addr) throw new Error('The swap route looks wrong. Nothing was signed.');
+    total += v; swaps++;
+    out.push({ to, data: st.data, value: v, approve: false });
+  }
+  if (!swaps || total !== (q.buy ? q.amount : 0n)) throw new Error('The swap route does not match your amount. Nothing was signed.');
+  if (Array.isArray(chain.relayTargets) && chain.relayTargets.length) {
+    const ok = chain.relayTargets.map(a => E.getAddress(a));
+    for (const s2 of out) if (!s2.approve && !ok.includes(s2.to)) throw new Error('The swap route uses a contract this page does not know. Nothing was signed.');
+  }
+  return out;
+}
+
 async function setupSwap() {
   const box = $('#w-xform');
+  if (info.relaySwap && chain.mainnet) return setupRelaySwap();
   if (!swapAddr) { box.hidden = true; return; }
   if (!sw) {
     const c = new E.Contract(swapAddr, SWAP_ABI, provider);
@@ -585,6 +652,7 @@ async function getQuote() {
   let amount;
   try { amount = E.parseUnits($('#w-xamt').value.trim().replace(',', '.'), buy ? 18 : tok.decimals); } catch { return null; }
   if (amount <= 0n) return null;
+  if (sw.relay) { quote = await relayQuote(buy, tok, amount); return quote; }
   const feeIn = buy ? amount * sw.bps / 10000n : 0n;
   const amountIn = amount - feeIn;
   let best = null;
@@ -603,6 +671,7 @@ async function getQuote() {
 function showQuote(q) {
   const el = $('#w-quote');
   if (!q) { el.textContent = $('#w-xamt').value.trim() ? 'No price found for this pair right now.' : ''; return; }
+  if (q.relay) { el.textContent = `You get about ${fmt(q.get, q.buy ? q.tok.decimals : 18)} ${q.buy ? q.tok.symbol : 'ETH'}. QSHIELD fee ${(Number(q.feeBps) / 100).toString()}%, already included.`; return; }
   el.textContent = `You get about ${fmt(q.get, q.buy ? q.tok.decimals : 18)} ${q.buy ? q.tok.symbol : 'ETH'}. QSHIELD fee ${fmt(q.fee)} ETH.`;
 }
 function askQuote() { clearTimeout(qTimer); xLabels(); qTimer = setTimeout(() => getQuote().then(showQuote).catch(() => showQuote(null)), 350); }
@@ -615,6 +684,7 @@ $('#w-xform').addEventListener('submit', e => { e.preventDefault(); busy(e.submi
   if (!(rec.tokens || []).length) throw new Error('Add a token to your list first.');
   const q = await getQuote(); showQuote(q);
   if (!q) throw new Error('Enter an amount, or pick a pair that has a price.');
+  if (q.relay) return relaySwap(q);
   const relayFee = BigInt(info.fee || 0);
   const ethBal = await provider.getBalance(rec.wallet);
   const tc = new E.Contract(q.tok.addr, ERC20_ABI, provider);
@@ -642,6 +712,59 @@ $('#w-xform').addEventListener('submit', e => { e.preventDefault(); busy(e.submi
   else if (r.outcome === 'skip') msg(`Nothing was swapped because ${r.why}. ${KEY_NOTE}`, 'err');
   else msg(`The swap did not go through, most likely because the price moved. ${KEY_NOTE}`, 'err');
 }); });
+
+async function relaySwap(q) {
+  if (q.buy) capCheck(q.amount);
+  else if (q.get > 0n) capCheck(q.get);
+  const steps = checkRelaySteps(q);
+  const relayFee = BigInt(info.fee || 0);
+  const ethBal = await provider.getBalance(rec.wallet);
+  if (q.buy) { if (q.amount + relayFee * BigInt(steps.length) > ethBal) throw new Error(`The wallet only holds ${fmt(ethBal)} ETH.`); }
+  else {
+    const tb = await new E.Contract(q.tok.addr, ERC20_ABI, provider).balanceOf(rec.wallet);
+    if (q.amount > tb) throw new Error(`The wallet only holds ${fmt(tb, q.tok.decimals)} ${q.tok.symbol}.`);
+    if (relayFee * BigInt(steps.length) > ethBal) throw new Error('The wallet needs a little ETH for the network fee.');
+  }
+  await ensureUnlocked($('#w-xpw'));
+  const pay = `${fmt(q.amount, q.buy ? 18 : q.tok.decimals)} ${q.buy ? 'ETH' : q.tok.symbol}`;
+  const getTxt = `${fmt(q.get, q.buy ? q.tok.decimals : 18)} ${q.buy ? q.tok.symbol : 'ETH'}`;
+  for (let i = 0; i < steps.length; i++) {
+    const st = steps[i], tag = steps.length > 1 ? `Step ${i + 1} of ${steps.length}. ` : '';
+    msg(tag + (st.approve ? `Allowing the swap to take exactly ${pay}...` : 'Signing the swap...'));
+    const p = await signOp({ kind: 3, to: st.to, amount: st.value, data: st.data, label: st.approve ? `allow ${q.tok.symbol} for swaps` : `${pay} for about ${getTxt}`, what: st.approve ? 'approval' : 'swap' });
+    if (!st.approve) { $('#w-xamt').value = ''; $('#w-quote').textContent = ''; }
+    const r = await deliver(p);
+    if (r.outcome !== 'ok') {
+      if (st.approve) throw new Error(`The approval did not go through${r.why ? ' because ' + r.why : ''}. ${KEY_NOTE}`);
+      if (r.outcome === 'skip') return msg(`Nothing was swapped because ${r.why}. ${KEY_NOTE}`, 'err');
+      return msg(`The swap did not go through, most likely because the price moved. ${KEY_NOTE}`, 'err');
+    }
+    if (st.approve) await sleep(2700);
+  }
+  msg(`Done. Swapped ${pay} for about ${getTxt}.`, 'ok');
+}
+
+/* ---------- network ---------- */
+function netMainUI() {
+  const bar = document.querySelector('.tn-bar'); if (bar) { bar.textContent = 'Mainnet beta. Not audited. Keep small amounts.'; bar.classList.add('tn-main'); }
+  const b = $('#w-beta'); if (b) { b.hidden = false; $('#w-cap').textContent = fmt(maxValue); }
+  const it = $('#w-intro'); if (it) it.textContent = 'About one minute. This is the mainnet beta with real money. Keep small amounts. Nothing to install.';
+}
+(function netSwitch() {
+  const box = $('#w-netsw'); if (!box) return;
+  if (!CFG.nets || !CFG.nets.main) return;
+  box.hidden = false;
+  $$('button[data-net]', box).forEach(b => {
+    b.classList.toggle('on', b.dataset.net === CFG.net);
+    b.setAttribute('aria-pressed', b.dataset.net === CFG.net ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      if (b.dataset.net === CFG.net) return;
+      if (rec && chainId && getPending()) return msg('A signed action is still on its way. Wait until it arrived before you switch networks.', 'err');
+      try { localStorage.setItem('qs-net', b.dataset.net); } catch {}
+      const u = new URL(location.href); u.searchParams.set('net', b.dataset.net); location.href = u.toString();
+    });
+  });
+})();
 
 /* ---------- tools ---------- */
 $('#w-lock').addEventListener('click', () => { lock(); msg('Keys locked.'); });
@@ -849,6 +972,7 @@ async function onRequest(r) {
     const code = await provider.getCode(to);
     if (code === '0x' && data !== '0x') return fail(-32602, 'That address is not a contract.');
     const bal = await provider.getBalance(rec.wallet), fee = BigInt(info.fee || 0);
+    if (maxValue > 0n && value > maxValue) return fail(-32000, `During the beta one action can move at most ${fmt(maxValue)} ETH.`);
     if (value + fee > bal) return fail(-32000, `The wallet only holds ${fmt(bal)} ETH.`);
     const d = await describeTx(to, value, data);
     plan = { title: 'Approve this transaction?', ...d,

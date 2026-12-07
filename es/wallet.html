@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: mediastream:; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app wss://relay.walletconnect.org wss://relay.walletconnect.com https://verify.walletconnect.org https://verify.walletconnect.com https://rpc.walletconnect.org https://pulse.walletconnect.org; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: mediastream:; manifest-src 'self'; connect-src 'self' https://qshld-api-production.up.railway.app https://qshld-api-mainnet-production.up.railway.app wss://relay.walletconnect.org wss://relay.walletconnect.com https://verify.walletconnect.org https://verify.walletconnect.com https://rpc.walletconnect.org https://pulse.walletconnect.org; frame-src https://verify.walletconnect.org https://verify.walletconnect.com; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="no-referrer" name="referrer"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>QSHIELD Wallet | Wallet cripto resistente a la computación cuántica con claves de un solo uso</title>
@@ -82,8 +82,10 @@
 <div aria-hidden="true" class="aurora"><i></i><i></i><i></i></div>
 <div class="sec-head">
 <h2 class="h-lg rv">Abre tu wallet</h2>
-<p class="rv">Alrededor de un minuto. Funciona en una red de prueba, así que todo es dinero de juego. Nada que instalar.</p>
+<p class="rv" id="w-intro">Alrededor de un minuto. Funciona en una red de prueba, así que todo es dinero de juego. Nada que instalar.</p>
 </div>
+<div aria-label="Red" class="wnetsw" hidden="" id="w-netsw" role="group"><button data-net="test" type="button">Testnet</button><button data-net="main" type="button">Mainnet beta</button></div>
+<div class="wbeta" hidden="" id="w-beta"><b>Mainnet beta. Dinero real.</b> Los contratos aún no están auditados. Usa solo cantidades pequeñas. Una acción puede mover como máximo <span id="w-cap">0.05</span> ETH.</div>
 <div class="vapp rv" id="wapp">
 <ol class="vsteps-bar" id="w-bar">
 <li data-s="1"><b>1</b><span>Claves</span></li>
@@ -167,7 +169,7 @@
 </div>
 <form autocomplete="off" class="vbox wswap" hidden="" id="w-xform" novalidate="">
 <h4>Intercambiar</h4>
-<p>Intercambia ETH por tokens, firmado con una clave de un solo uso como todo lo demás. Comisión de QSHIELD: <b id="w-xfee">0.5</b> % del lado en ETH. En testnet funciona con un exchange de prueba y dinero de juego.</p>
+<p>Intercambia ETH por tokens, firmado con una clave de un solo uso como todo lo demás. Comisión de QSHIELD: <b id="w-xfee">0.5</b> %. <span id="w-xnote-test">En testnet funciona con un exchange de prueba y dinero de juego.</span><span hidden="" id="w-xnote-main">Los precios y las rutas vienen de Relay, a través de los exchanges de Robinhood Chain. Añade cualquier token por su dirección para intercambiarlo.</span></p>
 <div class="wswap-row">
 <label class="vf"><span>Quiero</span><select id="w-xdir"><option value="buy">Comprar un token con ETH</option><option value="sell">Vender un token por ETH</option></select></label>
 <label class="vf"><span>Token</span><select id="w-xtoken"></select></label>

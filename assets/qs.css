@@ -504,3 +504,16 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;backgr
 .nav-links .lang a.on,.nav-sheet .lang a.on{color:var(--gold)}
 .nav-sheet .lang{display:flex;gap:6px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line-2)}
 .nav-sheet .lang a{flex:1;text-align:center}
+
+/* official contract address */
+.ca-bar{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;margin:22px 0 0;padding:16px 18px;border:1px solid rgba(243,209,156,.28);border-radius:14px;background:rgba(10,12,18,.72);backdrop-filter:blur(8px);max-width:760px}
+.ca-lbl{grid-column:1/-1;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#f3d19c;font-weight:700}
+.ca-addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;color:#f4f6fa;word-break:break-all;user-select:all}
+.ca-act{display:flex;gap:8px;flex-wrap:wrap}
+.ca-copy,.ca-trade{font:inherit;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ca-copy{background:#f3d19c;color:#141008;border:0}
+.ca-copy.ok{background:#5cf2b5}
+.ca-trade{border:1px solid rgba(243,209,156,.5);color:#f3d19c;background:transparent}
+.ca-trade:hover{background:rgba(243,209,156,.1)}
+.ca-warn{grid-column:1/-1;font-size:.8rem;color:#a7b0c0}
+@media (max-width:640px){.ca-bar{grid-template-columns:1fr;padding:14px}.ca-addr{font-size:.68rem;letter-spacing:-.01em}}

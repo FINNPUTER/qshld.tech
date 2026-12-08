@@ -49,7 +49,7 @@
 <link as="image" href="/media/hero.jpg" rel="preload"/>
 <link href="/assets/qs.css" rel="stylesheet"/>
 <link href="/assets/vault.css" rel="stylesheet"/>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "QSHIELD", "url": "https://qshld.tech/", "logo": "https://qshld.tech/icon-512.png", "sameAs": ["https://x.com/qshld"], "inLanguage": "de"}, {"@context": "https://schema.org", "@type": "WebSite", "name": "QSHIELD", "url": "https://qshld.tech/", "inLanguage": "de"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "QSHIELD", "url": "https://qshld.tech/", "description": "Free, read only scanner that checks if a crypto wallet's public key is exposed to future quantum computers, plus a quantum-resistant wallet and vault that sign with one-time hash keys. The scanner supports Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon. Wallet and vault run on Robinhood Chain testnet.", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-qshld.jpg", "inLanguage": "de"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "QSHIELD", "url": "https://qshld.tech/", "logo": "https://qshld.tech/icon-512.png", "sameAs": ["https://x.com/qshld"], "inLanguage": "de"}, {"@context": "https://schema.org", "@type": "WebSite", "name": "QSHIELD", "url": "https://qshld.tech/", "inLanguage": "de"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "QSHIELD", "url": "https://qshld.tech/", "description": "Free, read only scanner that checks if a crypto wallet's public key is exposed to future quantum computers, plus a quantum-resistant wallet and vault that sign with one-time hash keys. The scanner supports Bitcoin, Ethereum, Solana, Base, Arbitrum, Polygon and Robinhood Chain. Wallet and vault run on Robinhood Chain testnet.", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://qshld.tech/og-qshld.jpg", "inLanguage": "de"}]</script>
 </head>
 <body>
 <div aria-hidden="true" class="intro" id="intro"><div class="intro-in"><img alt="" src="/assets/logo-128.png"/><div class="intro-line"><i></i></div></div></div>
@@ -91,6 +91,7 @@
 <button aria-checked="false" class="chip" data-chain="base" role="radio" type="button">Base</button>
 <button aria-checked="false" class="chip" data-chain="arb" role="radio" type="button">Arbitrum</button>
 <button aria-checked="false" class="chip" data-chain="poly" role="radio" type="button">Polygon</button>
+<button aria-checked="false" class="chip" data-chain="rh" role="radio" type="button">Robinhood Chain</button>
 </div>
 <div class="scan-row">
 <label class="sr" for="addr">Wallet-Adresse</label>
@@ -289,7 +290,7 @@
 <div class="tiers">
 <div class="tier rv"><div class="t-top"><h3>Scout</h3><span class="tag">Kommt</span></div><div class="t-amt"><b class="count" data-to="100">0</b>$QSHLD gehalten</div><ul><li>Telegram-Alarme für bis zu 5 Wallets</li><li>Vollständige Bitcoin-Wallet-Scans</li><li>Wöchentlicher Q-Day-Überblick</li></ul></div>
 <div class="tier main rv" style="--d:.1s"><div class="t-top"><h3>Sentinel</h3><span class="tag">Kommt</span></div><div class="t-amt"><b class="count" data-to="1000">0</b>$QSHLD gehalten</div><ul><li>Telegram-Alarme für bis zu 25 Wallets</li><li>Umzugs-Checkliste für deinen Wallet-Typ</li><li>Vorrangige Prüfungen alle paar Minuten</li></ul></div>
-<div class="tier rv" style="--d:.2s"><div class="t-top"><h3>Fortress</h3><span class="tag">Kommt</span></div><div class="t-amt"><b class="count" data-to="10000">0</b>$QSHLD gehalten</div><ul><li>Überwachung auf allen sechs Blockchains</li><li>Früher Zugang zu Vault-Integrationen</li><li>Mitbestimmung bei den Bereitschaftswerten</li></ul></div>
+<div class="tier rv" style="--d:.2s"><div class="t-top"><h3>Fortress</h3><span class="tag">Kommt</span></div><div class="t-amt"><b class="count" data-to="10000">0</b>$QSHLD gehalten</div><ul><li>Überwachung auf allen sieben Blockchains</li><li>Früher Zugang zu Vault-Integrationen</li><li>Mitbestimmung bei den Bereitschaftswerten</li></ul></div>
 </div>
 <p class="burn rv"><b>Deflationär gebaut.</b> Wallet-Berichte und API-Aufrufe werden in $QSHLD bezahlt und on-chain verbrannt, sobald sie live sind.</p>
 </div>
@@ -297,7 +298,7 @@
 <section class="sec" id="roadmap">
 <div class="sec-head"><h2 class="h-lg split" data-split="">Das Testnet ist das Aufwärmen</h2><p class="rv">Das läuft heute schon, und da geht es hin. Das Mainnet ist das Hauptereignis.</p></div>
 <div class="tl">
-<div class="tl-step live rv"><i></i><span class="tl-tag">Live</span><h3>Scanner und Alarme</h3><p>Prüfungen auf sechs Blockchains, vollständige Bitcoin-Wallet-Scans und ein Telegram-Bot, der dich anpingt, wenn eine Wallet offenliegt.</p></div>
+<div class="tl-step live rv"><i></i><span class="tl-tag">Live</span><h3>Scanner und Alarme</h3><p>Prüfungen auf sieben Blockchains, vollständige Bitcoin-Wallet-Scans und ein Telegram-Bot, der dich anpingt, wenn eine Wallet offenliegt.</p></div>
 <div class="tl-step live rv" style="--d:.08s"><i></i><span class="tl-tag">Live</span><h3>Vault im Testnet</h3><p>Der hash-gesicherte QSHIELD Vault im Testnet der Robinhood Chain. Offen für alle, kostenlos zum Ausprobieren.</p></div>
 <div class="tl-step live rv" style="--d:.16s"><i></i><span class="tl-tag">Live</span><h3>Wallet im Testnet</h3><p>Die QSHIELD Wallet: senden, empfangen und tauschen mit Einmal-Schlüsseln aus Hashes, ohne Erweiterung, das Gas übernehmen wir. Kostenlos im Testnet der Robinhood Chain.</p></div>
 <div class="tl-step next rv" style="--d:.24s"><i></i><span class="tl-tag">Als Nächstes</span><h3>Mainnet</h3><p>Sobald der Testnet-Lauf gehalten hat, gehen Vault und Wallet ins Mainnet.</p></div>

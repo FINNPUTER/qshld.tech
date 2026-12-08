@@ -2,7 +2,7 @@
 
 > QSHIELD protects crypto holders from future quantum computers. It has three parts: a free scanner that shows whether a wallet's public key is already exposed on-chain, a quantum-resistant wallet for daily use, and a quantum-resistant vault for savings. Wallet and vault sign with hash-based one-time keys (Winternitz signatures) instead of elliptic curve keys.
 
-Status: the scanner is live for Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon. Wallet and vault run on Robinhood Chain testnet with play money. They are not audited yet and hold no real funds. Mainnet follows once the testnet run has held up. QSHIELD does not claim to be "quantum proof". The correct terms are quantum-resistant and hash-based.
+Status: the scanner is live for Bitcoin, Ethereum, Solana, Base, Arbitrum, Polygon and Robinhood Chain. Wallet and vault run on Robinhood Chain testnet with play money. They are not audited yet and hold no real funds. Mainnet follows once the testnet run has held up. QSHIELD does not claim to be "quantum proof". The correct terms are quantum-resistant and hash-based.
 
 ## Pages
 

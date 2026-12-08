@@ -69,7 +69,7 @@
       <p class="lead">QSHIELD checks whether a wallet's public key is already visible on-chain. A future quantum computer running Shor's algorithm could turn a visible public key back into the private key. The scan tells you where each address stands today and what you can do about it.</p>
       <div class="cards">
         <div class="card"><b>Read only</b><span>Paste an address. No wallet connect, no signatures, no seed phrase. Ever.</span></div>
-        <div class="card"><b>Six chains</b><span>Bitcoin, Ethereum, Solana, Base, Arbitrum and Polygon.</span></div>
+        <div class="card"><b>Seven chains</b><span>Bitcoin, Ethereum, Solana, Base, Arbitrum, Polygon and Robinhood Chain.</span></div>
         <div class="card"><b>Free</b><span>The basic scan is free and stays free.</span></div>
       </div>
     </section>
@@ -138,7 +138,7 @@
         <div class="tr"><span>Bitcoin P2SH (3...)</span><span>Hidden behind a hash</span><span>Exposed</span></div>
         <div class="tr"><span>Bitcoin SegWit (bc1q...)</span><span>Hidden behind a hash</span><span>Exposed</span></div>
         <div class="tr"><span>Bitcoin Taproot (bc1p...)</span><span>Exposed by design</span><span>Exposed</span></div>
-        <div class="tr"><span>Ethereum, Base, Arbitrum, Polygon (0x...)</span><span>Hidden behind a hash</span><span>Exposed</span></div>
+        <div class="tr"><span>Ethereum, Base, Arbitrum, Polygon, Robinhood Chain (0x...)</span><span>Hidden behind a hash</span><span>Exposed</span></div>
         <div class="tr"><span>Solana wallet</span><span>Exposed by design</span><span>Exposed</span></div>
       </div>
     </section>
@@ -186,7 +186,7 @@
       <div class="table">
         <div class="tr th"><span>Command</span><span>What it does</span></div>
         <div class="tr"><span><code>/scan address</code></span><span>Checks one address right away</span></div>
-        <div class="tr"><span><code>/watch address</code></span><span>Starts watching. For Base, Arbitrum or Polygon add the chain: <code>/watch 0x… base</code></span></div>
+        <div class="tr"><span><code>/watch address</code></span><span>Starts watching. For Base, Arbitrum, Polygon or Robinhood Chain add the chain: <code>/watch 0x… base</code> or <code>/watch 0x… robinhood</code></span></div>
         <div class="tr"><span><code>/list</code></span><span>Shows your watched wallets</span></div>
         <div class="tr"><span><code>/unwatch 1</code></span><span>Stops watching wallet number 1 from the list</span></div>
         <div class="tr"><span><code>/wallet zpub…</code></span><span>Full Bitcoin wallet scan inside Telegram</span></div>

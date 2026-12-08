@@ -165,7 +165,7 @@ onScroll();
 const form = $('#scanner'), input = $('#addr'), btn = $('button[type=submit]', form);
 const wrap = $('#report-wrap'), report = $('#report');
 let chain = 'btc';
-const NAMES = { btc: 'Bitcoin', eth: 'Ethereum', sol: 'Solana', base: 'Base', arb: 'Arbitrum', poly: 'Polygon' };
+const NAMES = { btc: 'Bitcoin', eth: 'Ethereum', sol: 'Solana', base: 'Base', arb: 'Arbitrum', poly: 'Polygon', rh: 'Robinhood Chain' };
 const RX = { btc: /^(1|3|bc1)[a-zA-HJ-NP-Z0-9]{25,62}$/, sol: /^[1-9A-HJ-NP-Za-km-z]{32,44}$/, evm: /^0x[a-fA-F0-9]{40}$/ };
 const setTint = t => { hero.classList.remove('t-exposed', 't-protected', 't-scanning'); if (t) hero.classList.add('t-' + t); };
 
@@ -177,7 +177,7 @@ $$('.chip').forEach(c => c.addEventListener('click', () => {
 input.addEventListener('input', () => {
   const v = input.value.trim(); let g = null;
   if (RX.btc.test(v)) g = 'btc';
-  else if (RX.evm.test(v) && !['eth', 'base', 'arb', 'poly'].includes(chain)) g = 'eth';
+  else if (RX.evm.test(v) && !['eth', 'base', 'arb', 'poly', 'rh'].includes(chain)) g = 'eth';
   else if (RX.sol.test(v) && !/^(1|3)/.test(v)) g = 'sol';
   if (g && g !== chain) $(`.chip[data-chain="${g}"]`).click();
   clearErr();

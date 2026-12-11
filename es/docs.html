@@ -210,8 +210,8 @@
 </div>
 </section>
 <section id="wallet">
-<h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
-<p>Una wallet para el día a día que firma con las mismas claves de un solo uso hechas de hashes que la bóveda. No necesita extensión de navegador. El secreto se guarda como archivo de copia cifrado y también se puede apuntar como 24 palabras de recuperación. Ábrela en <a href="/es/wallet">qshld.tech/wallet</a>. Solo testnet y aún sin auditar, no envíes fondos reales.</p>
+<h2>QSHIELD Wallet <span class="tag">Mainnet beta</span></h2>
+<p>Una wallet para el día a día que firma con las mismas claves hash de un solo uso que la bóveda. No necesita extensión del navegador. El secreto se guarda como archivo de respaldo cifrado y también puede anotarse como 24 palabras de recuperación. Ábrela en <a href="/es/wallet">qshld.tech/wallet</a>. Funciona en Robinhood Chain como mainnet beta y en testnet. Los contratos aún no están auditados, así que en mainnet una acción puede mover como máximo 0.05 ETH. Usa solo cantidades pequeñas.</p>
 <h3>Cómo funciona</h3>
 <ul class="list">
 <li>Tu wallet es un pequeño contrato propio. Su dirección depende solo de tu primera clave, así que la app puede encontrarla de nuevo solo con el archivo de copia.</li>
@@ -219,12 +219,13 @@
 <li>Firmas en el navegador. El servidor de gas de QSHIELD envía la acción firmada y paga el gas. Puede entregarla o no entregarla. No puede cambiarla, y cualquier otro también puede entregarla.</li>
 <li>El contrato puede enviar ETH y tokens ERC-20, llamar a otros contratos y aplicar un límite diario por token.</li>
 <li>Los intercambios pasan por <code>QShieldSwap</code>, un pequeño contrato delante de un router al estilo de Uniswap V3. Un lado del intercambio siempre es ETH, y la comisión de QSHIELD se cobra del lado en ETH. Router, comisión y receptor de la comisión se fijan al desplegar y no se pueden cambiar. En testnet apunta a un exchange de prueba con un token de prueba.</li>
+<li>En mainnet los intercambios pasan por Relay. La página pide a Relay una ruta, revisa cada paso antes de firmar nada y firma cada paso como una llamada propia. Solo aprueba el token que vendes y nunca más que la cantidad, y el ETH que envía un paso tiene que coincidir con lo que compras. La comisión de QSHIELD es del 0.5 %.</li>
 </ul>
 <h3>Bueno saber</h3>
 <ul class="list">
 <li>La wallet tiene su propio archivo de copia. Una copia de la bóveda no abre una wallet y las dos nunca comparten una clave.</li>
 <li>Si una transferencia firmada aún no ha llegado, la app envía el mismo mensaje firmado otra vez y se niega a firmar uno nuevo con esa clave.</li>
-<li>En testnet pagamos nosotros el gas. Una acción firmada puede incluir una pequeña comisión en ETH para quien la entrega.</li>
+<li>En testnet pagamos nosotros el gas. En mainnet cada acción paga una comisión fija de 0.00002 ETH al servidor de gas y las wallets nuevas no reciben ETH inicial. Una acción firmada puede llevar una pequeña comisión en ETH para quien la entregue.</li>
 <li>El servidor de gas usa una clave normal para su propia cuenta de gas. Esa cuenta no tiene derechos sobre ninguna wallet.</li>
 </ul>
 <div class="table">
@@ -298,7 +299,7 @@ Content-Type: application/json
 <details><summary>¿Por qué toda wallet de Solana está expuesta?</summary><p>En Solana la dirección es la clave pública. No hay hash de por medio, así que la clave es visible desde que existe la dirección.</p></details>
 <details><summary>¿QSHIELD me pedirá alguna vez la frase semilla?</summary><p>Nunca. Quien te la pida está intentando robarte, use el nombre que use.</p></details>
 <details><summary>¿QSHIELD es una wallet?</summary><p>El escáner solo lee y explica. La QSHIELD Wallet y la QSHIELD Vault son apps aparte en este sitio. Sus claves se crean en tu navegador y nunca custodiamos tus fondos.</p></details>
-<details><summary>¿QSHIELD es a prueba de computación cuántica?</summary><p>Nadie puede prometer con honestidad algo "a prueba" de todo. La wallet y la bóveda son resistentes a la computación cuántica: firman con claves de un solo uso hechas de hashes (firmas Winternitz), la misma familia de firmas que el NIST estandarizó para la era postcuántica. Por ahora solo testnet.</p></details>
+<details><summary>¿QSHIELD es a prueba de computación cuántica?</summary><p>Nadie puede prometer "proof" con honestidad. La wallet y la bóveda son resistentes a la computación cuántica: firman con claves hash de un solo uso (firmas Winternitz), la misma familia de firmas que NIST estandarizó para la era poscuántica. La wallet funciona como mainnet beta en Robinhood Chain y la bóveda en testnet.</p></details>
 <details><summary>¿Cuándo es el Q-Day?</summary><p>Nadie lo sabe. Las estimaciones públicas van de 2029 a 2035. La cuenta atrás de nuestra web usa la más temprana, porque es la fecha con la que hay que planificar.</p></details>
 </section>
 <p class="legal-mini">QSHIELD es una herramienta informativa y no asesoramiento financiero. Los resultados se basan en datos públicos y en nuestros propios modelos. Los plazos de la computación cuántica son proyecciones y pueden cambiar.</p>

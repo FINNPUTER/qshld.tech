@@ -220,8 +220,8 @@
     </section>
 
     <section id="wallet">
-      <h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
-      <p>A wallet for daily use that signs with the same one-time hash keys as the vault. It needs no browser extension. The secret is kept as an encrypted backup file, and can also be written down as 24 recovery words. Open it at <a href="/wallet">qshld.tech/wallet</a>. Testnet only and not audited yet, do not send real funds.</p>
+      <h2>QSHIELD Wallet <span class="tag">Mainnet beta</span></h2>
+      <p>A wallet for daily use that signs with the same one-time hash keys as the vault. It needs no browser extension. The secret is kept as an encrypted backup file, and can also be written down as 24 recovery words. Open it at <a href="/wallet">qshld.tech/wallet</a>. It runs on Robinhood Chain as a mainnet beta and on testnet. The contracts are not audited yet, so on mainnet one action can move at most 0.05 ETH. Keep small amounts.</p>
       <h3>How it works</h3>
       <ul class="list">
         <li>Your wallet is its own small contract. Its address depends only on your first key, so the app can find it again from the backup file alone.</li>
@@ -229,12 +229,13 @@
         <li>You sign in the browser. The QSHIELD gas server submits the signed action and pays the gas. It can deliver the action or not deliver it. It cannot change it, and anyone else may deliver it too.</li>
         <li>The contract can send ETH and ERC-20 tokens, call other contracts and enforce a daily limit per token.</li>
         <li>Swaps go through <code>QShieldSwap</code>, a small contract in front of a Uniswap V3 style router. One side of a swap is always ETH, and the QSHIELD fee is taken from the ETH side. Router, fee and fee recipient are fixed at deployment and cannot be changed. On testnet it points at a test exchange with one test token.</li>
+        <li>On mainnet swaps go through Relay instead. The page asks Relay for a route, checks every step before it signs anything and signs each step as its own call. It only approves the token you sell and never more than the amount, and the ETH a step sends has to match what you buy. The QSHIELD fee is 0.5%.</li>
       </ul>
       <h3>Good to know</h3>
       <ul class="list">
         <li>The wallet has its own backup file. A vault backup does not open a wallet and the two never share a key.</li>
         <li>If a signed transfer has not arrived yet, the app sends the same signed message again and refuses to sign a new one with that key.</li>
-        <li>On testnet the gas is paid by us. A signed action can carry a small fee in ETH for whoever delivers it.</li>
+        <li>On testnet the gas is paid by us. On mainnet every action pays a fixed fee of 0.00002 ETH to the gas server, and new wallets get no starter ETH. A signed action can carry a small fee in ETH for whoever delivers it.</li>
         <li>The gas server uses a normal key for its own gas account. That account has no rights over any wallet.</li>
       </ul>
       <div class="table">
@@ -313,7 +314,7 @@ Content-Type: application/json
       <details><summary>Why is every Solana wallet exposed?</summary><p>On Solana the address is the public key. There is no hash in between, so the key is visible from the moment the address exists.</p></details>
       <details><summary>Does QSHIELD ever ask for my seed phrase?</summary><p>Never. Anyone who asks for it is trying to steal your funds, whatever name they use.</p></details>
       <details><summary>Is QSHIELD a wallet?</summary><p>The scanner only reads and explains. The QSHIELD Wallet and the QSHIELD Vault are separate apps on this site. Their keys are made in your browser and we never hold your funds.</p></details>
-      <details><summary>Is QSHIELD quantum proof?</summary><p>Nobody can honestly promise "proof". The wallet and the vault are quantum-resistant: they sign with hash-based one-time keys (Winternitz signatures), the same family of signatures that NIST standardized for the post-quantum era. Testnet only for now.</p></details>
+      <details><summary>Is QSHIELD quantum proof?</summary><p>Nobody can honestly promise "proof". The wallet and the vault are quantum-resistant: they sign with hash-based one-time keys (Winternitz signatures), the same family of signatures that NIST standardized for the post-quantum era. The wallet runs as a mainnet beta on Robinhood Chain, the vault on testnet.</p></details>
       <details><summary>When is Q-Day?</summary><p>Nobody knows. Public estimates range from 2029 to 2035. The countdown on our site uses the earliest one, because that is the date to plan for.</p></details>
     </section>
 

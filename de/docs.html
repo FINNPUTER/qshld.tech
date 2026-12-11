@@ -210,8 +210,8 @@
 </div>
 </section>
 <section id="wallet">
-<h2>QSHIELD Wallet <span class="tag">Testnet</span></h2>
-<p>Eine Wallet für den Alltag, die mit denselben Einmal-Schlüsseln aus Hashes signiert wie der Vault. Sie braucht keine Browser-Erweiterung. Das Geheimnis liegt in einer verschlüsselten Backup-Datei und lässt sich zusätzlich als 24 Wiederherstellungswörter aufschreiben. Öffne sie unter <a href="/de/wallet">qshld.tech/wallet</a>. Nur Testnet und noch nicht auditiert, sende kein echtes Geld.</p>
+<h2>QSHIELD Wallet <span class="tag">Mainnet-Beta</span></h2>
+<p>Eine Wallet für den Alltag, die mit denselben Einmal-Hash-Schlüsseln signiert wie der Vault. Sie braucht keine Browser-Erweiterung. Das Geheimnis liegt als verschlüsselte Backup-Datei vor und lässt sich auch als 24 Wiederherstellungswörter aufschreiben. Öffne sie unter <a href="/de/wallet">qshld.tech/wallet</a>. Sie läuft auf Robinhood Chain als Mainnet-Beta und im Testnet. Die Verträge sind noch nicht geprüft, deshalb kann im Mainnet eine Aktion höchstens 0.05 ETH bewegen. Nur kleine Beträge.</p>
 <h3>So funktioniert es</h3>
 <ul class="list">
 <li>Deine Wallet ist ein eigener kleiner Vertrag. Ihre Adresse hängt nur von deinem ersten Schlüssel ab, die App findet sie also allein aus der Backup-Datei wieder.</li>
@@ -219,12 +219,13 @@
 <li>Du signierst im Browser. Der QSHIELD-Gas-Server reicht die signierte Aktion ein und zahlt das Gas. Er kann sie ausliefern oder nicht ausliefern. Ändern kann er sie nicht, und jeder andere darf sie ebenfalls ausliefern.</li>
 <li>Der Vertrag kann ETH und ERC-20-Token senden, andere Verträge aufrufen und pro Token ein Tageslimit durchsetzen.</li>
 <li>Getauscht wird über <code>QShieldSwap</code>, einen kleinen Vertrag vor einem Router im Stil von Uniswap V3. Eine Seite eines Tauschs ist immer ETH, und die QSHIELD-Gebühr wird von der ETH-Seite genommen. Router, Gebühr und Gebührenempfänger stehen beim Deployment fest und lassen sich nicht ändern. Im Testnet zeigt er auf eine Test-Börse mit einem Test-Token.</li>
+<li>Im Mainnet laufen Tausche stattdessen über Relay. Die Seite fragt Relay nach einem Weg, prüft jeden Schritt, bevor sie etwas signiert, und signiert jeden Schritt als eigenen Aufruf. Sie gibt nur den Token frei, den du verkaufst, und nie mehr als den Betrag, und das ETH, das ein Schritt sendet, muss zu deinem Kauf passen. Die QSHIELD-Gebühr beträgt 0.5 %.</li>
 </ul>
 <h3>Gut zu wissen</h3>
 <ul class="list">
 <li>Die Wallet hat ihre eigene Backup-Datei. Ein Vault-Backup öffnet keine Wallet, und die beiden teilen sich nie einen Schlüssel.</li>
 <li>Ist eine signierte Überweisung noch nicht angekommen, sendet die App dieselbe signierte Nachricht nochmal und weigert sich, mit diesem Schlüssel etwas Neues zu signieren.</li>
-<li>Im Testnet zahlen wir das Gas. Eine signierte Aktion kann eine kleine Gebühr in ETH für den Auslieferer enthalten.</li>
+<li>Im Testnet zahlen wir das Gas. Im Mainnet zahlt jede Aktion eine feste Gebühr von 0.00002 ETH an den Gas-Server, und neue Wallets bekommen kein Start-ETH. Eine signierte Aktion kann eine kleine Gebühr in ETH für den tragen, der sie zustellt.</li>
 <li>Der Gas-Server nutzt für sein eigenes Gas-Konto einen normalen Schlüssel. Dieses Konto hat keine Rechte über irgendeine Wallet.</li>
 </ul>
 <div class="table">
@@ -298,7 +299,7 @@ Content-Type: application/json
 <details><summary>Warum liegt jede Solana-Wallet offen?</summary><p>Bei Solana ist die Adresse der öffentliche Schlüssel. Dazwischen gibt es keinen Hash, der Schlüssel ist also sichtbar, sobald die Adresse existiert.</p></details>
 <details><summary>Fragt QSHIELD jemals nach meiner Seed-Phrase?</summary><p>Niemals. Wer danach fragt, will dir dein Geld stehlen, egal unter welchem Namen.</p></details>
 <details><summary>Ist QSHIELD eine Wallet?</summary><p>Der Scanner liest nur und erklärt. Die QSHIELD Wallet und der QSHIELD Vault sind eigene Apps auf dieser Seite. Ihre Schlüssel entstehen in deinem Browser und wir verwahren nie dein Guthaben.</p></details>
-<details><summary>Ist QSHIELD quantensicher?</summary><p>Niemand kann ehrlich "absolut sicher" versprechen. Wallet und Vault sind quantenresistent: Sie signieren mit Einmal-Schlüsseln aus Hashes (Winternitz-Signaturen), derselben Familie von Signaturen, die das NIST für die Post-Quanten-Zeit standardisiert hat. Vorerst nur im Testnet.</p></details>
+<details><summary>Ist QSHIELD quantensicher?</summary><p>Niemand kann ehrlich "proof" versprechen. Wallet und Vault sind quantenresistent: Sie signieren mit hashbasierten Einmal-Schlüsseln (Winternitz-Signaturen), derselben Familie von Signaturen, die NIST für die Post-Quanten-Zeit standardisiert hat. Die Wallet läuft als Mainnet-Beta auf Robinhood Chain, der Vault im Testnet.</p></details>
 <details><summary>Wann ist der Q-Day?</summary><p>Das weiß niemand. Öffentliche Schätzungen reichen von 2029 bis 2035. Der Countdown auf unserer Seite nutzt die früheste, denn mit diesem Datum solltest du planen.</p></details>
 </section>
 <p class="legal-mini">QSHIELD ist ein Informationswerkzeug und keine Finanzberatung. Die Ergebnisse beruhen auf öffentlichen Daten und unseren eigenen Modellen. Zeitpläne zur Quantentechnik sind Prognosen und können sich ändern.</p>

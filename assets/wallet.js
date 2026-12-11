@@ -382,19 +382,36 @@ $('#w-tokens').addEventListener('click', e => {
   const b = e.target.closest('[data-rm]'); if (!b) return;
   rec.tokens.splice(+b.dataset.rm, 1); save(); renderAssets();
 });
-$('#w-tform').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => {
-  const a = $('#w-taddr').value.trim();
+// Adds a token by its contract address. Used by the token list and by the swap box.
+async function addTokenAddr(a) {
+  a = (a || '').trim();
   if (!E.isAddress(a)) throw new Error('That is not a valid token address.');
   const addr = E.getAddress(a);
-  if ((rec.tokens || []).some(t => t.addr === addr)) throw new Error('That token is already in your list.');
+  const have = (rec.tokens || []).find(t => t.addr === addr);
+  if (have) return { tok: have, existed: true };
   if ((rec.tokens || []).length >= 20) throw new Error('The list holds up to 20 tokens.');
   const c = new E.Contract(addr, ERC20_ABI, provider);
   let symbol, decimals, bal;
   try { [symbol, decimals, bal] = await Promise.all([c.symbol(), c.decimals(), c.balanceOf(rec.wallet)]); }
   catch { throw new Error('No token found at that address on this network.'); }
-  rec.tokens = [...(rec.tokens || []), { addr, symbol: tokenName(symbol), decimals: Number(decimals), bal: bal.toString() }]; save();
-  $('#w-taddr').value = ''; renderAssets(); msg(`${symbol} added.`, 'ok');
+  const tok = { addr, symbol: tokenName(symbol), decimals: Number(decimals), bal: bal.toString() };
+  rec.tokens = [...(rec.tokens || []), tok]; save(); renderAssets();
+  return { tok, existed: false };
+}
+$('#w-tform').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter, async () => {
+  const r = await addTokenAddr($('#w-taddr').value);
+  if (r.existed) throw new Error('That token is already in your list.');
+  $('#w-taddr').value = ''; msg(`${r.tok.symbol} added.`, 'ok');
 }); });
+// Swap box: paste any token's contract address and it is picked right away.
+function xAddToken(btn) { busy(btn, async () => {
+  const r = await addTokenAddr($('#w-xaddr').value);
+  $('#w-xtoken').value = r.tok.addr; $('#w-xaddr').value = '';
+  msg(`${r.tok.symbol} picked. Anyone can make a token with any name, so check the address.`, 'ok');
+  askQuote();
+}); }
+$('#w-xaddbtn').addEventListener('click', e => xAddToken(e.currentTarget));
+$('#w-xaddr').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); xAddToken($('#w-xaddbtn')); } });
 
 function copy(btn) { navigator.clipboard?.writeText(rec.wallet).then(() => { const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = t), 1400); }).catch(() => {}); }
 $('#w-copy').addEventListener('click', e => copy(e.currentTarget));
@@ -578,6 +595,7 @@ async function setupRelaySwap() {
   sw = { relay: true, bps: BigInt(info.swapFeeBps || 0) };
   $('#w-xfee').textContent = (Number(sw.bps) / 100).toString();
   $('#w-xnote-test').hidden = true; $('#w-xnote-main').hidden = false;
+  $('#w-xadd').hidden = false;
   box.hidden = false; xLabels();
 }
 async function relayQuote(buy, tok, amount) {

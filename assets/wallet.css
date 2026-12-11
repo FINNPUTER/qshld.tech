@@ -97,3 +97,5 @@ body.wmodal-open{overflow:hidden}
 .wbeta{max-width:720px;margin:0 auto 18px;padding:14px 18px;border:1px solid rgba(255,120,100,.45);border-radius:14px;background:rgba(60,18,14,.55);color:#f2d6cf;font-size:.92rem;line-height:1.5;text-align:center}
 .wbeta b{color:#ffb4a6}
 .tn-bar.tn-main{background:linear-gradient(90deg,#d9826e,#f0b49a);color:#1a0c08}
+
+.wxadd{margin:10px 0 2px}

@@ -169,12 +169,13 @@
 </div>
 <form autocomplete="off" class="vbox wswap" hidden="" id="w-xform" novalidate="">
 <h4>Tauschen</h4>
-<p>Tausche ETH gegen Token, signiert mit einem Einmal-Schlüssel wie alles andere. QSHIELD-Gebühr: <b id="w-xfee">0.5</b> %. <span id="w-xnote-test">Im Testnet läuft das über eine Test-Börse mit Spielgeld.</span><span hidden="" id="w-xnote-main">Preise und Wege kommen von Relay, über die Börsen auf Robinhood Chain. Füge jeden Token über seine Adresse hinzu, um ihn zu tauschen.</span></p>
+<p>Tausche ETH gegen Token, signiert mit einem Einmal-Schlüssel wie alles andere. QSHIELD-Gebühr: <b id="w-xfee">0.5</b> %. <span id="w-xnote-test">Im Testnet läuft das über eine Test-Börse mit Spielgeld.</span><span hidden="" id="w-xnote-main">Preise und Wege kommen von Relay, über die Börsen auf Robinhood Chain. Füge unten die Vertragsadresse eines beliebigen Tokens ein, um ihn zu tauschen.</span></p>
 <div class="wswap-row">
 <label class="vf"><span>Ich möchte</span><select id="w-xdir"><option value="buy">Token mit ETH kaufen</option><option value="sell">Token gegen ETH verkaufen</option></select></label>
 <label class="vf"><span>Token</span><select id="w-xtoken"></select></label>
 <label class="vf"><span id="w-xamt-label">Du zahlst, in ETH</span><input id="w-xamt" inputmode="decimal" placeholder="0.01" type="text"/></label>
 </div>
+<div class="wadd wxadd" hidden="" id="w-xadd"><input aria-label="Vertragsadresse des Tokens" id="w-xaddr" placeholder="Jeder Token auf Robinhood Chain: Vertragsadresse einfügen 0x..." spellcheck="false" type="text"/><button class="vmini" id="w-xaddbtn" type="button">Token nehmen</button></div>
 <p aria-live="polite" class="vnote wquote" id="w-quote" role="status"></p>
 <label class="vf wpw"><span>Backup-Passwort (entsperrt deine Schlüssel für 15 Minuten)</span><input autocomplete="current-password" id="w-xpw" type="password"/></label>
 <button class="btn btn-gold" type="submit">Signieren und tauschen</button>

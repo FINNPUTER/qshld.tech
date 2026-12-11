@@ -100,6 +100,7 @@ const E = [
 ['That is not a valid token address.', 'Das ist keine gültige Token-Adresse.', 'Esa no es una dirección de token válida.'], ['That token is already in your list.', 'Dieser Token ist schon in deiner Liste.', 'Ese token ya está en tu lista.'],
 ['The list holds up to 20 tokens.', 'Die Liste fasst bis zu 20 Token.', 'La lista admite hasta 20 tokens.'], ['No token found at that address on this network.', 'Unter dieser Adresse gibt es in diesem Netzwerk keinen Token.', 'No hay ningún token en esa dirección en esta red.'],
 ['{} added.', '{} hinzugefügt.', '{} añadido.'],
+['{} picked. Anyone can make a token with any name, so check the address.', '{} ausgewählt. Jeder kann einen Token mit jedem Namen erstellen, prüfe also die Adresse.', '{} elegido. Cualquiera puede crear un token con cualquier nombre, así que comprueba la dirección.'],
 ['Address copied. Paste it at the faucet and press Send tokens.', 'Adresse kopiert. Füge sie beim Faucet ein und tippe auf Send tokens.', 'Dirección copiada. Pégala en el faucet y pulsa Send tokens.'],
 ['Copy your address first, the faucet asks for it.', 'Kopiere zuerst deine Adresse, der Faucet fragt danach.', 'Copia primero tu dirección, el faucet te la pedirá.'],
 ['Token transfer to {}', 'Token-Überweisung an {}', 'Transferencia de token a {}'], ['Bought tokens with {} ETH', 'Token für {} ETH gekauft', 'Tokens comprados con {} ETH'], ['Sold tokens for ETH', 'Token gegen ETH verkauft', 'Tokens vendidos por ETH'],

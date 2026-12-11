@@ -187,12 +187,13 @@
 
       <form class="vbox wswap" id="w-xform" autocomplete="off" novalidate hidden>
         <h4>Swap</h4>
-        <p>Trade ETH against tokens, signed with a one-time key like everything else. QSHIELD fee: <b id="w-xfee">0.5</b>%. <span id="w-xnote-test">On testnet this runs against a test exchange with play money.</span><span id="w-xnote-main" hidden>Prices and routes come from Relay, across the exchanges on Robinhood Chain. Add any token by its address to swap it.</span></p>
+        <p>Trade ETH against tokens, signed with a one-time key like everything else. QSHIELD fee: <b id="w-xfee">0.5</b>%. <span id="w-xnote-test">On testnet this runs against a test exchange with play money.</span><span id="w-xnote-main" hidden>Prices and routes come from Relay, across the exchanges on Robinhood Chain. Paste any token contract address below to swap it.</span></p>
         <div class="wswap-row">
           <label class="vf"><span>I want to</span><select id="w-xdir"><option value="buy">Buy a token with ETH</option><option value="sell">Sell a token for ETH</option></select></label>
           <label class="vf"><span>Token</span><select id="w-xtoken"></select></label>
           <label class="vf"><span id="w-xamt-label">You pay, in ETH</span><input type="text" inputmode="decimal" id="w-xamt" placeholder="0.01"></label>
         </div>
+        <div class="wadd wxadd" id="w-xadd" hidden><input type="text" id="w-xaddr" spellcheck="false" placeholder="Any token on Robinhood Chain: paste its contract address 0x..." aria-label="Token contract address"><button class="vmini" type="button" id="w-xaddbtn">Use token</button></div>
         <p class="vnote wquote" id="w-quote" role="status" aria-live="polite"></p>
         <label class="vf wpw"><span>Backup password (unlocks your keys for 15 minutes)</span><input type="password" id="w-xpw" autocomplete="current-password"></label>
         <button class="btn btn-gold" type="submit">Sign and swap</button>

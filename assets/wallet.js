@@ -274,6 +274,7 @@ $('#q-verify').addEventListener('submit', e => { e.preventDefault(); busy(e.subm
   route();
   const gift = BigInt(info.starter || 0) > 0n && chain.faucet !== undefined;
   msg(gift ? 'Your wallet is live. It comes with a little test ETH, so you can try a transfer right away. You can also write down 24 recovery words, see "Recovery words" below.'
+           : chain.mainnet ? 'Your wallet is live on mainnet. Send a small amount of ETH on Robinhood Chain to it. You can also write down 24 recovery words, see "Recovery words" below.'
            : 'Your wallet is live. Send some test ETH to it and try a transfer. You can also write down 24 recovery words, see "Recovery words" below.', 'ok');
 }); });
 
@@ -766,6 +767,7 @@ async function relaySwap(q) {
 function netMainUI() {
   const bar = document.querySelector('.tn-bar'); if (bar) { bar.textContent = 'Mainnet beta. Not audited. Keep small amounts.'; bar.classList.add('tn-main'); }
   const b = $('#w-beta'); if (b) { b.hidden = false; $('#w-cap').textContent = fmt(maxValue); }
+  const rt = $('#w-rtest'); if (rt) rt.hidden = true;
   const it = $('#w-intro'); if (it) it.textContent = 'About one minute. This is the mainnet beta with real money. Keep small amounts. Nothing to install.';
 }
 (function netSwitch() {

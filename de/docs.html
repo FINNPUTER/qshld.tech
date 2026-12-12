@@ -36,8 +36,8 @@
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="/site.webmanifest" rel="manifest"/>
 <link as="font" crossorigin="" href="/assets/fonts/clash-600.woff2" rel="preload" type="font/woff2"/>
-<link href="/assets/qs.css?v=37" rel="stylesheet"/>
-<link href="/assets/docs.css?v=37" rel="stylesheet"/>
+<link href="/assets/qs.css?v=41" rel="stylesheet"/>
+<link href="/assets/docs.css?v=41" rel="stylesheet"/>
 </head>
 <body>
 <div aria-hidden="true" class="grain"></div>
@@ -219,7 +219,7 @@
 <li>Du signierst im Browser. Der QSHIELD-Gas-Server reicht die signierte Aktion ein und zahlt das Gas. Er kann sie ausliefern oder nicht ausliefern. Ändern kann er sie nicht, und jeder andere darf sie ebenfalls ausliefern.</li>
 <li>Der Vertrag kann ETH und ERC-20-Token senden, andere Verträge aufrufen und pro Token ein Tageslimit durchsetzen.</li>
 <li>Getauscht wird über <code>QShieldSwap</code>, einen kleinen Vertrag vor einem Router im Stil von Uniswap V3. Eine Seite eines Tauschs ist immer ETH, und die QSHIELD-Gebühr wird von der ETH-Seite genommen. Router, Gebühr und Gebührenempfänger stehen beim Deployment fest und lassen sich nicht ändern. Im Testnet zeigt er auf eine Test-Börse mit einem Test-Token.</li>
-<li>Im Mainnet laufen Tausche stattdessen über Relay. Die Seite fragt Relay nach einem Weg, prüft jeden Schritt, bevor sie etwas signiert, und signiert jeden Schritt als eigenen Aufruf. Sie gibt nur den Token frei, den du verkaufst, und nie mehr als den Betrag, und das ETH, das ein Schritt sendet, muss zu deinem Kauf passen. Die QSHIELD-Gebühr beträgt 0.5 %.</li>
+<li>Im Mainnet laufen Tausche stattdessen über Relay. Die Seite fragt Relay nach einem Weg, prüft jeden Schritt, bevor sie etwas signiert, und signiert jeden Schritt als eigenen Aufruf. Sie gibt nur den Token frei, den du verkaufst, und nie mehr als den Betrag, und das ETH, das ein Schritt sendet, muss zu deinem Kauf passen. Die QSHIELD-Gebühr beträgt 0.5 %, weniger für $QSHLD-Holder.</li>
 </ul>
 <h3>Gut zu wissen</h3>
 <ul class="list">
@@ -248,8 +248,8 @@
 </section>
 <section id="token">
 <h2>$QSHLD</h2>
-<p>Der Scan einzelner Adressen ist kostenlos und bleibt kostenlos. Telegram-Alarme und vollständige Wallet-Scans sind während der Beta kostenlos und laufen Schritt für Schritt über $QSHLD: Halter schalten mehr beobachtete Wallets, schnellere Prüfungen und Wallet-Berichte frei. Bezahlte Aktionen werden Token verbrennen.</p>
-<p>$QSHLD ist live auf Torch. Die Halter-Stufen stehen auf der Hauptseite als kommend, bis sie live sind. Das ist der einzige offizielle Vertrag. Vertraue keiner Adresse, die du von jemand anderem bekommst.</p>
+<p>$QSHLD ist der Holder-Pass für die QSHIELD Wallet im Mainnet. Wenn du ein Tauschangebot holst, liest der Gas-Server das $QSHLD-Guthaben deiner QSHIELD Wallet und senkt die Tauschgebühr. Ab 1,000,000 $QSHLD beträgt sie 0.4 % und ab 5,000,000 0.3 %, statt 0.5 %. Das Angebot zeigt die niedrigere Gebühr, bevor du signierst. Nichts wird gesperrt oder gestakt, und Scanner und Alarme bleiben kostenlos.</p>
+<p>$QSHLD wird auf Torch gehandelt. Das ist der einzige offizielle Vertrag. Vertraue keiner Adresse, die du von jemand anderem bekommst.</p>
 <div class="ca-bar ca-doc"><span class="ca-lbl">Offizieller $QSHLD-Vertrag auf Robinhood Chain</span><code class="ca-addr" translate="no">0x48bd953802347a32121e670053b81a7bf2471111</code><span class="ca-act"><button class="ca-copy" data-copy="0x48bd953802347a32121e670053b81a7bf2471111" type="button">Kopieren</button><a class="ca-trade" href="https://app.torchpad.fun/trade/robinhood/0x48bd953802347a32121e670053b81a7bf2471111" rel="noopener" target="_blank">Auf Torch handeln</a></span><span class="ca-warn">Tokens mit demselben Ticker sind nicht von uns. Prüfe die Adresse immer hier.</span></div>
 </section>
 <section id="api">
@@ -310,10 +310,10 @@ Content-Type: application/json
 <nav aria-label="Fußzeile" class="foot-links"><a href="/de/">Scanner</a><a href="/de/vault">Vault</a><a href="/de/docs#api">API</a></nav>
 <span class="foot-c">© 2026 QSHIELD</span>
 </footer>
-<script src="/assets/docs.js?v=37"></script>
-<script defer="" src="/assets/i18n.js?v=37"></script>
-<script defer="" src="/assets/menu.js?v=37"></script>
-<script defer="" src="/assets/ca.js?v=37"></script>
-<script defer="" src="/assets/hit.js?v=37"></script>
+<script src="/assets/docs.js?v=41"></script>
+<script defer="" src="/assets/i18n.js?v=41"></script>
+<script defer="" src="/assets/menu.js?v=41"></script>
+<script defer="" src="/assets/ca.js?v=41"></script>
+<script defer="" src="/assets/hit.js?v=41"></script>
 </body>
 </html>

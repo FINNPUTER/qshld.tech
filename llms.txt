@@ -17,5 +17,5 @@ Status: the scanner is live for Bitcoin, Ethereum, Solana, Base, Arbitrum, Polyg
 - Each key signs exactly once. The wallet refuses to sign twice with the same key.
 - Keys are generated in the browser. The secret is stored as an encrypted backup file or as 24 recovery words. QSHIELD never holds user keys or funds.
 - The contracts have no admin keys and no upgrade path.
-- Token: $QSHLD. The only valid contract address is the one posted by @qshld on X.
+- Token: $QSHLD, the holder pass for the QSHIELD wallet. Holding it in a QSHIELD wallet lowers the swap fee from 0.5% to 0.4% (from 1,000,000 $QSHLD) or 0.3% (from 5,000,000 $QSHLD). Official contract on Robinhood Chain: 0x48bd953802347a32121e670053b81a7bf2471111
 - X: https://x.com/qshld

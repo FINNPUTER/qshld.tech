@@ -366,6 +366,7 @@ function renderPending() {
   $('#w-ptext').textContent = `A signed ${p.what || 'transfer'} (${p.label}) has not arrived on chain yet. Send the same signed message again. A one-time key never signs a second, different message.`;
 }
 
+const T_ = s => (window.QS_T ? window.QS_T(s) : s);
 function renderTokens() {
   const ul = $('#w-tokens'), ts = rec.tokens || [];
   ul.innerHTML = ts.length ? ts.map((t, i) => `<li><b>${esc(t.symbol)}</b><span>${t.bal != null ? esc(fmt(BigInt(t.bal), t.decimals)) : ''}</span><button type="button" data-rm="${i}" aria-label="Remove ${esc(t.symbol)}">Remove</button></li>`).join('') : '<li class="vempty">No tokens added yet.</li>';
@@ -375,7 +376,7 @@ function renderAssets() {
   sel.innerHTML = '<option value="eth">ETH</option>' + (rec.tokens || []).map(t => `<option value="${esc(t.addr)}">${esc(t.symbol)}</option>`).join('');
   if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
   const xs = $('#w-xtoken'), xc = xs.value;
-  xs.innerHTML = (rec.tokens || []).map(t => `<option value="${esc(t.addr)}">${esc(t.symbol)}</option>`).join('');
+  xs.innerHTML = (rec.tokens || []).map(t => `<option value="${esc(t.addr)}">${esc(t.symbol)}</option>`).join('') + (sw && sw.relay ? `<option value="other">${esc(T_('+ Other token (paste address)'))}</option>` : '');
   if ([...xs.options].some(o => o.value === xc)) xs.value = xc;
   renderTokens();
 }
@@ -596,7 +597,7 @@ async function setupRelaySwap() {
   sw = { relay: true, bps: BigInt(info.swapFeeBps || 0) };
   $('#w-xfee').textContent = (Number(sw.bps) / 100).toString();
   $('#w-xnote-test').hidden = true; $('#w-xnote-main').hidden = false;
-  $('#w-xadd').hidden = false;
+  $('#w-xadd').hidden = false; renderAssets();
   box.hidden = false; xLabels();
 }
 async function relayQuote(buy, tok, amount) {
@@ -604,7 +605,7 @@ async function relayQuote(buy, tok, amount) {
   if (!r || !Array.isArray(r.steps) || !r.steps.length) return null;
   let get; try { get = BigInt(r.out || 0); } catch { get = 0n; }
   if (get <= 0n) return null;
-  return { relay: true, buy, tok, amount, get, steps: r.steps, feeBps: BigInt(r.feeBps || 0) };
+  return { relay: true, buy, tok, amount, get, steps: r.steps, feeBps: BigInt(r.feeBps || 0), tier: String(r.tier || '') };
 }
 // Every step the swap service hands over is checked here before it can be signed. The worst a wrong step
 // could do is spend what this swap is about anyway: the ETH you pay, or the tokens you sell.
@@ -690,10 +691,20 @@ async function getQuote() {
 function showQuote(q) {
   const el = $('#w-quote');
   if (!q) { el.textContent = $('#w-xamt').value.trim() ? 'No price found for this pair right now.' : ''; return; }
-  if (q.relay) { el.textContent = `You get about ${fmt(q.get, q.buy ? q.tok.decimals : 18)} ${q.buy ? q.tok.symbol : 'ETH'}. QSHIELD fee ${(Number(q.feeBps) / 100).toString()}%, already included.`; return; }
+  if (q.relay) {
+    const got = `${fmt(q.get, q.buy ? q.tok.decimals : 18)} ${q.buy ? q.tok.symbol : 'ETH'}`, pct = (Number(q.feeBps) / 100).toString();
+    el.textContent = q.tier ? `You get about ${got}. QSHIELD fee ${pct}% for holding ${q.tier} $QSHLD, already included.` : `You get about ${got}. QSHIELD fee ${pct}%, already included.`;
+    return;
+  }
   el.textContent = `You get about ${fmt(q.get, q.buy ? q.tok.decimals : 18)} ${q.buy ? q.tok.symbol : 'ETH'}. QSHIELD fee ${fmt(q.fee)} ETH.`;
 }
 function askQuote() { clearTimeout(qTimer); xLabels(); qTimer = setTimeout(() => getQuote().then(showQuote).catch(() => showQuote(null)), 350); }
+$('#w-xtoken').addEventListener('change', e => {
+  if (e.target.value !== 'other') return;
+  const first = (rec.tokens || [])[0]; e.target.value = first ? first.addr : '';
+  const f = $('#w-xaddr'); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); f.focus();
+  f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 1400);
+}, true);
 ['#w-xdir', '#w-xtoken'].forEach(s => $(s).addEventListener('change', askQuote));
 $('#w-xamt').addEventListener('input', askQuote);
 

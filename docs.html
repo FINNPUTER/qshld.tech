@@ -35,8 +35,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/clash-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/qs.css?v=37">
-<link rel="stylesheet" href="assets/docs.css?v=37">
+<link rel="stylesheet" href="assets/qs.css?v=41">
+<link rel="stylesheet" href="assets/docs.css?v=41">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -229,7 +229,7 @@
         <li>You sign in the browser. The QSHIELD gas server submits the signed action and pays the gas. It can deliver the action or not deliver it. It cannot change it, and anyone else may deliver it too.</li>
         <li>The contract can send ETH and ERC-20 tokens, call other contracts and enforce a daily limit per token.</li>
         <li>Swaps go through <code>QShieldSwap</code>, a small contract in front of a Uniswap V3 style router. One side of a swap is always ETH, and the QSHIELD fee is taken from the ETH side. Router, fee and fee recipient are fixed at deployment and cannot be changed. On testnet it points at a test exchange with one test token.</li>
-        <li>On mainnet swaps go through Relay instead. The page asks Relay for a route, checks every step before it signs anything and signs each step as its own call. It only approves the token you sell and never more than the amount, and the ETH a step sends has to match what you buy. The QSHIELD fee is 0.5%.</li>
+        <li>On mainnet swaps go through Relay instead. The page asks Relay for a route, checks every step before it signs anything and signs each step as its own call. It only approves the token you sell and never more than the amount, and the ETH a step sends has to match what you buy. The QSHIELD fee is 0.5%, less for $QSHLD holders.</li>
       </ul>
       <h3>Good to know</h3>
       <ul class="list">
@@ -260,8 +260,8 @@
 
     <section id="token">
       <h2>$QSHLD</h2>
-      <p>The single address scan is free and stays free. Telegram alerts and full wallet scans are free during the beta and move behind $QSHLD step by step: holders unlock more watched wallets, faster checks and wallet reports. Paid actions will burn tokens.</p>
-      <p>$QSHLD is live on Torch. Holder tiers are marked as coming on the main page until they are live. This is the only official contract. Do not trust any address you get from someone else.</p>
+      <p>$QSHLD is the holder pass for the QSHIELD wallet on mainnet. When you ask for a swap quote, the gas server reads the $QSHLD balance of your QSHIELD wallet and lowers the swap fee. From 1,000,000 $QSHLD the fee is 0.4% and from 5,000,000 it is 0.3%, instead of 0.5%. The quote shows the lower fee before you sign. Nothing is locked or staked, and the scanner and alerts stay free.</p>
+      <p>$QSHLD trades on Torch. This is the only official contract. Do not trust any address you get from someone else.</p>
       <div class="ca-bar ca-doc"><span class="ca-lbl">Official $QSHLD contract on Robinhood Chain</span><code class="ca-addr" translate="no">0x48bd953802347a32121e670053b81a7bf2471111</code><span class="ca-act"><button type="button" class="ca-copy" data-copy="0x48bd953802347a32121e670053b81a7bf2471111">Copy</button><a class="ca-trade" href="https://app.torchpad.fun/trade/robinhood/0x48bd953802347a32121e670053b81a7bf2471111" target="_blank" rel="noopener">Trade on Torch</a></span><span class="ca-warn">Tokens with the same ticker are not ours. Always check the address here.</span></div>
     </section>
 
@@ -327,10 +327,10 @@ Content-Type: application/json
   <nav class="foot-links" aria-label="Footer"><a href="/">Scanner</a><a href="/vault">Vault</a><a href="/docs#api">API</a></nav>
   <span class="foot-c">&copy; 2026 QSHIELD</span>
 </footer>
-<script src="assets/docs.js?v=37"></script>
-<script src="assets/i18n.js?v=37" defer></script>
-<script src="assets/menu.js?v=37" defer></script>
-<script src="assets/ca.js?v=37" defer></script>
-<script src="assets/hit.js?v=37" defer></script>
+<script src="assets/docs.js?v=41"></script>
+<script src="assets/i18n.js?v=41" defer></script>
+<script src="assets/menu.js?v=41" defer></script>
+<script src="assets/ca.js?v=41" defer></script>
+<script src="assets/hit.js?v=41" defer></script>
 </body>
 </html>

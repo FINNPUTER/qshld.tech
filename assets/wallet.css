@@ -99,3 +99,4 @@ body.wmodal-open{overflow:hidden}
 .tn-bar.tn-main{background:linear-gradient(90deg,#d9826e,#f0b49a);color:#1a0c08}
 
 .wxadd{margin:10px 0 2px}
+.wxadd input.flash{border-color:rgba(243,209,156,.9);box-shadow:0 0 0 3px rgba(243,209,156,.25)}
